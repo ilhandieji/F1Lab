@@ -74,3 +74,10 @@ export function compareByNameQuery<T extends RankableName>(query: string) {
 export function distinctFullName(name: string, fullName: string): string | null {
   return normalized(name) === normalized(fullName) ? null : fullName;
 }
+
+/** Longest query the search routes accept; longer input is cut before it reaches the database. */
+export const MAX_SEARCH_QUERY_LENGTH = 80;
+
+export function clampSearchQuery(raw: string | null): string {
+  return (raw ?? "").slice(0, MAX_SEARCH_QUERY_LENGTH);
+}

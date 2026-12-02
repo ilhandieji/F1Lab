@@ -11,7 +11,22 @@
     "constructorNotFound": "Constructor not found",
     "constructorDescription": "Team archive for {name}: WCC titles, entry lists, engines, tyres, and race-by-race results.",
     "notFoundTitle": "Page not found",
-    "notFoundDescription": "This page is not in the F1Lab archive."
+    "notFoundDescription": "This page is not in the F1Lab archive.",
+    "raceTitle": "{name} {year}",
+    "raceDescription": "Results, qualifying, grid, practice, pit stops and standings for the {name} {year}.",
+    "raceNotFound": "Race not found",
+    "circuitsTitle": "Formula 1 circuits",
+    "circuitsDescription": "Every circuit that has hosted a Formula 1 World Championship race, with layouts, winners and records.",
+    "circuitTitle": "{name} circuit",
+    "circuitDescription": "Layouts, race winners and records at {name}, {place}.",
+    "circuitNotFound": "Circuit not found",
+    "recordsTitle": "Formula 1 all-time records",
+    "recordsDescription": "All-time Formula 1 records: wins, titles, poles, podiums, youngest and oldest winners and more.",
+    "engineTitle": "{name} engines",
+    "engineDescription": "Every season of {name} as a Formula 1 engine supplier: wins, podiums, poles and the teams it powered.",
+    "tyreTitle": "{name} tyres",
+    "tyreDescription": "Every season of {name} as a Formula 1 tyre supplier: wins, podiums, poles and teams.",
+    "manufacturerNotFound": "Manufacturer not found"
   },
   "Common": {
     "home": "F1Lab home",
@@ -98,7 +113,8 @@
     "driverSearchLabel": "Search drivers",
     "driverSearchPlaceholder": "Search drivers by name…",
     "noDriversFound": "No drivers found.",
-    "titles": "{count}× {code}"
+    "titles": "{count}× {code}",
+    "circuits": "Circuits"
   },
   "Landing": {
     "kicker": "Formula 1 archive · 1950 onward",
@@ -132,6 +148,21 @@
         "kicker": "Team",
         "title": "Teams",
         "copy": "Entry lists, engines, tyres, and every race result by constructor"
+      },
+      "calendar": {
+        "kicker": "Races",
+        "title": "Race weekends",
+        "copy": "Every Grand Prix with qualifying, grid, practice, pit stops and fastest laps"
+      },
+      "circuits": {
+        "kicker": "Circuits",
+        "title": "Circuits",
+        "copy": "Every venue since 1950, its layouts, winners and records"
+      },
+      "records": {
+        "kicker": "Records",
+        "title": "All-time records",
+        "copy": "Most wins, titles and poles, youngest winners and wins from the back"
       }
     }
   },
@@ -144,7 +175,9 @@
     "tabs": {
       "drivers": "Drivers",
       "constructors": "Teams",
-      "activity": "Changes"
+      "activity": "Changes",
+      "calendar": "Calendar",
+      "progression": "Title fight"
     },
     "wdc": "WDC",
     "driversStandings": "Drivers' standings",
@@ -206,7 +239,13 @@
     },
     "racedRounds": "Raced rounds {start}–{end}",
     "racedRound": "Raced round {round}",
-    "gpWeekends": "{count, plural, one {# GP weekend} other {# GP weekends}}"
+    "gpWeekends": "{count, plural, one {# GP weekend} other {# GP weekends}}",
+    "winner": "Winner",
+    "calendarTitle": "Race calendar",
+    "progressionTitle": "Championship points, round by round",
+    "progressionNote": "Cumulative points of the top eight drivers in the final standings. Hover for every driver's total after each round.",
+    "progressionChartLabel": "Line chart of cumulative championship points per round in {year}",
+    "noProgression": "No round-by-round standings recorded for this season."
   },
   "Driver": {
     "kicker": "Driver",
@@ -253,5 +292,166 @@
     "SIBLINGS_CHILD": "Sibling's child",
     "SIBLINGS_CHILD_IN_LAW": "Sibling's child-in-law",
     "SIBLINGS_GRANDCHILD": "Sibling's grandchild"
+  },
+  "Race": {
+    "kicker": "Grand Prix weekend",
+    "views": "Race views",
+    "roundOf": "Round {round} of {total}",
+    "tabResults": "Race",
+    "tabSprint": "Sprint",
+    "tabQualifying": "Qualifying",
+    "tabGrid": "Grid",
+    "tabPractice": "Practice",
+    "tabPitstops": "Pit stops",
+    "tabFastest": "Fastest laps",
+    "tabStandings": "Standings",
+    "colPos": "Pos",
+    "colNo": "No",
+    "colDriver": "Driver",
+    "colTeam": "Team",
+    "colLaps": "Laps",
+    "colTime": "Time / Retired",
+    "colGap": "Gap",
+    "colPoints": "Pts",
+    "colGrid": "Grid",
+    "colGained": "+/-",
+    "colStops": "Stops",
+    "colQ1": "Q1",
+    "colQ2": "Q2",
+    "colQ3": "Q3",
+    "colLap": "Lap",
+    "colDuration": "Duration",
+    "colStop": "Stop",
+    "colPenalty": "Penalty",
+    "colQualified": "Qualified",
+    "colShare": "Vote",
+    "previousRace": "Previous race: {name} {year}",
+    "nextRace": "Next race: {name} {year}",
+    "raceNavigation": "Race navigation",
+    "circuit": "Circuit",
+    "laps": "Laps",
+    "distance": "Distance",
+    "distanceValue": "{km} km",
+    "lapLength": "Lap length",
+    "turns": "Turns",
+    "date": "Date",
+    "schedule": "Weekend schedule",
+    "scheduledLaps": "Scheduled {laps} laps",
+    "driversDecider": "Drivers' title decided here",
+    "constructorsDecider": "Constructors' title decided here",
+    "noResults": "No results recorded for this race yet.",
+    "startingGrid": "Starting grid",
+    "sprintGrid": "Sprint grid",
+    "driverOfTheDay": "Driver of the Day",
+    "driverStandings": "Drivers' championship after this round",
+    "constructorStandings": "Constructors' championship after this round",
+    "grandSlam": "Grand slam",
+    "dotd": "DOTD",
+    "session": {
+      "PRE_QUALIFYING": "Pre-qualifying",
+      "FREE_PRACTICE_1": "Practice 1",
+      "FREE_PRACTICE_2": "Practice 2",
+      "FREE_PRACTICE_3": "Practice 3",
+      "FREE_PRACTICE_4": "Practice 4",
+      "QUALIFYING_1": "Qualifying day 1",
+      "QUALIFYING_2": "Qualifying day 2",
+      "QUALIFYING": "Qualifying",
+      "SPRINT_QUALIFYING": "Sprint qualifying",
+      "SPRINT_RACE": "Sprint",
+      "WARMING_UP": "Warm-up",
+      "RACE": "Race"
+    },
+    "circuitType": {
+      "RACE": "Permanent circuit",
+      "STREET": "Street circuit",
+      "ROAD": "Road course"
+    },
+    "direction": {
+      "CLOCKWISE": "Clockwise",
+      "ANTI_CLOCKWISE": "Anti-clockwise"
+    },
+    "colGrandPrix": "Grand Prix"
+  },
+  "Circuit": {
+    "kicker": "Circuit",
+    "listKicker": "Every venue since 1950",
+    "listTitle": "Circuits",
+    "listIntro": "{count} circuits have hosted a World Championship race.",
+    "filterAll": "All",
+    "filterLabel": "Circuit type",
+    "racesHeld": "{count, plural, one {# race} other {# races}}",
+    "span": "{from}–{to}",
+    "fullName": "Full name",
+    "previousNames": "Previous names",
+    "location": "Location",
+    "coordinates": "Coordinates",
+    "openMap": "Open in OpenStreetMap",
+    "length": "Lap length",
+    "turns": "Turns",
+    "type": "Type",
+    "direction": "Direction",
+    "racesHeldLabel": "Races held",
+    "firstLast": "First / last",
+    "layouts": "Layouts",
+    "layout": "Layout",
+    "usedIn": "Used in",
+    "history": "Race history",
+    "winner": "Winner",
+    "pole": "Pole",
+    "fastestLap": "Fastest lap",
+    "mostWins": "Most wins",
+    "mostPoles": "Most poles",
+    "mostTeamWins": "Most team wins",
+    "year": "Year",
+    "noRaces": "No championship races recorded here."
+  },
+  "Nav": {
+    "circuits": "Circuits",
+    "records": "Records",
+    "seasons": "Seasons",
+    "playground": "Playground",
+    "credits": "Credits",
+    "explore": "Explore"
+  },
+  "Records": {
+    "kicker": "All-time leaderboards",
+    "title": "Records",
+    "intro": "Career records across every World Championship season since 1950. Points totals are not comparable across eras because the scoring system changed many times.",
+    "drivers": "Drivers",
+    "constructors": "Constructors",
+    "winners": "Race winners",
+    "youngestWinners": "Youngest winners",
+    "oldestWinners": "Oldest winners",
+    "furthestBack": "Wins from furthest back on the grid",
+    "age": "{years}y {days}d",
+    "gridSlot": "P{grid}",
+    "driver": {
+      "total_race_wins": "Race wins",
+      "total_championship_wins": "World titles",
+      "total_podiums": "Podiums",
+      "total_pole_positions": "Pole positions",
+      "total_fastest_laps": "Fastest laps",
+      "total_grand_slams": "Grand slams",
+      "total_race_starts": "Race starts",
+      "total_driver_of_the_day": "Driver of the Day awards"
+    },
+    "constructor": {
+      "total_race_wins": "Race wins",
+      "total_championship_wins": "Constructors' titles",
+      "total_1_and_2_finishes": "One-two finishes",
+      "total_pole_positions": "Pole positions",
+      "total_podiums": "Podiums",
+      "total_race_starts": "Race starts"
+    }
+  },
+  "Manufacturer": {
+    "engineKicker": "Engine manufacturer",
+    "tyreKicker": "Tyre manufacturer",
+    "starts": "Starts",
+    "seasons": "Season by season"
+  },
+  "Footer": {
+    "nav": "Site",
+    "data": "Data: F1DB (CC BY 4.0). F1Lab is an unofficial, non-commercial fan project and is not associated with Formula 1 companies. F1, FORMULA ONE and related marks are trademarks of Formula One Licensing B.V."
   }
 }

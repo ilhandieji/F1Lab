@@ -2,6 +2,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { CountryFlag } from "@/components/chrome/country-flag";
 import { GrandPrixName } from "@/components/chrome/grand-prix-name";
+import { raceHref } from "@/lib/race/routes";
 import { ResultMarks } from "@/components/chrome/result-marks";
 import { DriverAvatar } from "@/components/driver/driver-avatar";
 import { driverHref } from "@/lib/driver/routes";
@@ -53,6 +54,7 @@ export function ConstructorRaceLog({ view }: ConstructorRaceLogProps) {
                     <td className="max-w-[12rem] py-3 pe-2 font-medium text-white">
                       <GrandPrixName
                         name={race.grandPrixName}
+                        href={raceHref(view.year, race.round)}
                         countryAlpha2={race.countryAlpha2}
                         countryName={race.countryName}
                       />
@@ -105,6 +107,7 @@ export function ConstructorRaceLog({ view }: ConstructorRaceLogProps) {
                     <p className="mt-1 font-semibold text-white">
                       <GrandPrixName
                         name={race.grandPrixName}
+                        href={raceHref(view.year, race.round)}
                         countryAlpha2={race.countryAlpha2}
                         countryName={race.countryName}
                       />

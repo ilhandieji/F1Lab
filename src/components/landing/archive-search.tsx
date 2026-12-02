@@ -4,6 +4,8 @@ import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type Keybo
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { constructorHref } from "@/lib/constructor/routes";
+import { circuitHref } from "@/lib/circuit/routes";
+import type { CircuitSearchHit } from "@/lib/circuit/types";
 import type { ConstructorSearchHit } from "@/lib/constructor/types";
 import { driverHref } from "@/lib/driver/routes";
 import type { DriverSearchHit } from "@/lib/driver/types";
@@ -14,7 +16,8 @@ import { focusRing } from "@/components/chrome/focus";
 
 type ArchiveHit =
   | { kind: "driver"; hit: DriverSearchHit }
-  | { kind: "constructor"; hit: ConstructorSearchHit };
+  | { kind: "constructor"; hit: ConstructorSearchHit }
+  | { kind: "circuit"; hit: CircuitSearchHit };
 
 function SearchFieldSkeleton() {
   return (
@@ -55,6 +58,10 @@ export function ArchiveSearchField({
       ),
     [results],
   );
+  const circuitResults = useMemo(
+    () => results.filter((entry): entry is Extract<ArchiveHit, { kind: "circuit" }> => entry.kind === "circuit"),
+    [results],
+  );
 
   useEffect(() => {
     if (!open) return;
@@ -79,13 +86,18 @@ export function ArchiveSearchField({
       fetch(`/api/constructors/search?q=${encodeURIComponent(trimmed)}`).then((response) =>
         response.json(),
       ),
+      fetch(`/api/circuits/search?q=${encodeURIComponent(trimmed)}`).then((response) => response.json()),
     ])
-      .then(([driversPayload, constructorsPayload]) => {
+      .then(([driversPayload, constructorsPayload, circuitsPayload]) => {
         const drivers = (driversPayload.drivers ?? []) as DriverSearchHit[];
         const constructors = (constructorsPayload.constructors ?? []) as ConstructorSearchHit[];
         const merged: ArchiveHit[] = [
           ...drivers.map((hit) => ({ kind: "driver" as const, hit })),
           ...constructors.map((hit) => ({ kind: "constructor" as const, hit })),
+          ...((circuitsPayload.circuits ?? []) as CircuitSearchHit[]).map((hit) => ({
+            kind: "circuit" as const,
+            hit,
+          })),
         ];
         setResults(merged);
         setActiveIndex(merged.length > 0 ? 0 : -1);
@@ -128,6 +140,10 @@ export function ArchiveSearchField({
       return;
     }
     setQuery(entry.hit.name);
+    if (entry.kind === "circuit") {
+      router.push(circuitHref(entry.hit.id));
+      return;
+    }
     router.push(constructorHref(entry.hit.id));
   };
 
@@ -175,7 +191,10 @@ export function ArchiveSearchField({
     const index = results.indexOf(entry);
     const selected = index === activeIndex;
     const label = entry.hit.name;
-    const secondary = distinctFullName(entry.hit.name, entry.hit.fullName);
+    const secondary =
+      entry.kind === "circuit"
+        ? `${entry.hit.placeName}, ${entry.hit.countryName ?? ""}`
+        : distinctFullName(entry.hit.name, entry.hit.fullName);
     return (
       <li key={`${entry.kind}-${entry.hit.id}`}>
         <button
@@ -195,6 +214,13 @@ export function ArchiveSearchField({
               abbreviation={entry.hit.abbreviation}
               portraitUrl={entry.hit.portraitUrl}
             />
+          ) : entry.kind === "circuit" ? (
+            <span
+              aria-hidden="true"
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-white/10 text-[10px] font-black text-red-300"
+            >
+              {entry.hit.totalRacesHeld}
+            </span>
           ) : (
             <TeamSearchMark teamId={entry.hit.id} />
           )}
@@ -202,14 +228,20 @@ export function ArchiveSearchField({
             <span className="flex min-w-0 items-center gap-2">
               <CountryFlag
                 alpha2={entry.kind === "driver" ? entry.hit.nationalityAlpha2 : entry.hit.countryAlpha2}
-                name={entry.kind === "driver" ? entry.hit.nationality : entry.hit.country}
+                name={
+                  entry.kind === "driver"
+                    ? entry.hit.nationality
+                    : entry.kind === "circuit"
+                      ? entry.hit.countryName
+                      : entry.hit.country
+                }
               />
               <span className="truncate font-semibold text-white">{label}</span>
             </span>
             {secondary ? (
               <span className="mt-0.5 block truncate text-xs text-white/55">{secondary}</span>
             ) : null}
-            {entry.hit.championshipWins > 0 ? (
+            {entry.kind !== "circuit" && entry.hit.championshipWins > 0 ? (
               <span
                 className={`mt-0.5 block text-[10px] font-bold uppercase tracking-[0.12em] ${
                   entry.kind === "driver" ? "text-red-300" : "text-white/55"
@@ -295,6 +327,16 @@ export function ArchiveSearchField({
                     {teamResults.map((entry) => renderOption(entry))}
                   </ul>
                 )}
+                {circuitResults.length > 0 ? (
+                  <>
+                    <p className="mt-2 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-white/70">
+                      {t("circuits")}
+                    </p>
+                    <ul role="group" aria-label={t("circuits")}>
+                      {circuitResults.map((entry) => renderOption(entry))}
+                    </ul>
+                  </>
+                ) : null}
               </div>
             </div>
           )}

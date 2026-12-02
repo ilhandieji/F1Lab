@@ -15,6 +15,9 @@ const paths = [
   { id: "constructors", href: `/grid/${FEATURED_SEASON}?tab=constructors` },
   { id: "driver", href: driverHref(FEATURED_DRIVER_ID, FEATURED_SEASON) },
   { id: "team", href: constructorHref(FEATURED_CONSTRUCTOR_ID, FEATURED_SEASON) },
+  { id: "calendar", href: `/grid/${FEATURED_SEASON}?tab=calendar` },
+  { id: "circuits", href: "/circuit" },
+  { id: "records", href: "/records" },
 ] as const;
 
 export function LandingHero() {
@@ -81,7 +84,7 @@ export function LandingHero() {
         </section>
 
         <nav
-          className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5"
+          className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4"
           aria-label={t("explore")}
         >
           {paths.map((path) => (

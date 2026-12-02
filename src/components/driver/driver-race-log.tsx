@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import { GrandPrixName } from "@/components/chrome/grand-prix-name";
+import { raceHref } from "@/lib/race/routes";
 import { ResultMarks } from "@/components/chrome/result-marks";
 import { TeamLogo } from "@/components/grid/team-logo";
 import type { DriverRaceResult, DriverSeasonView, DriverSprintResult } from "@/lib/driver/types";
@@ -123,6 +124,7 @@ export function DriverRaceLog({ view }: DriverRaceLogProps) {
                     <td className={`${tdBase} font-medium text-white`}>
                       <GrandPrixName
                         name={row.grandPrixName}
+                        href={raceHref(view.year, row.round)}
                         countryAlpha2={row.countryAlpha2}
                         countryName={row.countryName}
                       />
@@ -179,6 +181,7 @@ export function DriverRaceLog({ view }: DriverRaceLogProps) {
                     <p className="mt-1 font-semibold text-white">
                       <GrandPrixName
                         name={row.grandPrixName}
+                        href={raceHref(view.year, row.round)}
                         countryAlpha2={row.countryAlpha2}
                         countryName={row.countryName}
                       />

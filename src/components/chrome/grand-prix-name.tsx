@@ -1,10 +1,13 @@
 import { CountryFlag } from "@/components/chrome/country-flag";
+import { Link } from "@/i18n/navigation";
 
 type GrandPrixNameProps = {
   name: string;
   countryAlpha2: string | null;
   countryName?: string | null;
   className?: string;
+  /** Race page link; omitted for plain text. */
+  href?: string;
 };
 
 export function GrandPrixName({
@@ -12,11 +15,21 @@ export function GrandPrixName({
   countryAlpha2,
   countryName,
   className = "",
+  href,
 }: GrandPrixNameProps) {
   return (
     <span className={`inline-flex items-center gap-2 ${className}`}>
       <CountryFlag alpha2={countryAlpha2} name={countryName} />
-      <span>{name}</span>
+      {href ? (
+        <Link
+          href={href}
+          className="underline decoration-white/20 underline-offset-2 transition hover:text-red-300 hover:decoration-red-400/50"
+        >
+          {name}
+        </Link>
+      ) : (
+        <span>{name}</span>
+      )}
     </span>
   );
 }

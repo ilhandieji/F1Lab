@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { GridExplorer } from "@/components/grid/grid-explorer";
 import { GridContentSkeleton } from "@/components/grid/grid-skeleton";
 import { routing } from "@/i18n/routing";
+import { getSeasonCalendar } from "@/lib/grid/season-calendar";
 import { getSeasonGrid } from "@/lib/grid/season-grid";
 import { parseSeasonYear } from "@/lib/grid/seasons";
 import { isGridTabId } from "@/lib/grid/types";
@@ -48,7 +49,7 @@ async function SeasonPageContent({
   const tabValue = (await searchParams).tab;
   const tab = Array.isArray(tabValue) ? tabValue[0] : tabValue;
   const activeTab = typeof tab === "string" && isGridTabId(tab) ? tab : "drivers";
-  const data = await getSeasonGrid(year);
+  const [data, calendar] = await Promise.all([getSeasonGrid(year), getSeasonCalendar(year)]);
 
-  return <GridExplorer data={data} activeTab={activeTab} />;
+  return <GridExplorer data={data} calendar={calendar} activeTab={activeTab} />;
 }

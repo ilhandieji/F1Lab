@@ -3,6 +3,8 @@ import { Link } from "@/i18n/navigation";
 import type { ReactNode } from "react";
 import { CountryFlag } from "@/components/chrome/country-flag";
 import { GrandPrixName } from "@/components/chrome/grand-prix-name";
+import { raceHref } from "@/lib/race/routes";
+import { engineHref } from "@/lib/manufacturer/routes";
 import { TeamLogo } from "@/components/grid/team-logo";
 import { DriverAvatar } from "@/components/driver/driver-avatar";
 import { driverHref } from "@/lib/driver/routes";
@@ -101,7 +103,13 @@ export function ConstructorSeasonPanel({ view }: ConstructorSeasonPanelProps) {
               >
                 <p className="font-semibold text-white">{entry.entrantName}</p>
                 <p className="mt-1 text-white/55">
-                  <span lang="en">{entry.entrantCountry}</span> · {t("engineLabel", { name: entry.engineManufacturerName })}
+                  <span lang="en">{entry.entrantCountry}</span> ·{" "}
+                  <Link
+                    href={engineHref(entry.engineManufacturerId)}
+                    className="underline decoration-white/20 underline-offset-2 hover:text-red-300"
+                  >
+                    {t("engineLabel", { name: entry.engineManufacturerName })}
+                  </Link>
                 </p>
               </li>
             ))}
@@ -235,6 +243,7 @@ export function ConstructorSeasonPanel({ view }: ConstructorSeasonPanelProps) {
                     <td className="max-w-[14rem] py-2 pe-2 text-white">
                       <GrandPrixName
                         name={row.grandPrixName}
+                        href={raceHref(view.year, row.round)}
                         countryAlpha2={row.countryAlpha2}
                         countryName={row.countryName}
                       />

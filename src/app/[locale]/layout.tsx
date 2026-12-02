@@ -6,6 +6,7 @@ import { getMessages, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import { ScrollToTop } from "@/components/chrome/scroll-to-top";
+import { SiteFooter } from "@/components/chrome/site-footer";
 import { routing } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 
@@ -88,6 +89,7 @@ export default async function RootLayout({
             <ScrollToTop />
           </Suspense>
           {children}
+          <SiteFooter />
         </NextIntlClientProvider>
       </body>
     </html>

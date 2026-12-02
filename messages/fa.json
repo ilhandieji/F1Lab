@@ -11,7 +11,22 @@
     "constructorNotFound": "تیم پیدا نشد",
     "constructorDescription": "آرشیو تیم {name}: قهرمانی‌های WCC، فهرست ثبت‌نام، موتور، تایر و نتیجهٔ هر مسابقه.",
     "notFoundTitle": "صفحه پیدا نشد",
-    "notFoundDescription": "این صفحه در آرشیو F1Lab نیست."
+    "notFoundDescription": "این صفحه در آرشیو F1Lab نیست.",
+    "raceTitle": "{name} {year}",
+    "raceDescription": "نتایج، تعیین خط، گرید، تمرین‌ها، پیت‌استاپ‌ها و جدول امتیازات {name} {year}.",
+    "raceNotFound": "مسابقه پیدا نشد",
+    "circuitsTitle": "پیست‌های فرمول یک",
+    "circuitsDescription": "همه‌ی پیست‌هایی که میزبان مسابقه‌ی قهرمانی جهان فرمول یک بوده‌اند، با طرح‌ها، برندگان و رکوردها.",
+    "circuitTitle": "پیست {name}",
+    "circuitDescription": "طرح‌ها، برندگان و رکوردهای {name}، {place}.",
+    "circuitNotFound": "پیست پیدا نشد",
+    "recordsTitle": "رکوردهای تمام دوران فرمول یک",
+    "recordsDescription": "رکوردهای تمام دوران فرمول یک: پیروزی‌ها، قهرمانی‌ها، پول‌ها، سکوها، جوان‌ترین و مسن‌ترین برندگان و بیشتر.",
+    "engineTitle": "موتورهای {name}",
+    "engineDescription": "همه‌ی فصل‌های {name} به‌عنوان تأمین‌کننده‌ی موتور فرمول یک: پیروزی‌ها، سکوها، پول‌ها و تیم‌ها.",
+    "tyreTitle": "لاستیک‌های {name}",
+    "tyreDescription": "همه‌ی فصل‌های {name} به‌عنوان تأمین‌کننده‌ی لاستیک فرمول یک: پیروزی‌ها، سکوها، پول‌ها و تیم‌ها.",
+    "manufacturerNotFound": "سازنده پیدا نشد"
   },
   "Common": {
     "home": "خانهٔ F1Lab",
@@ -98,7 +113,8 @@
     "driverSearchLabel": "جستجوی راننده",
     "driverSearchPlaceholder": "راننده را با نام جستجو کن…",
     "noDriversFound": "راننده‌ای پیدا نشد.",
-    "titles": "{count}× {code}"
+    "titles": "{count}× {code}",
+    "circuits": "پیست‌ها"
   },
   "Landing": {
     "kicker": "آرشیو فرمول ۱ · از 1950 به بعد",
@@ -132,6 +148,21 @@
         "kicker": "تیم",
         "title": "تیم‌ها",
         "copy": "فهرست ثبت‌نام، موتور، تایر و نتیجهٔ هر مسابقه به تفکیک سازنده"
+      },
+      "calendar": {
+        "kicker": "مسابقات",
+        "title": "آخر هفته‌های مسابقه",
+        "copy": "همه‌ی گرندپری‌ها با تعیین خط، گرید، تمرین‌ها، پیت‌استاپ‌ها و سریع‌ترین دورها"
+      },
+      "circuits": {
+        "kicker": "پیست‌ها",
+        "title": "پیست‌ها",
+        "copy": "همه‌ی میزبان‌ها از ۱۹۵۰، طرح‌ها، برندگان و رکوردهایشان"
+      },
+      "records": {
+        "kicker": "رکوردها",
+        "title": "رکوردهای تمام دوران",
+        "copy": "بیشترین پیروزی، قهرمانی و پول، جوان‌ترین برندگان و پیروزی از ته گرید"
       }
     }
   },
@@ -144,7 +175,9 @@
     "tabs": {
       "drivers": "راننده‌ها",
       "constructors": "تیم‌ها",
-      "activity": "تغییرها"
+      "activity": "تغییرها",
+      "calendar": "تقویم",
+      "progression": "نبرد قهرمانی"
     },
     "wdc": "WDC",
     "driversStandings": "رده‌بندی رانندگان",
@@ -206,7 +239,13 @@
     },
     "racedRounds": "مسابقه در راندهای {start}–{end}",
     "racedRound": "مسابقه در راند {round}",
-    "gpWeekends": "{count, plural, other {# آخرهفته GP}}"
+    "gpWeekends": "{count, plural, other {# آخرهفته GP}}",
+    "winner": "برنده",
+    "calendarTitle": "تقویم مسابقات",
+    "progressionTitle": "امتیازات قهرمانی، راند به راند",
+    "progressionNote": "امتیاز تجمعی هشت راننده‌ی برتر جدول نهایی. برای دیدن مجموع امتیاز هر راننده پس از هر راند، نشانگر را روی نمودار ببرید.",
+    "progressionChartLabel": "نمودار خطی امتیاز تجمعی قهرمانی در هر راند در سال {year}",
+    "noProgression": "جدول راند به راند برای این فصل ثبت نشده است."
   },
   "Driver": {
     "kicker": "راننده",
@@ -253,5 +292,166 @@
     "SIBLINGS_CHILD": "خواهرزاده یا برادرزاده",
     "SIBLINGS_CHILD_IN_LAW": "همسرِ خواهرزاده یا برادرزاده",
     "SIBLINGS_GRANDCHILD": "نوهٔ خواهر یا برادر"
+  },
+  "Race": {
+    "kicker": "آخر هفته‌ی گرندپری",
+    "views": "نماهای مسابقه",
+    "roundOf": "راند {round} از {total}",
+    "tabResults": "مسابقه",
+    "tabSprint": "اسپرینت",
+    "tabQualifying": "تعیین خط",
+    "tabGrid": "گرید",
+    "tabPractice": "تمرین",
+    "tabPitstops": "پیت‌استاپ",
+    "tabFastest": "سریع‌ترین دورها",
+    "tabStandings": "جدول امتیازات",
+    "colPos": "رتبه",
+    "colNo": "شماره",
+    "colDriver": "راننده",
+    "colTeam": "تیم",
+    "colLaps": "دور",
+    "colTime": "زمان / خروج",
+    "colGap": "فاصله",
+    "colPoints": "امتیاز",
+    "colGrid": "گرید",
+    "colGained": "+/-",
+    "colStops": "توقف",
+    "colQ1": "Q1",
+    "colQ2": "Q2",
+    "colQ3": "Q3",
+    "colLap": "دور",
+    "colDuration": "مدت",
+    "colStop": "توقف",
+    "colPenalty": "جریمه",
+    "colQualified": "تعیین خط",
+    "colShare": "رأی",
+    "previousRace": "مسابقه‌ی قبلی: {name} {year}",
+    "nextRace": "مسابقه‌ی بعدی: {name} {year}",
+    "raceNavigation": "پیمایش مسابقات",
+    "circuit": "پیست",
+    "laps": "تعداد دور",
+    "distance": "مسافت",
+    "distanceValue": "{km} کیلومتر",
+    "lapLength": "طول هر دور",
+    "turns": "پیچ‌ها",
+    "date": "تاریخ",
+    "schedule": "برنامه‌ی آخر هفته",
+    "scheduledLaps": "برنامه‌ریزی‌شده {laps} دور",
+    "driversDecider": "قهرمانی رانندگان در این مسابقه قطعی شد",
+    "constructorsDecider": "قهرمانی سازندگان در این مسابقه قطعی شد",
+    "noResults": "هنوز نتیجه‌ای برای این مسابقه ثبت نشده است.",
+    "startingGrid": "گرید شروع",
+    "sprintGrid": "گرید اسپرینت",
+    "driverOfTheDay": "راننده‌ی روز",
+    "driverStandings": "قهرمانی رانندگان پس از این راند",
+    "constructorStandings": "قهرمانی سازندگان پس از این راند",
+    "grandSlam": "گرند اسلم",
+    "dotd": "راننده‌ی روز",
+    "session": {
+      "PRE_QUALIFYING": "پیش‌تعیین خط",
+      "FREE_PRACTICE_1": "تمرین ۱",
+      "FREE_PRACTICE_2": "تمرین ۲",
+      "FREE_PRACTICE_3": "تمرین ۳",
+      "FREE_PRACTICE_4": "تمرین ۴",
+      "QUALIFYING_1": "تعیین خط روز اول",
+      "QUALIFYING_2": "تعیین خط روز دوم",
+      "QUALIFYING": "تعیین خط",
+      "SPRINT_QUALIFYING": "تعیین خط اسپرینت",
+      "SPRINT_RACE": "اسپرینت",
+      "WARMING_UP": "گرم‌کردن",
+      "RACE": "مسابقه"
+    },
+    "circuitType": {
+      "RACE": "پیست دائمی",
+      "STREET": "پیست خیابانی",
+      "ROAD": "مسیر جاده‌ای"
+    },
+    "direction": {
+      "CLOCKWISE": "ساعت‌گرد",
+      "ANTI_CLOCKWISE": "پادساعت‌گرد"
+    },
+    "colGrandPrix": "گرندپری"
+  },
+  "Circuit": {
+    "kicker": "پیست",
+    "listKicker": "همه‌ی میزبان‌ها از ۱۹۵۰",
+    "listTitle": "پیست‌ها",
+    "listIntro": "{count} پیست میزبان مسابقه‌ی قهرمانی جهان بوده‌اند.",
+    "filterAll": "همه",
+    "filterLabel": "نوع پیست",
+    "racesHeld": "{count} مسابقه",
+    "span": "{from}–{to}",
+    "fullName": "نام کامل",
+    "previousNames": "نام‌های قبلی",
+    "location": "مکان",
+    "coordinates": "مختصات",
+    "openMap": "نمایش در OpenStreetMap",
+    "length": "طول هر دور",
+    "turns": "پیچ‌ها",
+    "type": "نوع",
+    "direction": "جهت",
+    "racesHeldLabel": "مسابقات برگزارشده",
+    "firstLast": "اولین / آخرین",
+    "layouts": "طرح‌های پیست",
+    "layout": "طرح",
+    "usedIn": "سال‌های استفاده",
+    "history": "تاریخچه‌ی مسابقات",
+    "winner": "برنده",
+    "pole": "پول",
+    "fastestLap": "سریع‌ترین دور",
+    "mostWins": "بیشترین پیروزی",
+    "mostPoles": "بیشترین پول",
+    "mostTeamWins": "بیشترین پیروزی تیم‌ها",
+    "year": "سال",
+    "noRaces": "مسابقه‌ی قهرمانی‌ای در این پیست ثبت نشده است."
+  },
+  "Nav": {
+    "circuits": "پیست‌ها",
+    "records": "رکوردها",
+    "seasons": "فصل‌ها",
+    "playground": "زمین بازی داده",
+    "credits": "منابع و اعتبارها",
+    "explore": "کاوش"
+  },
+  "Records": {
+    "kicker": "رکوردهای تمام دوران",
+    "title": "رکوردها",
+    "intro": "رکوردهای دوران حرفه‌ای در همه‌ی فصل‌های قهرمانی جهان از ۱۹۵۰. مجموع امتیازها بین دوره‌ها قابل مقایسه نیست، چون سیستم امتیازدهی بارها تغییر کرده است.",
+    "drivers": "رانندگان",
+    "constructors": "سازندگان",
+    "winners": "برندگان مسابقه",
+    "youngestWinners": "جوان‌ترین برندگان",
+    "oldestWinners": "مسن‌ترین برندگان",
+    "furthestBack": "پیروزی از عقب‌ترین جایگاه گرید",
+    "age": "{years} سال و {days} روز",
+    "gridSlot": "P{grid}",
+    "driver": {
+      "total_race_wins": "پیروزی‌ها",
+      "total_championship_wins": "قهرمانی‌های جهان",
+      "total_podiums": "سکوها",
+      "total_pole_positions": "پول پوزیشن‌ها",
+      "total_fastest_laps": "سریع‌ترین دورها",
+      "total_grand_slams": "گرند اسلم‌ها",
+      "total_race_starts": "شروع مسابقه",
+      "total_driver_of_the_day": "عنوان راننده‌ی روز"
+    },
+    "constructor": {
+      "total_race_wins": "پیروزی‌ها",
+      "total_championship_wins": "قهرمانی‌های سازندگان",
+      "total_1_and_2_finishes": "اول و دوم شدن هم‌زمان",
+      "total_pole_positions": "پول پوزیشن‌ها",
+      "total_podiums": "سکوها",
+      "total_race_starts": "شروع مسابقه"
+    }
+  },
+  "Manufacturer": {
+    "engineKicker": "سازنده‌ی موتور",
+    "tyreKicker": "سازنده‌ی لاستیک",
+    "starts": "شروع‌ها",
+    "seasons": "فصل به فصل"
+  },
+  "Footer": {
+    "nav": "سایت",
+    "data": "داده: F1DB (CC BY 4.0). F1Lab یک پروژه‌ی غیررسمی و غیرتجاری هواداری است و ارتباطی با شرکت‌های فرمول یک ندارد. F1، FORMULA ONE و نشان‌های مرتبط علائم تجاری Formula One Licensing B.V. هستند."
   }
 }
