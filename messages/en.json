@@ -169,7 +169,30 @@
         "title": "Data playground",
         "copy": "SQL in your browser, driver comparisons, what-if points and lap telemetry"
       }
-    }
+    },
+    "reelTitle": "Seventy-seven seasons, decade by decade",
+    "decadeLabel": "{decade}s",
+    "races": "Races",
+    "circuits": "Circuits",
+    "mostWins": "Most wins",
+    "mostTitles": "Most titles",
+    "openDecade": "Open {year}",
+    "figuresTitle": "The archive in figures",
+    "figure": {
+      "seasons": "Seasons",
+      "races": "Races",
+      "drivers": "Drivers",
+      "constructors": "Constructors",
+      "circuits": "Circuits",
+      "laps": "Laps timed"
+    },
+    "playgroundCta": "Open the data playground",
+    "chaptersTitle": "Chapters",
+    "nightTitle": "{count} circuits, from dune roads to night streets",
+    "nightCopy": "Layouts, winners and records for every venue that has hosted a World Championship race.",
+    "nightCta": "Explore circuits",
+    "recordsCta": "All-time records",
+    "heroSlate": "RB19 · Spielberg · 2023"
   },
   "Grid": {
     "breadcrumb": "Season",
@@ -528,7 +551,8 @@
       "wikipedia": "Biography summaries in English and Persian.",
       "wikidata": "Links between records and Wikipedia / Commons.",
       "commons": "Photos, logos and circuit maps."
-    }
+    },
+    "stillsTitle": "Cinematic stills ({count})"
   },
   "Playground": {
     "kicker": "Runs in your browser",
@@ -685,5 +709,19 @@
         "body": "One point for the fastest lap in 1950–1959, and again from 2019 to 2024 for drivers finishing in the top ten. It was removed for 2025."
       }
     }
+  },
+  "Stills": {
+    "hero-sparks": "Max Verstappen's Red Bull RB19 throwing sparks through a corner at the 2023 Austrian Grand Prix",
+    "night-singapore": "Singapore's Marina Bay street circuit lit up at night, seen from above the city",
+    "era-1950": "The start of a 1950s Grand Prix on a dune circuit, in black and white",
+    "era-1960": "A green Lotus 49 at speed past straw bales",
+    "era-1970": "Ferraris of Lauda and Regazzoni leading the start of the 1975 Italian Grand Prix",
+    "era-1980": "Ayrton Senna's red and white McLaren MP4/4 at speed, the background blurred",
+    "era-1990": "Both Williams FW14B cars in the pit lane at Hockenheim in 1992",
+    "era-2000": "Michael Schumacher's Ferrari F2004 at Silverstone in 2004",
+    "era-2010": "Two Red Bull cars side by side throwing sparks in Malaysia, 2016",
+    "era-2020": "Lewis Hamilton's black Mercedes W11 at the 2020 Tuscan Grand Prix",
+    "duel-2017": "Max Verstappen overtaking Lewis Hamilton into a corner in Malaysia, 2017, sparks under both cars",
+    "sparks-2025": "Lando Norris's McLaren throwing sparks at the 2025 Japanese Grand Prix"
   }
 }

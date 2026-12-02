@@ -8,7 +8,8 @@ import { SimpleNavbar } from "@/components/archive/simple-navbar";
 import { ArchiveHeaderSkeleton } from "@/components/chrome/archive-header-skeleton";
 import { CircuitDetail } from "@/components/circuit/circuit-detail";
 import { TrackMap } from "@/components/circuit/track-map";
-import { LicensedPhoto } from "@/components/media/licensed-photo";
+import { PageHero } from "@/components/cinema/page-hero";
+import { decadeStill } from "@/lib/cinema/stills";
 import { getPrimaryImage } from "@/lib/media/media";
 import { WikiSummary } from "@/components/wiki/wiki-summary";
 import { routing } from "@/i18n/routing";
@@ -48,15 +49,29 @@ async function CircuitPageContent({ params }: CircuitPageProps) {
   const circuit = await loadCircuit(id);
   if (!circuit) notFound();
   const resolved = hasLocale(routing.locales, locale) ? locale : routing.defaultLocale;
-  const [nav, photo] = await Promise.all([
+  const [nav, photo, stills, ct] = await Promise.all([
     getTranslations({ locale: resolved, namespace: "Nav" }),
     getPrimaryImage("circuit", circuit.id, "photo"),
+    getTranslations({ locale: resolved, namespace: "Stills" }),
+    getTranslations({ locale: resolved, namespace: "Circuit" }),
   ]);
+  const fallback = decadeStill(circuit.lastYear ?? 2026);
 
   return (
     <ArchivePageShell
       header={
         <SimpleNavbar crumbs={[{ href: CIRCUITS_HREF, label: nav("circuits") }, { label: circuit.name }]} />
+      }
+      hero={
+        <PageHero
+          still={photo ? { src: photo.url, credit: photo.credit, pageUrl: photo.pageUrl } : fallback}
+          alt={photo ? circuit.fullName : stills(fallback.id)}
+          slate={`${circuit.placeName} · ${circuit.latitude.toFixed(3)}, ${circuit.longitude.toFixed(3)}`}
+          kicker={`${ct("kicker")} · ${circuit.countryName ?? ""}`}
+          title={circuit.name}
+          titleLang="en"
+          subtitle={<p lang="en">{circuit.fullName}{circuit.previousNames ? ` · ${circuit.previousNames}` : ""}</p>}
+        />
       }
     >
       <CircuitDetail
@@ -64,7 +79,6 @@ async function CircuitPageContent({ params }: CircuitPageProps) {
         map={
           <div className="grid gap-3">
             <TrackMap circuitId={circuit.id} name={circuit.name} />
-            {photo ? <LicensedPhoto image={photo} alt={circuit.fullName} /> : null}
           </div>
         }
       />

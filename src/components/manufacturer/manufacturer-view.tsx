@@ -1,5 +1,4 @@
 import { useTranslations } from "next-intl";
-import { CountryFlag } from "@/components/chrome/country-flag";
 import { DataTable, type DataColumn } from "@/components/archive/data-table";
 import { Mono, TeamCell } from "@/components/archive/entity-cells";
 import { Panel } from "@/components/archive/panel";
@@ -26,7 +25,7 @@ export function ManufacturerView({ profile }: { profile: ManufacturerProfile }) 
       key: "year",
       header: common("season"),
       cell: (row) => (
-        <Link href={seasonHref(row.year)} className="font-black tabular-nums hover:text-red-300">
+        <Link href={seasonHref(row.year)} className="tabular-nums hover:text-signal-ink font-semibold">
           {row.year}
         </Link>
       ),
@@ -54,21 +53,14 @@ export function ManufacturerView({ profile }: { profile: ManufacturerProfile }) 
 
   return (
     <>
-      <section className="rounded-3xl border border-white/10 bg-white/3 p-5 md:p-8">
-        <span className="text-[10px] font-black uppercase tracking-[0.18em] text-red-400">
-          {t(profile.kind === "engine" ? "engineKicker" : "tyreKicker")}
-        </span>
-        <h1 lang="en" className="mt-1 flex items-center gap-3 text-4xl font-black uppercase tracking-[-0.06em] text-white md:text-5xl">
-          <CountryFlag alpha2={profile.countryAlpha2} name={profile.countryName} className="scale-150" />
-          {profile.name}
-        </h1>
-        <dl className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7">
+      <section data-reveal>
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4 lg:grid-cols-7">
           {stats
             .filter(([, value]) => value !== null)
             .map(([label, value]) => (
-              <div key={label} className="rounded-2xl border border-white/10 bg-black/20 px-3 py-2">
-                <dt className="text-[10px] font-bold uppercase tracking-[0.14em] text-white/55">{label}</dt>
-                <dd className="mt-0.5 text-xl font-black tabular-nums text-white">{value}</dd>
+              <div key={label} className="border-t border-line pt-3">
+                <dt className="t-kicker">{label}</dt>
+                <dd className="t-display figure mt-2 text-4xl text-fg-1">{value}</dd>
               </div>
             ))}
         </dl>

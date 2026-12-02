@@ -24,7 +24,7 @@ function decodeSql(value: string) {
   }
 }
 
-export const buttonClass = `rounded-lg border border-white/15 px-3 py-1.5 text-xs font-bold text-white/85 transition hover:border-red-400/60 hover:text-white disabled:opacity-40 ${focusRing}`;
+export const buttonClass = `rounded-lg border border-line-strong px-3 py-1.5 text-xs font-medium text-fg-1 transition-colors hover:border-signal/60 hover:text-fg-1 disabled:opacity-40 ${focusRing}`;
 
 export function SqlTab({ manifest }: { manifest: PlaygroundManifest }) {
   const t = useTranslations("Playground");
@@ -89,10 +89,10 @@ export function SqlTab({ manifest }: { manifest: PlaygroundManifest }) {
     <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_16rem]">
       <div className="grid min-w-0 gap-3">
         <div className="flex flex-wrap items-center gap-2">
-          <label className="flex items-center gap-2 text-xs text-white/70">
+          <label className="flex items-center gap-2 text-xs text-fg-2">
             {t("samples")}
             <select
-              className="max-w-[16rem] rounded-lg border border-white/15 bg-black/40 px-2 py-1 text-xs text-white"
+              className="max-w-[16rem] rounded-lg border border-line-strong bg-ink-0/70 px-2 py-1 text-xs text-fg-1"
               defaultValue=""
               onChange={(event) => {
                 const sample = SAMPLE_QUERIES.find((s) => s.id === event.target.value);
@@ -123,24 +123,24 @@ export function SqlTab({ manifest }: { manifest: PlaygroundManifest }) {
               type="button"
               onClick={() => void run()}
               disabled={running}
-              className={`rounded-lg bg-red-500 px-4 py-1.5 text-xs font-black uppercase tracking-[0.12em] text-white hover:bg-red-400 disabled:opacity-50 ${focusRing}`}
+              className={`rounded-lg bg-signal px-4 py-1.5 text-xs text-fg-1 hover:bg-signal-ink disabled:opacity-50 font-semibold ${focusRing}`}
             >
               {running ? t("running") : t("run")}
             </button>
           </div>
         </div>
         <CodeEditor value={query} onChange={setQuery} onRun={() => void run()} schema={schema} label={t("editorLabel")} />
-        <p className="text-[11px] text-white/45">{t("editorHint")}</p>
+        <p className="text-[11px] text-fg-3">{t("editorHint")}</p>
 
         {error ? (
-          <pre role="alert" dir="ltr" className="whitespace-pre-wrap rounded-xl border border-red-500/40 bg-red-500/10 p-3 text-xs text-red-200">
+          <pre role="alert" dir="ltr" className="whitespace-pre-wrap rounded-xl border border-signal/40 bg-signal/10 p-3 text-xs text-signal-ink">
             {error}
           </pre>
         ) : null}
 
         {result ? (
           <section className="grid gap-2">
-            <div className="flex flex-wrap items-center gap-3 text-xs text-white/60">
+            <div className="flex flex-wrap items-center gap-3 text-xs text-fg-2">
               <span>{t("rowsInfo", { rows: result.rowCount, ms: result.ms })}</span>
               {result.truncated ? <span className="text-amber-200">{t("truncated", { max: result.rows.length })}</span> : null}
               <div className="ms-auto flex gap-1" role="group" aria-label={t("viewAs")}>
@@ -150,7 +150,7 @@ export function SqlTab({ manifest }: { manifest: PlaygroundManifest }) {
                     type="button"
                     aria-pressed={view === v}
                     onClick={() => setView(v)}
-                    className={`rounded-md px-2 py-1 font-bold ${view === v ? "bg-white/15 text-white" : "text-white/60 hover:text-white"} ${focusRing}`}
+                    className={`rounded-md px-2 py-1 font-medium ${view === v ? "bg-white/15 text-fg-1" : "text-fg-2 hover:text-fg-1"} ${focusRing}`}
                   >
                     {t(v === "table" ? "viewTable" : "viewChart")}
                   </button>
@@ -162,19 +162,19 @@ export function SqlTab({ manifest }: { manifest: PlaygroundManifest }) {
         ) : null}
       </div>
 
-      <aside className="min-w-0 rounded-2xl border border-white/10 bg-black/20 p-3 text-xs" aria-label={t("schema")}>
-        <h3 className="mb-2 font-bold uppercase tracking-[0.14em] text-white/60">{t("schema")}</h3>
+      <aside className="min-w-0 rounded-2xl border border-line bg-ink-0/50 p-3 text-xs" aria-label={t("schema")}>
+        <h3 className="mb-2 font-medium text-fg-2">{t("schema")}</h3>
         <ul className="grid gap-1" dir="ltr">
           {manifest.tables.map((table) => (
             <li key={table.name}>
               <details>
-                <summary className="cursor-pointer text-white/85 hover:text-white">
-                  {table.name} <span className="text-white/40">{table.rows.toLocaleString("en")}</span>
+                <summary className="cursor-pointer text-fg-1 hover:text-fg-1">
+                  {table.name} <span className="text-fg-3">{table.rows.toLocaleString("en")}</span>
                 </summary>
-                <ul className="ms-3 mt-1 grid gap-0.5 text-white/55">
+                <ul className="ms-3 mt-1 grid gap-0.5 text-fg-3">
                   {table.columns.map((column) => (
                     <li key={column.name}>
-                      {column.name} <span className="text-white/30">{column.type.toLowerCase()}</span>
+                      {column.name} <span className="text-fg-3">{column.type.toLowerCase()}</span>
                     </li>
                   ))}
                 </ul>
@@ -182,7 +182,7 @@ export function SqlTab({ manifest }: { manifest: PlaygroundManifest }) {
             </li>
           ))}
         </ul>
-        <p className="mt-3 text-[11px] text-white/40">{t("dataVersion", { version: manifest.version, release: manifest.f1dbRelease ?? "?" })}</p>
+        <p className="mt-3 text-[11px] text-fg-3">{t("dataVersion", { version: manifest.version, release: manifest.f1dbRelease ?? "?" })}</p>
       </aside>
     </div>
   );

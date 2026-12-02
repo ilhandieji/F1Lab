@@ -16,14 +16,18 @@ export function Panel({ kicker, title, children, id, role, labelledBy, actions }
       id={id}
       role={role}
       aria-labelledby={labelledBy}
-      className="rounded-3xl border border-white/10 bg-white/3 p-4 md:p-5"
+      data-reveal
+      className="rounded-2xl border border-line bg-ink-2 p-4 md:p-6"
     >
-      <div className="mb-4 flex flex-wrap items-end justify-between gap-3 border-b border-white/10 pb-3">
+      <div className="mb-5 flex flex-wrap items-end justify-between gap-3 border-b border-line pb-4">
         <div>
           {kicker ? (
-            <span className="text-[11px] font-black uppercase tracking-[0.18em] text-red-400">{kicker}</span>
+            <span className="t-slate flex items-center gap-2 text-fg-3">
+              <span className="tally" aria-hidden="true" />
+              {kicker}
+            </span>
           ) : null}
-          <h2 className="text-xl font-black tracking-[-0.04em] text-white">{title}</h2>
+          <h2 className="t-title mt-1 text-2xl text-fg-1 md:text-3xl">{title}</h2>
         </div>
         {actions}
       </div>

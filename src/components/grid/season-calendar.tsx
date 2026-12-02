@@ -15,11 +15,11 @@ export function SeasonCalendarView({ calendar }: { calendar: SeasonCalendar }) {
   const { year } = calendar;
 
   const columns: DataColumn<CalendarRace>[] = [
-    { key: "round", header: race("colPos"), cell: (row) => <span className="font-black tabular-nums">{row.round}</span>, className: "w-12" },
+    { key: "round", header: race("colPos"), cell: (row) => <span className="tabular-nums font-semibold">{row.round}</span>, className: "w-12" },
     {
       key: "date",
       header: race("date"),
-      cell: (row) => <span className="tabular-nums text-white/65">{row.date}</span>,
+      cell: (row) => <span className="tabular-nums text-fg-2">{row.date}</span>,
       className: "w-28",
     },
     {
@@ -34,7 +34,7 @@ export function SeasonCalendarView({ calendar }: { calendar: SeasonCalendar }) {
             href={raceHref(year, row.round)}
           />
           {row.hasSprint ? (
-            <span className="rounded-sm border border-white/25 px-1 py-0.5 text-[10px] font-bold uppercase text-white/70">
+            <span className="rounded-sm border border-line-strong px-1 py-0.5 text-[10px] font-medium text-fg-2">
               {race("tabSprint")}
             </span>
           ) : null}
@@ -45,7 +45,7 @@ export function SeasonCalendarView({ calendar }: { calendar: SeasonCalendar }) {
       key: "circuit",
       header: race("circuit"),
       cell: (row) => (
-        <Link href={circuitHref(row.circuitId)} lang="en" className="text-white/70 hover:text-red-300">
+        <Link href={circuitHref(row.circuitId)} lang="en" className="text-fg-2 hover:text-signal-ink">
           {row.circuitName}
         </Link>
       ),
@@ -53,12 +53,12 @@ export function SeasonCalendarView({ calendar }: { calendar: SeasonCalendar }) {
     {
       key: "winner",
       header: t("winner"),
-      cell: (row) => (row.winner ? <DriverCell driver={row.winner} season={year} /> : <span className="text-white/35">—</span>),
+      cell: (row) => (row.winner ? <DriverCell driver={row.winner} season={year} /> : <span className="text-fg-3">—</span>),
     },
     {
       key: "team",
       header: race("colTeam"),
-      cell: (row) => (row.winnerTeam ? <TeamCell team={row.winnerTeam} season={year} /> : <span className="text-white/35">—</span>),
+      cell: (row) => (row.winnerTeam ? <TeamCell team={row.winnerTeam} season={year} /> : <span className="text-fg-3">—</span>),
     },
   ];
 
@@ -73,7 +73,7 @@ export function SeasonProgressionView({ calendar }: { calendar: SeasonCalendar }
   const t = useTranslations("Grid");
   return (
     <Panel kicker={calendar.year} title={t("progressionTitle")}>
-      <p className="mb-3 text-xs text-white/55">{t("progressionNote")}</p>
+      <p className="mb-3 text-xs text-fg-3">{t("progressionNote")}</p>
       <SeasonProgression year={calendar.year} races={calendar.races} progression={calendar.progression} />
     </Panel>
   );

@@ -5,7 +5,10 @@ import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { ArchivePageShell } from "@/components/archive/archive-page-shell";
 import { ArchiveHeaderSkeleton } from "@/components/chrome/archive-header-skeleton";
-import { RaceHero } from "@/components/race/race-hero";
+import { PageHero } from "@/components/cinema/page-hero";
+import { RaceHero, RaceHeroSubtitle } from "@/components/race/race-hero";
+import { decadeStill } from "@/lib/cinema/stills";
+import { getPrimaryImage } from "@/lib/media/media";
 import { RaceNavbar } from "@/components/race/race-navbar";
 import { RaceTabContent } from "@/components/race/race-panels";
 import { routing } from "@/i18n/routing";
@@ -44,7 +47,17 @@ async function RacePageContent({ params, searchParams }: RacePageProps) {
   const race = await getRaceWeekend(parsed.year, parsed.round);
   if (!race) notFound();
 
-  const [lapAvailability, weather] = await Promise.all([getRaceLapAvailability(race.id), getRaceWeather(race.id)]);
+  const [lapAvailability, weather, circuitPhoto, stills] = await Promise.all([
+    getRaceLapAvailability(race.id),
+    getRaceWeather(race.id),
+    getPrimaryImage("circuit", race.circuit.id, "photo"),
+    getTranslations("Stills"),
+  ]);
+  const t = await getTranslations("Race");
+  const fallback = decadeStill(race.year);
+  const heroStill = circuitPhoto
+    ? { src: circuitPhoto.url, credit: circuitPhoto.credit, pageUrl: circuitPhoto.pageUrl }
+    : fallback;
   const tabs = availableRaceTabs(race, lapAvailability);
   const tabValue = (await searchParams).tab;
   const tabRaw = Array.isArray(tabValue) ? tabValue[0] : tabValue;
@@ -57,6 +70,17 @@ async function RacePageContent({ params, searchParams }: RacePageProps) {
   return (
     <ArchivePageShell
       mainId="race-main-content"
+      hero={
+        <PageHero
+          still={heroStill}
+          alt={circuitPhoto ? race.circuit.name : stills(fallback.id)}
+          slate={`R${race.round} · ${race.circuit.name} · ${race.date}`}
+          kicker={`${t("roundOf", { round: race.round, total: race.roundsInSeason })} · ${race.year}`}
+          title={race.grandPrixName}
+          titleLang="en"
+          subtitle={<RaceHeroSubtitle race={race} />}
+        />
+      }
       header={
         <Suspense fallback={<ArchiveHeaderSkeleton />}>
           <RaceNavbar

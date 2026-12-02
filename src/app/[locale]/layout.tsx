@@ -1,16 +1,23 @@
 import { Suspense, type CSSProperties, type ReactNode } from "react";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Inter, Vazirmatn } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif, Vazirmatn } from "next/font/google";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import { ScrollToTop } from "@/components/chrome/scroll-to-top";
 import { SiteFooter } from "@/components/chrome/site-footer";
+import { MotionBoot } from "@/components/motion/motion-boot";
+import { MotionRoot } from "@/components/motion/motion-root";
 import { routing } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-display-face",
+  display: "swap",
+});
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -65,6 +72,7 @@ export default async function RootLayout({
 
   return (
     <html
+      suppressHydrationWarning
       lang={locale}
       dir={direction}
       className={cn(
@@ -73,18 +81,20 @@ export default async function RootLayout({
         "antialiased",
         geistSans.variable,
         geistMono.variable,
-        inter.variable,
+        instrumentSerif.variable,
         locale === "fa" && vazirmatn.variable,
         "font-sans",
       )}
       style={
-        locale === "fa"
-          ? ({ ["--font-sans"]: "var(--font-fa), sans-serif" } as CSSProperties)
-          : undefined
+        {
+          ["--font-sans"]: locale === "fa" ? "var(--font-fa), sans-serif" : "var(--font-geist-sans), sans-serif",
+        } as CSSProperties
       }
     >
-      <body className="min-h-full bg-[#07080c] text-white">
+      <body className="min-h-full bg-ink-1 text-fg-1">
+        <MotionBoot />
         <NextIntlClientProvider locale={locale} messages={messages}>
+          <MotionRoot />
           <Suspense fallback={null}>
             <ScrollToTop />
           </Suspense>

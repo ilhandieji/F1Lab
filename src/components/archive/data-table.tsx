@@ -29,7 +29,7 @@ export function DataTable<T>({
   emptyText,
 }: DataTableProps<T>) {
   if (rows.length === 0 && emptyText) {
-    return <p className="text-sm text-white/70">{emptyText}</p>;
+    return <p className="text-sm text-fg-2">{emptyText}</p>;
   }
 
   return (
@@ -37,12 +37,12 @@ export function DataTable<T>({
       <table dir="ltr" className="w-full border-collapse text-sm" style={{ minWidth }}>
         {caption ? <caption className="sr-only">{caption}</caption> : null}
         <thead>
-          <tr className="text-xs font-bold uppercase tracking-[0.12em] text-white/70">
+          <tr className="text-xs font-medium text-fg-2">
             {columns.map((column) => (
               <th
                 key={column.key}
                 scope="col"
-                className={`pb-2 pe-3 align-bottom font-bold ${alignClass[column.align ?? "start"]} ${column.className ?? ""}`}
+                className={`pb-2 pe-3 align-bottom font-medium ${alignClass[column.align ?? "start"]} ${column.className ?? ""}`}
               >
                 {column.header}
               </th>
@@ -51,7 +51,7 @@ export function DataTable<T>({
         </thead>
         <tbody>
           {rows.map((row, index) => (
-            <tr key={rowKey(row, index)} className="border-t border-white/10">
+            <tr key={rowKey(row, index)} className="border-t border-line">
               {columns.map((column) => (
                 <td
                   key={column.key}

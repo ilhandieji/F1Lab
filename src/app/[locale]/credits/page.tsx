@@ -7,7 +7,9 @@ import { ArchivePageShell } from "@/components/archive/archive-page-shell";
 import { Panel } from "@/components/archive/panel";
 import { SimpleNavbar } from "@/components/archive/simple-navbar";
 import { ArchiveHeaderSkeleton } from "@/components/chrome/archive-header-skeleton";
+import { PageHero } from "@/components/cinema/page-hero";
 import { routing } from "@/i18n/routing";
+import { allStills, getStill } from "@/lib/cinema/stills";
 import { getCreditedImages } from "@/lib/media/media";
 
 type CreditsPageProps = PageProps<"/[locale]/credits">;
@@ -42,30 +44,53 @@ async function CreditsContent({ params }: CreditsPageProps) {
   await connection();
   const { locale } = await params;
   const resolved = hasLocale(routing.locales, locale) ? locale : routing.defaultLocale;
-  const [t, nav, images] = await Promise.all([
+  const [t, nav, images, stills] = await Promise.all([
     getTranslations({ locale: resolved, namespace: "Credits" }),
     getTranslations({ locale: resolved, namespace: "Nav" }),
     getCreditedImages(),
+    getTranslations({ locale: resolved, namespace: "Stills" }),
   ]);
+  const cinema = allStills();
   const byKind = Map.groupBy(images, (image) => image.entityKind);
 
   return (
-    <ArchivePageShell header={<SimpleNavbar crumbs={[{ label: nav("credits") }]} />}>
-      <section className="rounded-3xl border border-white/10 bg-white/3 p-5 md:p-8">
-        <h1 className="text-4xl font-black uppercase tracking-[-0.06em] text-white md:text-5xl">{t("title")}</h1>
-        <p className="mt-2 max-w-3xl text-sm leading-6 text-white/65">{t("intro")}</p>
-      </section>
+    <ArchivePageShell
+      header={<SimpleNavbar crumbs={[{ label: nav("credits") }]} />}
+      hero={
+        <PageHero
+          still={getStill("era-1950")}
+          alt={stills("era-1950")}
+          slate="Zandvoort · 1950s"
+          title={t("title")}
+          subtitle={t("intro")}
+        />
+      }
+    >
 
       <div className="mt-6">
         <Panel title={t("data")}>
           <ul className="grid gap-2 text-sm sm:grid-cols-2">
             {DATA_SOURCES.map((source) => (
-              <li key={source.id} className="rounded-xl border border-white/10 bg-black/20 px-3 py-2">
-                <a href={source.url} target="_blank" rel="noopener noreferrer" lang="en" className="font-bold text-white hover:text-red-300">
+              <li key={source.id} className="rounded-xl border border-line bg-ink-0/50 px-3 py-2">
+                <a href={source.url} target="_blank" rel="noopener noreferrer" lang="en" className="font-medium text-fg-1 hover:text-signal-ink">
                   {source.name}
                 </a>
-                <span lang="en" className="ms-2 text-xs text-white/55">{source.license}</span>
-                <p className="mt-0.5 text-xs text-white/60">{t(`sources.${source.id}`)}</p>
+                <span lang="en" className="ms-2 text-xs text-fg-3">{source.license}</span>
+                <p className="mt-0.5 text-xs text-fg-2">{t(`sources.${source.id}`)}</p>
+              </li>
+            ))}
+          </ul>
+        </Panel>
+      </div>
+
+      <div className="mt-6">
+        <Panel title={t("stillsTitle", { count: cinema.length })}>
+          <ul className="grid gap-1 text-xs text-fg-2" dir="ltr" lang="en">
+            {cinema.map((still) => (
+              <li key={still.id}>
+                <a href={still.pageUrl} target="_blank" rel="noopener noreferrer" className="underline decoration-line-strong underline-offset-2 hover:text-fg-1">
+                  {still.credit}
+                </a>
               </li>
             ))}
           </ul>
@@ -74,23 +99,23 @@ async function CreditsContent({ params }: CreditsPageProps) {
 
       <div className="mt-6">
         <Panel title={t("images", { count: images.length })}>
-          <p className="mb-3 text-xs text-white/55">{t("imagesNote")}</p>
+          <p className="mb-3 text-xs text-fg-3">{t("imagesNote")}</p>
           {[...byKind].map(([kind, list]) => (
-            <details key={kind} className="mb-2 rounded-xl border border-white/10 bg-black/20 px-3 py-2">
-              <summary className="cursor-pointer text-sm font-bold text-white">
+            <details key={kind} className="mb-2 rounded-xl border border-line bg-ink-0/50 px-3 py-2">
+              <summary className="cursor-pointer text-sm font-medium text-fg-1">
                 {t(`kind.${kind}` as "kind.driver")} ({list.length})
               </summary>
-              <ul className="mt-2 grid gap-1 text-xs text-white/65" dir="ltr" lang="en">
+              <ul className="mt-2 grid gap-1 text-xs text-fg-2" dir="ltr" lang="en">
                 {list.map((image) => (
                   <li key={`${image.entityId}-${image.fileTitle}`}>
-                    <span className="text-white/45">{image.entityId} · </span>
-                    <a href={image.pageUrl} target="_blank" rel="noopener noreferrer" className="underline decoration-white/15 underline-offset-2 hover:text-white">
+                    <span className="text-fg-3">{image.entityId} · </span>
+                    <a href={image.pageUrl} target="_blank" rel="noopener noreferrer" className="underline decoration-white/15 underline-offset-2 hover:text-fg-1">
                       {image.credit}
                     </a>
                     {image.licenseUrl ? (
                       <>
                         {" · "}
-                        <a href={image.licenseUrl} target="_blank" rel="noopener noreferrer license" className="hover:text-white">
+                        <a href={image.licenseUrl} target="_blank" rel="noopener noreferrer license" className="hover:text-fg-1">
                           {image.license}
                         </a>
                       </>

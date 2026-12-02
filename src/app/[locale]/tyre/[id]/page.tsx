@@ -6,7 +6,9 @@ import { notFound } from "next/navigation";
 import { ArchivePageShell } from "@/components/archive/archive-page-shell";
 import { SimpleNavbar } from "@/components/archive/simple-navbar";
 import { ArchiveHeaderSkeleton } from "@/components/chrome/archive-header-skeleton";
+import { PageHero } from "@/components/cinema/page-hero";
 import { ManufacturerView } from "@/components/manufacturer/manufacturer-view";
+import { decadeStill } from "@/lib/cinema/stills";
 import { routing } from "@/i18n/routing";
 import { getManufacturerProfile } from "@/lib/manufacturer/manufacturer";
 
@@ -39,8 +41,22 @@ async function Content({ params }: PagePropstyre) {
   const { id } = await params;
   const profile = await load(id);
   if (!profile) notFound();
+  const [mt, stills] = await Promise.all([getTranslations("Manufacturer"), getTranslations("Stills")]);
+  const still = decadeStill(profile.seasons[0]?.year ?? 2026);
   return (
-    <ArchivePageShell header={<SimpleNavbar crumbs={[{ label: profile.name }]} />}>
+    <ArchivePageShell
+      header={<SimpleNavbar crumbs={[{ label: profile.name }]} />}
+      hero={
+        <PageHero
+          still={still}
+          alt={stills(still.id)}
+          slate={`${profile.name} · ${profile.seasons.at(-1)?.year ?? ""}–${profile.seasons[0]?.year ?? ""}`}
+          kicker={`${mt("tyreKicker")} · ${profile.countryName ?? ""}`}
+          title={profile.name}
+          titleLang="en"
+        />
+      }
+    >
       <ManufacturerView profile={profile} />
     </ArchivePageShell>
   );

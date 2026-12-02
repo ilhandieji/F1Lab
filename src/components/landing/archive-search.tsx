@@ -22,7 +22,7 @@ type ArchiveHit =
 function SearchFieldSkeleton() {
   return (
     <div
-      className="mt-8 h-[3.25rem] max-w-xl rounded-2xl border border-white/15 bg-white/5"
+      className="mt-8 h-[3.25rem] max-w-xl rounded-2xl border border-line-strong bg-ink-3"
       aria-hidden="true"
     />
   );
@@ -202,8 +202,8 @@ export function ArchiveSearchField({
           type="button"
           role="option"
           aria-selected={selected}
-          className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-start text-sm transition hover:bg-white/10 ${focusRing} ${
-            selected ? "bg-white/10" : ""
+          className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-start text-sm transition hover:bg-ink-4 ${focusRing} ${
+            selected ? "bg-ink-4" : ""
           }`}
           onMouseEnter={() => setActiveIndex(index)}
           onClick={() => onSelect(entry)}
@@ -217,7 +217,7 @@ export function ArchiveSearchField({
           ) : entry.kind === "circuit" ? (
             <span
               aria-hidden="true"
-              className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-white/10 text-[10px] font-black text-red-300"
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-line text-[10px] text-signal-ink font-semibold"
             >
               {entry.hit.totalRacesHeld}
             </span>
@@ -236,15 +236,15 @@ export function ArchiveSearchField({
                       : entry.hit.country
                 }
               />
-              <span className="truncate font-semibold text-white">{label}</span>
+              <span className="truncate font-semibold text-fg-1">{label}</span>
             </span>
             {secondary ? (
-              <span className="mt-0.5 block truncate text-xs text-white/55">{secondary}</span>
+              <span className="mt-0.5 block truncate text-xs text-fg-3">{secondary}</span>
             ) : null}
             {entry.kind !== "circuit" && entry.hit.championshipWins > 0 ? (
               <span
-                className={`mt-0.5 block text-[10px] font-bold uppercase tracking-[0.12em] ${
-                  entry.kind === "driver" ? "text-red-300" : "text-white/55"
+                className={`mt-0.5 block text-[10px] font-medium ${
+                  entry.kind === "driver" ? "text-signal-ink" : "text-fg-3"
                 }`}
               >
                 {t("titles", { count: entry.hit.championshipWins, code: entry.kind === "driver" ? "WDC" : "WCC" })}
@@ -272,7 +272,7 @@ export function ArchiveSearchField({
         value={query}
         placeholder={isNav ? t("placeholderNav") : t("placeholderHero")}
         autoComplete="off"
-        className={`w-full border border-white/15 bg-white/5 text-white placeholder:text-white/40 outline-none ring-red-500/40 transition focus:border-red-500/50 focus:ring-2 ${
+        className={`w-full border border-white/15 bg-ink-3 text-fg-1 placeholder:text-fg-3 outline-none ring-red-500/40 transition focus:border-red-500/50 focus:ring-2 ${
           isNav
             ? "rounded-xl px-3 py-2 text-sm"
             : "rounded-2xl px-4 py-3 text-sm"
@@ -296,32 +296,32 @@ export function ArchiveSearchField({
         <div
           id="archive-search-listbox"
           role="listbox"
-          className={`absolute z-50 mt-2 w-[min(40rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-white/10 bg-[#0c0d12] shadow-xl ${
+          className={`absolute z-50 mt-2 w-[min(40rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-line bg-[#0c0d12] shadow-xl ${
             isNav ? "end-0" : "start-0"
           }`}
         >
           {loading ? (
-            <p className="px-3 py-2 text-sm text-white/50">{t("searching")}</p>
+            <p className="px-3 py-2 text-sm text-fg-3">{t("searching")}</p>
           ) : (
             <div className="grid max-h-80 md:grid-cols-2 md:divide-x md:divide-white/10">
               <div className="min-w-0 overflow-y-auto p-2">
-                <p className="px-3 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-white/70">
+                <p className="px-3 py-1.5 text-xs font-medium text-fg-2">
                   {t("drivers")}
                 </p>
                 {driverResults.length === 0 ? (
-                  <p className="px-3 py-2 text-sm text-white/50">{t("noDrivers")}</p>
+                  <p className="px-3 py-2 text-sm text-fg-3">{t("noDrivers")}</p>
                 ) : (
                   <ul role="group" aria-label={t("drivers")}>
                     {driverResults.map((entry) => renderOption(entry))}
                   </ul>
                 )}
               </div>
-              <div className="min-w-0 overflow-y-auto border-t border-white/10 p-2 md:border-t-0">
-                <p className="px-3 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-white/70">
+              <div className="min-w-0 overflow-y-auto border-t border-line p-2 md:border-t-0">
+                <p className="px-3 py-1.5 text-xs font-medium text-fg-2">
                   {t("teams")}
                 </p>
                 {teamResults.length === 0 ? (
-                  <p className="px-3 py-2 text-sm text-white/50">{t("noTeams")}</p>
+                  <p className="px-3 py-2 text-sm text-fg-3">{t("noTeams")}</p>
                 ) : (
                   <ul role="group" aria-label={t("teams")}>
                     {teamResults.map((entry) => renderOption(entry))}
@@ -329,7 +329,7 @@ export function ArchiveSearchField({
                 )}
                 {circuitResults.length > 0 ? (
                   <>
-                    <p className="mt-2 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-white/70">
+                    <p className="mt-2 px-3 py-1.5 text-xs font-medium text-fg-2">
                       {t("circuits")}
                     </p>
                     <ul role="group" aria-label={t("circuits")}>

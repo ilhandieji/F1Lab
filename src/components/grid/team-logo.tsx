@@ -24,7 +24,7 @@ export function TeamLogo({ team, size = "default", className = "" }: TeamLogoPro
   if (!team.logoPath) {
     return (
       <span
-        className={`${boxClass} border border-dashed border-white/20`}
+        className={`${boxClass} border border-dashed border-line-strong`}
         role="img"
         aria-label={t("logoUnavailable", { name: team.name })}
       />

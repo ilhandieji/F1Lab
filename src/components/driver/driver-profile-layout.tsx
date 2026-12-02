@@ -30,7 +30,7 @@ function DriverProfileLayoutConnected({ profile, children }: DriverProfileLayout
 
 export function DriverProfileLayout({ profile, children }: DriverProfileLayoutProps) {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#07080c]" aria-busy="true" />}>
+    <Suspense fallback={<div className="min-h-screen bg-ink-1" aria-busy="true" />}>
       <DriverProfileLayoutConnected profile={profile}>{children}</DriverProfileLayoutConnected>
     </Suspense>
   );

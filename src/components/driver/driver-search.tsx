@@ -11,7 +11,7 @@ import { distinctFullName } from "@/lib/search/name-query";
 function SearchFieldSkeleton() {
   return (
     <div
-      className="h-[3.25rem] rounded-2xl border border-white/15 bg-white/5"
+      className="h-[3.25rem] rounded-2xl border border-line-strong bg-ink-3"
       aria-hidden="true"
     />
   );
@@ -83,7 +83,7 @@ function DriverSearchField() {
         value={query}
         placeholder={t("driverSearchPlaceholder")}
         autoComplete="off"
-        className="w-full rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/40 outline-none ring-red-500/40 transition focus:border-red-500/50 focus:ring-2"
+        className="w-full rounded-2xl border border-line-strong bg-ink-3 px-4 py-3 text-sm text-fg-1 placeholder:text-fg-3 outline-none ring-red-500/40 transition-colors focus:border-red-500/50 focus:ring-2"
         onChange={(event) => onChange(event.target.value)}
         onInput={(event) => onChange(event.currentTarget.value)}
         onFocus={() => {
@@ -101,12 +101,12 @@ function DriverSearchField() {
         <ul
           id="driver-search-listbox"
           role="listbox"
-          className="absolute z-50 mt-2 max-h-64 w-full overflow-y-auto rounded-2xl border border-white/10 bg-[#0c0d12] p-2 shadow-xl"
+          className="absolute z-50 mt-2 max-h-64 w-full overflow-y-auto rounded-2xl border border-line bg-ink-2 p-2 shadow-xl"
         >
           {loading ? (
-            <li className="px-3 py-2 text-sm text-white/50">{t("searching")}</li>
+            <li className="px-3 py-2 text-sm text-fg-3">{t("searching")}</li>
           ) : results.length === 0 ? (
-            <li className="px-3 py-2 text-sm text-white/50">{t("noDriversFound")}</li>
+            <li className="px-3 py-2 text-sm text-fg-3">{t("noDriversFound")}</li>
           ) : (
             results.map((hit) => (
               <li key={hit.id}>
@@ -114,7 +114,7 @@ function DriverSearchField() {
                   type="button"
                   role="option"
                   aria-selected={false}
-                  className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-start text-sm transition hover:bg-white/10"
+                  className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-start text-sm transition-colors hover:bg-ink-4"
                   onClick={() => onSelect(hit)}
                 >
                   <DriverAvatar
@@ -125,14 +125,14 @@ function DriverSearchField() {
                     zoomable={false}
                   />
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate font-semibold text-white">{hit.name}</span>
+                    <span className="block truncate font-semibold text-fg-1">{hit.name}</span>
                     {distinctFullName(hit.name, hit.fullName) ? (
-                      <span className="mt-0.5 block truncate text-xs text-white/55">
+                      <span className="mt-0.5 block truncate text-xs text-fg-3">
                         {hit.fullName}
                       </span>
                     ) : null}
                   </span>
-                  <span className="shrink-0 text-[10px] font-black uppercase tracking-[0.12em] text-white/45">
+                  <span className="shrink-0 text-[10px] text-fg-3 font-semibold">
                     {hit.nationality}
                     {hit.championshipWins > 0 ? ` · ${hit.championshipWins}× WDC` : ""}
                   </span>

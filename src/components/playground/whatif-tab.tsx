@@ -14,7 +14,7 @@ import {
 import { sqlInt, useDuckQuery } from "./use-duck-query";
 
 const PRESET_IDS = Object.keys(POINTS_PRESETS) as PresetId[];
-const control = "rounded-lg border border-white/15 bg-black/40 px-2 py-1 text-xs text-white";
+const control = "rounded-lg border border-line-strong bg-ink-0/70 px-2 py-1 text-xs text-fg-1";
 
 export function WhatIfTab({ years }: { years: number[] }) {
   const t = useTranslations("Playground");
@@ -71,8 +71,8 @@ export function WhatIfTab({ years }: { years: number[] }) {
 
   return (
     <div className="grid gap-4">
-      <p className="text-sm text-white/65">{t("whatIfIntro")}</p>
-      <div className="flex flex-wrap items-end gap-3 text-xs text-white/70">
+      <p className="text-sm text-fg-2">{t("whatIfIntro")}</p>
+      <div className="flex flex-wrap items-end gap-3 text-xs text-fg-2">
         <label className="grid gap-1">
           {t("season")}
           <select className={control} value={year} onChange={(e) => setYear(Number(e.target.value))}>
@@ -111,16 +111,16 @@ export function WhatIfTab({ years }: { years: number[] }) {
           {t("fastestLapPoint")}
         </label>
       </div>
-      <p dir="ltr" className="text-[11px] text-white/45">
+      <p dir="ltr" className="text-[11px] text-fg-3">
         {t("pointsTable")}: {system.race.join(" · ")}
         {system.sprint.length ? ` | sprint: ${system.sprint.join(" · ")}` : ""}
       </p>
 
-      {results.loading ? <p className="text-sm text-white/60">{t("loading")}</p> : null}
-      {results.error ? <p role="alert" className="text-sm text-red-300">{results.error}</p> : null}
+      {results.loading ? <p className="text-sm text-fg-2">{t("loading")}</p> : null}
+      {results.error ? <p role="alert" className="text-sm text-signal-ink">{results.error}</p> : null}
 
       {newChampion ? (
-        <p className={`rounded-xl border px-4 py-3 text-sm font-bold ${changed ? "border-amber-300/50 bg-amber-300/10 text-amber-100" : "border-white/10 bg-black/20 text-white/80"}`}>
+        <p className={`rounded-xl border px-4 py-3 text-sm font-medium ${changed ? "border-amber-300/50 bg-amber-300/10 text-amber-100" : "border-line bg-black/20 text-fg-1"}`}>
           {changed
             ? t("championChanged", {
                 actual: String(actualChampion?.name ?? ""),
@@ -134,9 +134,9 @@ export function WhatIfTab({ years }: { years: number[] }) {
       <div className="grid gap-6 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[34rem] text-sm" dir="ltr">
-            <caption className="mb-2 text-start text-xs font-bold uppercase tracking-[0.14em] text-white/60">{t("driversWhatIf")}</caption>
+            <caption className="mb-2 text-start text-xs font-medium text-fg-2">{t("driversWhatIf")}</caption>
             <thead>
-              <tr className="text-xs text-white/60">
+              <tr className="text-xs text-fg-2">
                 <th className="pb-2 text-start">{t("newPos")}</th>
                 <th className="pb-2 text-start">{t("driver")}</th>
                 <th className="pb-2 text-end">{t("newPts")}</th>
@@ -152,14 +152,14 @@ export function WhatIfTab({ years }: { years: number[] }) {
                 const realPos = real ? Number(real.position) || null : null;
                 const delta = realPos ? realPos - entry.position : null;
                 return (
-                  <tr key={entry.id} className="border-t border-white/10">
-                    <td className="py-1.5 font-black tabular-nums">{entry.position}</td>
+                  <tr key={entry.id} className="border-t border-line">
+                    <td className="py-1.5 tabular-nums font-semibold">{entry.position}</td>
                     <td className="py-1.5">{String(real?.name ?? entry.id)}</td>
-                    <td className="py-1.5 text-end font-black tabular-nums">{entry.points}</td>
-                    <td className="py-1.5 text-end tabular-nums text-white/45">{entry.dropped || ""}</td>
-                    <td className="py-1.5 text-end tabular-nums text-white/65">{realPos ?? "—"}</td>
-                    <td className="py-1.5 text-end tabular-nums text-white/65">{real ? Number(real.points) : "—"}</td>
-                    <td className={`py-1.5 text-end tabular-nums ${delta && delta > 0 ? "text-emerald-300" : delta && delta < 0 ? "text-red-300" : "text-white/40"}`}>
+                    <td className="py-1.5 text-end tabular-nums font-semibold">{entry.points}</td>
+                    <td className="py-1.5 text-end tabular-nums text-fg-3">{entry.dropped || ""}</td>
+                    <td className="py-1.5 text-end tabular-nums text-fg-2">{realPos ?? "—"}</td>
+                    <td className="py-1.5 text-end tabular-nums text-fg-2">{real ? Number(real.points) : "—"}</td>
+                    <td className={`py-1.5 text-end tabular-nums ${delta && delta > 0 ? "text-emerald-300" : delta && delta < 0 ? "text-signal-ink" : "text-fg-3"}`}>
                       {delta ? (delta > 0 ? `+${delta}` : delta) : "·"}
                     </td>
                   </tr>
@@ -170,13 +170,13 @@ export function WhatIfTab({ years }: { years: number[] }) {
         </div>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[18rem] text-sm" dir="ltr">
-            <caption className="mb-2 text-start text-xs font-bold uppercase tracking-[0.14em] text-white/60">{t("constructorsWhatIf")}</caption>
+            <caption className="mb-2 text-start text-xs font-medium text-fg-2">{t("constructorsWhatIf")}</caption>
             <tbody>
               {constructors.slice(0, 15).map((entry) => (
-                <tr key={entry.id} className="border-t border-white/10">
-                  <td className="py-1.5 font-black tabular-nums">{entry.position}</td>
+                <tr key={entry.id} className="border-t border-line">
+                  <td className="py-1.5 tabular-nums font-semibold">{entry.position}</td>
                   <td className="py-1.5">{teamName.get(entry.id) ?? entry.id}</td>
-                  <td className="py-1.5 text-end font-black tabular-nums">{entry.points}</td>
+                  <td className="py-1.5 text-end tabular-nums font-semibold">{entry.points}</td>
                 </tr>
               ))}
             </tbody>

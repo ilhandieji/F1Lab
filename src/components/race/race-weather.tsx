@@ -20,10 +20,10 @@ export function RaceWeatherCard({ weather }: { weather: RaceWeather }) {
     ],
   ];
   return (
-    <section aria-label={t("weather")} className="mt-4 rounded-2xl border border-white/10 bg-black/20 px-4 py-3">
+    <section aria-label={t("weather")} className="mt-4 rounded-2xl border border-line bg-ink-0/50 px-4 py-3">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-white/60">{t("weather")}</h2>
-        <p className="text-[11px] text-white/45">
+        <h2 className="text-xs font-medium text-fg-2">{t("weather")}</h2>
+        <p className="text-[11px] text-fg-3">
           {weather.source === "openf1" ? t("weatherSourceOpenf1") : t("weatherSourceEra5")}
         </p>
       </div>
@@ -32,8 +32,8 @@ export function RaceWeatherCard({ weather }: { weather: RaceWeather }) {
           .filter(([, value]) => value !== null)
           .map(([label, value]) => (
             <div key={label}>
-              <dt className="text-[10px] uppercase tracking-[0.12em] text-white/50">{label}</dt>
-              <dd className={`text-sm font-bold ${label === t("rain") && weather.rainfall ? "text-sky-300" : "text-white"}`}>
+              <dt className="text-[10px] text-fg-3">{label}</dt>
+              <dd className={`text-sm font-medium ${label === t("rain") && weather.rainfall ? "text-sky-300" : "text-fg-1"}`}>
                 {value}
               </dd>
             </div>

@@ -50,12 +50,12 @@ export function CareerYearNavigation({
   return (
     <div className="flex items-center gap-2">
       <div
-        className="flex items-center gap-1 rounded-lg border border-white/10 bg-white/5 px-1.5 py-1"
+        className="flex items-center gap-1 rounded-lg border border-line bg-ink-3 px-1.5 py-1"
         aria-label={t("seasonNavigation")}
       >
         <button
           type="button"
-          className={`inline-flex h-11 w-11 items-center justify-center rounded-md border border-transparent text-white/80 transition hover:border-white/10 hover:bg-white/5 hover:text-white disabled:cursor-not-allowed disabled:opacity-30 ${focusRing}`}
+          className={`inline-flex h-11 w-11 items-center justify-center rounded-md border border-transparent text-fg-1 transition-colors hover:border-line hover:bg-ink-3 hover:text-fg-1 disabled:cursor-not-allowed disabled:opacity-30 ${focusRing}`}
           aria-label={previous ? t("previousSeason", { year: previous }) : t("noEarlierSeason")}
           disabled={previous === null}
           onClick={() => previous !== null && navigate(previous)}
@@ -63,14 +63,14 @@ export function CareerYearNavigation({
           <ChevronLeft size={16} />
         </button>
         <span
-          className="min-w-[4.5rem] text-center text-[12px] font-black uppercase tracking-[0.22em] text-white"
+          className="min-w-[4.5rem] text-center text-[12px] text-fg-1 font-semibold"
           aria-current="date"
         >
           {season}
         </span>
         <button
           type="button"
-          className={`inline-flex h-11 w-11 items-center justify-center rounded-md border border-transparent text-white/80 transition hover:border-white/10 hover:bg-white/5 hover:text-white disabled:cursor-not-allowed disabled:opacity-30 ${focusRing}`}
+          className={`inline-flex h-11 w-11 items-center justify-center rounded-md border border-transparent text-fg-1 transition-colors hover:border-line hover:bg-ink-3 hover:text-fg-1 disabled:cursor-not-allowed disabled:opacity-30 ${focusRing}`}
           aria-label={next ? t("nextSeason", { year: next }) : t("noLaterSeason")}
           disabled={next === null}
           onClick={() => next !== null && navigate(next)}
@@ -82,7 +82,7 @@ export function CareerYearNavigation({
       <div className="relative" ref={wrapperRef}>
         <button
           type="button"
-          className={`inline-flex h-11 w-11 items-center justify-center rounded-md border border-white/10 bg-white/5 text-white/80 transition hover:border-red-500/50 hover:bg-red-500/10 hover:text-white ${focusRing}`}
+          className={`inline-flex h-11 w-11 items-center justify-center rounded-md border border-line bg-ink-3 text-fg-1 transition-colors hover:border-red-500/50 hover:bg-signal/10 hover:text-fg-1 ${focusRing}`}
           aria-label={t("jumpSeason")}
           aria-expanded={open}
           aria-haspopup="dialog"
@@ -92,7 +92,7 @@ export function CareerYearNavigation({
         </button>
         {open ? (
           <div
-            className="absolute end-0 z-50 mt-2 max-h-64 w-48 overflow-y-auto rounded-xl border border-white/10 bg-[#0c0d12] p-2 shadow-xl"
+            className="absolute end-0 z-50 mt-2 max-h-64 w-48 overflow-y-auto rounded-xl border border-line bg-ink-2 p-2 shadow-xl"
             role="dialog"
             aria-label={listLabel}
           >
@@ -101,8 +101,8 @@ export function CareerYearNavigation({
                 <li key={year}>
                   <Link
                     href={hrefFor(year)}
-                    className={`block rounded-lg px-3 py-2 text-sm font-semibold transition hover:bg-white/10 ${focusRing} ${
-                      year === season ? "bg-red-500/20 text-white" : "text-white/80"
+                    className={`block rounded-lg px-3 py-2 text-sm font-semibold transition hover:bg-ink-4 ${focusRing} ${
+                      year === season ? "bg-signal/20 text-fg-1" : "text-fg-1"
                     }`}
                     aria-current={year === season ? "true" : undefined}
                     onClick={() => {

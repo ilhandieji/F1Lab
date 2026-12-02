@@ -53,7 +53,7 @@ export function DriverAvatar({
     abbreviation?.trim() ||
     (fullName ? driverDisplayInitials(fullName) : "?");
 
-  const frameClass = `relative grid place-items-center overflow-hidden border border-white/10 bg-[linear-gradient(145deg,rgba(40,40,45,0.95),rgba(18,18,22,0.98))] font-black uppercase tracking-tight text-white/90 ${variantClass[variant]} ${className}`;
+  const frameClass = `relative grid place-items-center overflow-hidden border border-line bg-[linear-gradient(145deg,rgba(40,40,45,0.95),rgba(18,18,22,0.98))] text-fg-1 font-semibold ${variantClass[variant]} ${className}`;
 
   if (showImage && zoomable) {
     return (
@@ -86,7 +86,7 @@ export function DriverAvatar({
           onError={image.onError}
         />
       ) : (
-        <span className={variant === "thumb" ? "text-red-200" : "text-white/85"}>
+        <span className={variant === "thumb" ? "text-signal-ink" : "text-fg-1"}>
           {fallbackLabel}
         </span>
       )}

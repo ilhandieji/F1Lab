@@ -4,7 +4,9 @@ import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { ArchivePageShell } from "@/components/archive/archive-page-shell";
 import { SimpleNavbar } from "@/components/archive/simple-navbar";
+import { PageHero } from "@/components/cinema/page-hero";
 import { PlaygroundApp } from "@/components/playground/playground-app";
+import { getStill } from "@/lib/cinema/stills";
 import { routing } from "@/i18n/routing";
 
 type PlaygroundPageProps = PageProps<"/[locale]/playground">;
@@ -20,17 +22,25 @@ export async function generateMetadata({ params }: PlaygroundPageProps): Promise
 export default async function PlaygroundPage({ params }: PlaygroundPageProps) {
   const { locale } = await params;
   const resolved = hasLocale(routing.locales, locale) ? locale : routing.defaultLocale;
-  const [t, nav] = await Promise.all([
+  const [t, nav, stills] = await Promise.all([
     getTranslations({ locale: resolved, namespace: "Playground" }),
     getTranslations({ locale: resolved, namespace: "Nav" }),
+    getTranslations({ locale: resolved, namespace: "Stills" }),
   ]);
   return (
-    <ArchivePageShell header={<SimpleNavbar crumbs={[{ label: nav("playground") }]} />}>
-      <section className="mb-6 rounded-3xl border border-white/10 bg-white/3 p-5 md:p-8">
-        <span className="text-[10px] font-black uppercase tracking-[0.18em] text-red-400">{t("kicker")}</span>
-        <h1 className="mt-1 text-4xl font-black uppercase tracking-[-0.06em] text-white md:text-5xl">{t("title")}</h1>
-        <p className="mt-2 max-w-3xl text-sm leading-6 text-white/65">{t("intro")}</p>
-      </section>
+    <ArchivePageShell
+      header={<SimpleNavbar crumbs={[{ label: nav("playground") }]} />}
+      hero={
+        <PageHero
+          still={getStill("sparks-2025")}
+          alt={stills("sparks-2025")}
+          slate="Suzuka · 2025 · DuckDB-WASM"
+          kicker={t("kicker")}
+          title={t("title")}
+          subtitle={t("intro")}
+        />
+      }
+    >
       <Suspense fallback={null}>
         <PlaygroundApp />
       </Suspense>

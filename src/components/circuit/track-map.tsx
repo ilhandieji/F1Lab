@@ -27,18 +27,18 @@ export async function TrackMap({ circuitId, name }: { circuitId: string; name: s
   if (!geometry) return null;
   const { d, start } = trackPath(geometry.coordinates);
   return (
-    <figure className="rounded-2xl border border-white/10 bg-black/20 p-3">
+    <figure className="rounded-2xl border border-line bg-ink-0/50 p-3">
       <svg viewBox={`0 0 ${SIZE} ${SIZE}`} role="img" aria-label={t("mapLabel", { name })} className="mx-auto h-auto w-full max-w-[20rem]">
         <path d={d} fill="none" stroke="rgba(255,255,255,0.85)" strokeWidth={4} strokeLinejoin="round" strokeLinecap="round" />
         <circle cx={start[0]} cy={start[1]} r={6} fill="#ef4444" stroke="#16161a" strokeWidth={2} />
       </svg>
-      <figcaption className="mt-2 text-center text-[11px] text-white/45">
+      <figcaption className="mt-2 text-center text-[11px] text-fg-3">
         {t("mapCredit")}{" "}
         <a
           href="https://github.com/bacinger/f1-circuits"
           target="_blank"
           rel="noopener noreferrer"
-          className="underline decoration-white/20 underline-offset-2 hover:text-white"
+          className="underline decoration-white/20 underline-offset-2 hover:text-fg-1"
         >
           bacinger/f1-circuits
         </a>{" "}

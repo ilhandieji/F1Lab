@@ -15,15 +15,15 @@ export function DriverFamily({ family, season }: DriverFamilyProps) {
   if (family.length === 0) return null;
 
   return (
-    <section className="mt-6 rounded-3xl border border-white/10 bg-white/3 p-4 md:p-5">
-      <div className="mb-4 border-b border-white/10 pb-3">
-        <span className="text-[10px] font-black uppercase tracking-[0.18em] text-red-400">{t("kicker")}</span>
-        <h2 className="text-lg font-black tracking-[-0.04em] text-white">{t("title")}</h2>
+    <section className="mt-6 rounded-2xl border border-line bg-ink-2 p-4 md:p-5">
+      <div className="mb-4 border-b border-line pb-3">
+        <span className="text-[10px] text-signal-ink font-semibold">{t("kicker")}</span>
+        <h2 className="text-lg text-fg-1 font-semibold">{t("title")}</h2>
       </div>
       <ul className="grid gap-2">
         {family.map((link) => (
           <li key={`${link.otherDriverId}-${link.type}`}>
-            <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 transition hover:border-red-500/50 hover:bg-red-500/5">
+            <div className="flex items-center gap-3 rounded-xl border border-line bg-ink-3 px-4 py-3 transition-colors hover:border-red-500/50 hover:bg-signal/5">
               <DriverAvatar
                 portraits={link.portraits}
                 season={season}
@@ -37,9 +37,9 @@ export function DriverFamily({ family, season }: DriverFamilyProps) {
               >
                 <span className="flex min-w-0 items-center gap-3">
                   <CountryFlag alpha2={link.nationalityAlpha2} name={link.nationalityName} />
-                  <span className="truncate font-semibold text-white">{link.otherDriverName}</span>
+                  <span className="truncate font-semibold text-fg-1">{link.otherDriverName}</span>
                 </span>
-                <span className="text-[10px] font-black uppercase tracking-[0.14em] text-white/50">
+                <span className="text-[10px] text-fg-3 font-semibold">
                   {t.has(link.type) ? t(link.type) : (
                     <span lang="en" dir="ltr">{link.type.replace(/_/g, " ")}</span>
                   )}

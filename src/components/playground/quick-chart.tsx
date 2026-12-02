@@ -43,12 +43,12 @@ export function QuickChart({ result }: { result: QueryResult }) {
     [result, x, ys, kind],
   );
 
-  if (numeric.length === 0) return <p className="text-xs text-white/55">{t("chartNeedsNumbers")}</p>;
+  if (numeric.length === 0) return <p className="text-xs text-fg-3">{t("chartNeedsNumbers")}</p>;
 
-  const select = "rounded-lg border border-white/15 bg-black/40 px-2 py-1 text-xs text-white";
+  const select = "rounded-lg border border-line-strong bg-ink-0/70 px-2 py-1 text-xs text-fg-1";
   return (
     <div className="grid gap-3">
-      <div className="flex flex-wrap items-center gap-3 text-xs text-white/70" dir="ltr">
+      <div className="flex flex-wrap items-center gap-3 text-xs text-fg-2" dir="ltr">
         <label className="flex items-center gap-1.5">
           {t("chartX")}
           <select className={select} value={x} onChange={(e) => setX(e.target.value)}>

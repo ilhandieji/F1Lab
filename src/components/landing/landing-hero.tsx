@@ -1,13 +1,20 @@
-import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
+import { getTranslations } from "next-intl/server";
+import { connection } from "next/server";
 import { ArchiveHeader } from "@/components/chrome/archive-header";
 import { focusRing } from "@/components/chrome/focus";
-import { archiveMaxWidthClass } from "@/lib/layout";
+import { CinemaStill } from "@/components/cinema/still";
+import { CountUp } from "@/components/motion/count-up";
+import { TitleReveal } from "@/components/motion/title-reveal";
+import { Link } from "@/i18n/navigation";
+import { getStill } from "@/lib/cinema/stills";
 import { FEATURED_CONSTRUCTOR_ID } from "@/lib/constructor/constants";
 import { constructorHref } from "@/lib/constructor/routes";
 import { FEATURED_DRIVER_ID } from "@/lib/driver/constants";
 import { driverHref } from "@/lib/driver/routes";
 import { FEATURED_SEASON } from "@/lib/grid/seasons";
+import { getLandingData } from "@/lib/landing/landing-data";
+import { archiveMaxWidthClass } from "@/lib/layout";
+import { DecadeReel } from "./decade-reel";
 
 const paths = [
   { id: "drivers", href: `/grid/${FEATURED_SEASON}?tab=drivers` },
@@ -21,92 +28,154 @@ const paths = [
   { id: "playground", href: "/playground" },
 ] as const;
 
-export function LandingHero() {
-  const t = useTranslations("Landing");
-  const common = useTranslations("Common");
+const FIGURES = ["seasons", "races", "drivers", "constructors", "circuits", "laps"] as const;
+
+export const primaryButton = `inline-flex min-h-12 items-center rounded-[10px] bg-fg-1 px-5 text-sm font-medium text-ink-1 shadow-[inset_0_-1px_0_rgb(0_0_0/0.2)] transition-[background-color,transform] duration-150 hover:bg-white active:scale-[0.98] ${focusRing}`;
+export const quietButton = `inline-flex min-h-12 items-center gap-2 rounded-[10px] border border-line-strong px-5 text-sm text-fg-1 transition-colors duration-150 hover:border-fg-3 hover:bg-ink-3 ${focusRing}`;
+
+export async function LandingHero() {
+  // Render per request (data stays cached) so builds without a database, like CI, succeed.
+  await connection();
+  const [t, stills, { figures, decades }] = await Promise.all([
+    getTranslations("Landing"),
+    getTranslations("Stills"),
+    getLandingData(),
+  ]);
+  const hero = getStill("hero-sparks");
+  const night = getStill("night-singapore");
 
   return (
-    <main className="relative isolate min-h-screen overflow-hidden bg-[#07080c] text-white">
-      <div
-        aria-hidden="true"
-        className="absolute inset-[-8%] -z-30 bg-[url('/ferrariBackground.webp')] bg-cover bg-[center_40%]"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-20 bg-[linear-gradient(90deg,rgba(5,5,7,0.92)_0%,rgba(5,5,7,0.68)_48%,rgba(5,5,7,0.3)_100%),linear-gradient(0deg,rgba(5,5,7,0.82),transparent_72%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_15%_25%,rgba(239,68,68,0.14),transparent_20%),radial-gradient(circle_at_80%_0%,rgba(220,38,38,0.2),transparent_26%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 opacity-20 [background-image:linear-gradient(rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.04)_1px,transparent_1px)] [background-size:24px_24px]"
-      />
+    <main className="relative bg-ink-1 text-fg-1">
+      <ArchiveHeader />
 
-      <ArchiveHeader
-        yearControl={
-          <Link
-            href={`/grid/${FEATURED_SEASON}?tab=drivers`}
-            className={`min-h-10 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-[11px] font-black uppercase tracking-[0.16em] text-white/90 transition hover:border-red-500/60 hover:bg-red-500/15 ${focusRing}`}
-          >
-            {common("seasonLabel", { year: FEATURED_SEASON })}
-          </Link>
-        }
-      />
-
-      <div
-        className={`relative z-10 mx-auto flex min-h-[calc(100vh-4.5rem)] w-full ${archiveMaxWidthClass} flex-col px-4 pb-10 md:px-6`}
-      >
-        <section className="flex flex-1 flex-col justify-center py-8 md:py-12">
-          <span className="mb-5 inline-flex items-center gap-3 text-[10px] font-black uppercase tracking-[0.22em] text-white/60">
-            <span className="h-2.5 w-2.5 rounded-full bg-red-500 shadow-[0_0_12px_rgba(239,68,68,0.8)]" />
-            {t("kicker")}
-          </span>
-
-          <h1 className="max-w-3xl text-5xl font-black uppercase leading-[0.85] tracking-[-0.08em] text-white md:text-7xl xl:text-[7rem]">
-            {t("titleLine1")}
-            <br />
-            <span className="text-red-500">{t("titleLine2")}</span>
-          </h1>
-
-          <p className="mt-5 max-w-2xl text-base leading-7 text-white/70 md:text-lg">
-            {t("intro", { year: FEATURED_SEASON })}
-          </p>
-
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              href={`/grid/${FEATURED_SEASON}?tab=drivers`}
-              className={`inline-flex min-h-11 items-center rounded-md bg-red-500 px-5 py-3 text-[11px] font-black uppercase tracking-[0.18em] text-white transition hover:bg-red-400 motion-reduce:transition-none ${focusRing}`}
-            >
-              {t("cta", { year: FEATURED_SEASON })}
-            </Link>
-          </div>
-        </section>
-
-        <nav
-          className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4"
-          aria-label={t("explore")}
+      {/* Title sequence */}
+      <section aria-labelledby="landing-title" className="relative">
+        <CinemaStill
+          still={hero}
+          alt={stills("hero-sparks")}
+          slate={t("heroSlate")}
+          textSide="bottom"
+          priority
+          objectPosition="58% 30%"
+          className="h-[calc(100svh-3.5rem)] min-h-[36rem]"
         >
-          {paths.map((path) => (
-            <Link
-              key={path.href}
-              href={path.href}
-              className={`flex min-h-[9.5rem] flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition hover:border-red-500/40 motion-reduce:transition-none ${focusRing}`}
+          <div aria-hidden="true" className="hero-letterbox pointer-events-none absolute inset-0 z-20">
+            <span className="absolute inset-x-0 top-0 bg-ink-0" />
+            <span className="absolute inset-x-0 bottom-0 bg-ink-0" />
+          </div>
+          <div className={`mx-auto flex h-full w-full ${archiveMaxWidthClass} flex-col justify-end px-4 pb-[12vh] md:px-6`}>
+            <p className="t-kicker flex items-center gap-2 text-fg-2">
+              <span className="tally" aria-hidden="true" />
+              {t("kicker")}
+            </p>
+            <TitleReveal
+              className="t-display mt-5 max-w-4xl text-6xl text-fg-1 sm:text-7xl md:text-8xl lg:text-[8.5rem]"
+              delay={0.6}
             >
-              <span className="text-[10px] font-black uppercase tracking-[0.18em] text-red-400">
-                {t(`cards.${path.id}.kicker`)}
+              <span id="landing-title" className="block">
+                {t("titleLine1")}
               </span>
-              <div>
-                <h2 className="text-lg font-black tracking-[-0.04em] text-white">
-                  {t(`cards.${path.id}.title`)}
-                </h2>
-                <p className="mt-2 text-sm leading-6 text-white/70">{t(`cards.${path.id}.copy`)}</p>
-              </div>
-            </Link>
+              <span className="block text-fg-2">{t("titleLine2")}</span>
+            </TitleReveal>
+            <p data-reveal style={{ ["--reveal-delay" as string]: "900ms" }} className="mt-6 max-w-xl text-base leading-7 text-fg-2 md:text-lg">
+              {t("intro", { year: FEATURED_SEASON })}
+            </p>
+            <div data-reveal style={{ ["--reveal-delay" as string]: "1050ms" }} className="mt-8 flex flex-wrap gap-3">
+              <Link href={`/grid/${FEATURED_SEASON}?tab=drivers`} className={primaryButton}>
+                {t("cta", { year: FEATURED_SEASON })}
+              </Link>
+              <Link href="/playground" className={quietButton}>
+                {t("playgroundCta")}
+              </Link>
+            </div>
+          </div>
+        </CinemaStill>
+      </section>
+
+      {/* Figures */}
+      <section aria-labelledby="figures-title" className={`mx-auto w-full ${archiveMaxWidthClass} px-4 py-24 md:px-6 md:py-32`}>
+        <h2 id="figures-title" data-reveal className="t-kicker flex items-center gap-2">
+          <span className="tally" aria-hidden="true" />
+          {t("figuresTitle")}
+        </h2>
+        <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-12 md:grid-cols-3 xl:grid-cols-6">
+          {FIGURES.map((key, index) => (
+            <div
+              key={key}
+              data-reveal
+              style={{ ["--reveal-delay" as string]: `${index * 70}ms` }}
+              className="border-t border-line pt-5"
+            >
+              <dt className="t-kicker">{t(`figure.${key}`)}</dt>
+              <dd className="t-display mt-3 text-5xl text-fg-1 md:text-6xl">
+                <CountUp value={figures[key]} />
+              </dd>
+            </div>
           ))}
-        </nav>
-      </div>
+        </dl>
+      </section>
+
+      <DecadeReel decades={decades} />
+
+      {/* Chapters */}
+      <section aria-labelledby="chapters-title" className={`mx-auto w-full ${archiveMaxWidthClass} px-4 py-24 md:px-6 md:py-32`}>
+        <h2 id="chapters-title" data-reveal className="t-kicker flex items-center gap-2">
+          <span className="tally" aria-hidden="true" />
+          {t("chaptersTitle")}
+        </h2>
+        <ol className="mt-10 grid border-t border-line md:grid-cols-2 md:gap-x-12">
+          {paths.map((path, index) => (
+            <li key={path.href} data-reveal style={{ ["--reveal-delay" as string]: `${(index % 6) * 60}ms` }} className="border-b border-line">
+              <Link
+                href={path.href}
+                className={`group grid grid-cols-[3rem_minmax(0,1fr)_1.5rem] items-baseline gap-4 py-6 transition-colors duration-200 hover:bg-ink-2 md:px-3 ${focusRing}`}
+              >
+                <span className="t-slate text-fg-3" dir="ltr">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span>
+                  <span className="t-title block text-2xl text-fg-1 md:text-3xl">{t(`cards.${path.id}.title`)}</span>
+                  <span className="mt-2 block text-sm leading-6 text-fg-2">{t(`cards.${path.id}.copy`)}</span>
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="text-fg-3 transition-[transform,color] duration-200 group-hover:translate-x-1 group-hover:text-signal-ink rtl:-scale-x-100 rtl:group-hover:-translate-x-1"
+                >
+                  →
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* Night shot */}
+      <section aria-labelledby="night-title">
+        <CinemaStill
+          still={night}
+          alt={stills("night-singapore")}
+          slate="Marina Bay · Singapore"
+          textSide="start"
+          className="h-[88svh] min-h-[32rem]"
+        >
+          <div className={`mx-auto flex h-full w-full ${archiveMaxWidthClass} flex-col justify-center px-4 md:px-6`}>
+            <h2 id="night-title" data-reveal className="t-display max-w-2xl text-5xl text-fg-1 md:text-7xl">
+              {t("nightTitle", { count: figures.circuits })}
+            </h2>
+            <p data-reveal style={{ ["--reveal-delay" as string]: "120ms" }} className="mt-6 max-w-md text-base leading-7 text-fg-2">
+              {t("nightCopy")}
+            </p>
+            <div data-reveal style={{ ["--reveal-delay" as string]: "220ms" }} className="mt-8 flex flex-wrap gap-3">
+              <Link href="/circuit" className={primaryButton}>
+                {t("nightCta")}
+              </Link>
+              <Link href="/records" className={quietButton}>
+                {t("recordsCta")}
+              </Link>
+            </div>
+          </div>
+        </CinemaStill>
+      </section>
     </main>
   );
 }

@@ -27,11 +27,11 @@ export function ConstructorCareerStats({ totals }: ConstructorCareerStatsProps) 
 
   return (
     <section
-      className="mt-8 rounded-3xl border border-white/10 bg-white/3 p-4 md:p-5"
+      className="mt-8 rounded-2xl border border-line bg-ink-2 p-4 md:p-5"
       aria-label={t("careerStats")}
     >
-      <div className="mb-4 border-b border-white/10 pb-3">
-        <h2 className="text-xl font-black tracking-[-0.04em] text-white">{t("career")}</h2>
+      <div className="mb-4 border-b border-line pb-3">
+        <h2 className="t-title text-xl text-fg-1">{t("career")}</h2>
       </div>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {STAT_ITEMS.map(({ key, label, format }) => {
@@ -49,10 +49,10 @@ export function ConstructorCareerStats({ totals }: ConstructorCareerStatsProps) 
           return (
             <div
               key={key}
-              className="rounded-2xl border border-white/10 bg-[linear-gradient(160deg,rgba(28,28,31,0.9),rgba(16,16,18,0.95))] p-4"
+              className="rounded-2xl border border-line bg-[linear-gradient(160deg,rgba(28,28,31,0.9),rgba(16,16,18,0.95))] p-4"
             >
-              <p className="text-xs font-bold uppercase tracking-[0.12em] text-white/70">{labelText}</p>
-              <p dir="ltr" className="mt-2 text-2xl font-black tabular-nums text-white">{display}</p>
+              <p className="text-xs font-medium text-fg-2">{labelText}</p>
+              <p dir="ltr" className="t-title mt-2 text-2xl tabular-nums text-fg-1">{display}</p>
             </div>
           );
         })}

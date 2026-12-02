@@ -30,7 +30,7 @@ function identityColumns<T extends Positioned>(t: Translator, year: number): Dat
     {
       key: "pos",
       header: t("colPos"),
-      cell: (row) => <span className="font-black tabular-nums text-white">{row.position}</span>,
+      cell: (row) => <span className="tabular-nums text-fg-1 font-semibold">{row.position}</span>,
       className: "w-12",
     },
     { key: "no", header: t("colNo"), cell: (row) => <Mono muted>{row.carNumber}</Mono>, className: "w-12" },
@@ -71,8 +71,8 @@ function ResultsTable({ rows, year, t }: { rows: RaceResultRow[]; year: number; 
           row.positionsGained && row.positionsGained > 0
             ? "text-emerald-300"
             : row.positionsGained && row.positionsGained < 0
-              ? "text-red-300"
-              : "text-white/60";
+              ? "text-signal-ink"
+              : "text-fg-2";
         return value ? <span className={`tabular-nums ${tone}`}>{value}</span> : <Mono>{null}</Mono>;
       },
       align: "end",
@@ -85,12 +85,12 @@ function ResultsTable({ rows, year, t }: { rows: RaceResultRow[]; year: number; 
         <span className="whitespace-nowrap">
           <ResultMarks pole={row.pole} fastestLap={row.fastestLap} />
           {row.driverOfTheDay ? (
-            <span className="ms-1 rounded-sm border border-sky-400/40 px-1 py-0.5 text-[11px] font-bold uppercase text-sky-200">
+            <span className="ms-1 rounded-sm border border-sky-400/40 px-1 py-0.5 text-[11px] font-medium text-sky-200">
               {t("dotd")}
             </span>
           ) : null}
           {row.grandSlam ? (
-            <span className="ms-1 rounded-sm border border-amber-300/50 px-1 py-0.5 text-[11px] font-bold uppercase text-amber-200">
+            <span className="ms-1 rounded-sm border border-amber-300/50 px-1 py-0.5 text-[11px] font-medium text-amber-200">
               GS
             </span>
           ) : null}
@@ -100,7 +100,7 @@ function ResultsTable({ rows, year, t }: { rows: RaceResultRow[]; year: number; 
     {
       key: "pts",
       header: t("colPoints"),
-      cell: (row) => <span className="font-black tabular-nums text-white">{row.points || "—"}</span>,
+      cell: (row) => <span className="tabular-nums text-fg-1 font-semibold">{row.points || "—"}</span>,
       align: "end",
     },
   ];
@@ -206,24 +206,24 @@ function StandingsTables({
 }) {
   const gained = (value: number | null) => <Mono muted>{signed(value)}</Mono>;
   const driverColumns: DataColumn<DriverStandingRow>[] = [
-    { key: "pos", header: t("colPos"), cell: (row) => <span className="font-black tabular-nums">{row.position}</span>, className: "w-12" },
+    { key: "pos", header: t("colPos"), cell: (row) => <span className="tabular-nums font-semibold">{row.position}</span>, className: "w-12" },
     { key: "driver", header: t("colDriver"), cell: (row) => <DriverCell driver={row.driver} season={year} /> },
     { key: "gained", header: t("colGained"), cell: (row) => gained(row.positionsGained), align: "end" },
     {
       key: "pts",
       header: t("colPoints"),
-      cell: (row) => <span className={`font-black tabular-nums ${row.championshipWon ? "text-amber-200" : ""}`}>{row.points}</span>,
+      cell: (row) => <span className={`tabular-nums font-semibold ${row.championshipWon ? "text-amber-200" : ""}`}>{row.points}</span>,
       align: "end",
     },
   ];
   const constructorColumns: DataColumn<ConstructorStandingRow>[] = [
-    { key: "pos", header: t("colPos"), cell: (row) => <span className="font-black tabular-nums">{row.position}</span>, className: "w-12" },
+    { key: "pos", header: t("colPos"), cell: (row) => <span className="tabular-nums font-semibold">{row.position}</span>, className: "w-12" },
     { key: "team", header: t("colTeam"), cell: (row) => <TeamCell team={row.team} season={year} /> },
     { key: "gained", header: t("colGained"), cell: (row) => gained(row.positionsGained), align: "end" },
     {
       key: "pts",
       header: t("colPoints"),
-      cell: (row) => <span className={`font-black tabular-nums ${row.championshipWon ? "text-amber-200" : ""}`}>{row.points}</span>,
+      cell: (row) => <span className={`tabular-nums font-semibold ${row.championshipWon ? "text-amber-200" : ""}`}>{row.points}</span>,
       align: "end",
     },
   ];
@@ -324,13 +324,13 @@ export function RaceTabContent({ race, tab, lapData }: RaceTabContentProps) {
     case "laps":
       return (
         <Panel {...panelProps} kicker={year} title={t("tabLaps")}>
-          {lapData ? <RaceLapCharts data={lapData} /> : <p className="text-sm text-white/70">{t("noResults")}</p>}
+          {lapData ? <RaceLapCharts data={lapData} /> : <p className="text-sm text-fg-2">{t("noResults")}</p>}
         </Panel>
       );
     case "strategy":
       return (
         <Panel {...panelProps} kicker={year} title={t("strategyTitle")}>
-          {lapData ? <RaceStrategy data={lapData} /> : <p className="text-sm text-white/70">{t("noResults")}</p>}
+          {lapData ? <RaceStrategy data={lapData} /> : <p className="text-sm text-fg-2">{t("noResults")}</p>}
         </Panel>
       );
     case "standings":

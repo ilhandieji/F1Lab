@@ -8,7 +8,7 @@ import { buttonClass } from "./sql-tab";
 import { useDuckQuery } from "./use-duck-query";
 
 const OPENF1 = "https://api.openf1.org/v1";
-const control = "rounded-lg border border-white/15 bg-black/40 px-2 py-1 text-xs text-white";
+const control = "rounded-lg border border-line-strong bg-ink-0/70 px-2 py-1 text-xs text-fg-1";
 
 type OpenF1Driver = { driver_number: number; name_acronym: string; full_name: string };
 type Trace = { label: string; lap: number; lapTime: number; points: TracePoint[] };
@@ -138,8 +138,8 @@ export function TelemetryTab() {
 
   return (
     <div className="grid gap-4">
-      <p className="text-sm text-white/65">{t("telemetryIntro")}</p>
-      <div className="flex flex-wrap items-end gap-3 text-xs text-white/70">
+      <p className="text-sm text-fg-2">{t("telemetryIntro")}</p>
+      <div className="flex flex-wrap items-end gap-3 text-xs text-fg-2">
         <label className="grid gap-1">
           {t("session")}
           <select className={control} value={activeKey ?? ""} onChange={(e) => setSessionKey(Number(e.target.value))}>
@@ -164,9 +164,9 @@ export function TelemetryTab() {
           {status === "loading" ? t("loading") : t("compareLaps")}
         </button>
       </div>
-      {error ? <p role="alert" className="text-sm text-red-300">{error}</p> : null}
+      {error ? <p role="alert" className="text-sm text-signal-ink">{error}</p> : null}
       {traces.length ? (
-        <p dir="ltr" className="text-xs text-white/65">
+        <p dir="ltr" className="text-xs text-fg-2">
           {traces.map((tr) => `${tr.label} L${tr.lap}: ${tr.lapTime.toFixed(3)} s`).join("  ·  ")}
         </p>
       ) : null}
@@ -174,15 +174,15 @@ export function TelemetryTab() {
         <div className="grid gap-4 xl:grid-cols-2">
           {(["speed", "delta", "throttle", "brake", "gear"] as const).map((key) =>
             options[key] ? (
-              <section key={key} className="rounded-2xl border border-white/10 bg-black/20 p-3">
-                <h3 className="mb-1 text-sm font-black text-white">{t(`trace.${key}`)}</h3>
+              <section key={key} className="rounded-2xl border border-line bg-ink-0/50 p-3">
+                <h3 className="mb-1 text-sm text-fg-1 font-semibold">{t(`trace.${key}`)}</h3>
                 <EChart option={options[key]!} height={240} ariaLabel={t("traceLabel", { name: t(`trace.${key}`) })} />
               </section>
             ) : null,
           )}
         </div>
       ) : null}
-      <p className="text-[11px] text-white/45">{t("telemetrySource")}</p>
+      <p className="text-[11px] text-fg-3">{t("telemetrySource")}</p>
     </div>
   );
 }

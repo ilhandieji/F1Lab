@@ -7,14 +7,14 @@ export default async function NotFound() {
   const meta = await getTranslations("Metadata");
 
   return (
-    <main className="min-h-screen bg-[#07080c] text-white">
+    <main className="min-h-screen bg-ink-1 text-fg-1">
       <ArchiveHeader showSearch={false} />
       <div className="mx-auto flex w-full max-w-[88rem] flex-col gap-4 px-4 py-16 md:px-6">
-        <h1 className="text-3xl font-black tracking-[-0.04em]">{t("notFoundHeading")}</h1>
-        <p className="max-w-xl text-sm leading-6 text-white/70">{t("notFoundBody")}</p>
+        <h1 className="t-title text-3xl">{t("notFoundHeading")}</h1>
+        <p className="max-w-xl text-sm leading-6 text-fg-2">{t("notFoundBody")}</p>
         <Link
           href="/"
-          className="inline-flex w-fit text-sm font-semibold text-red-300 underline decoration-red-400/40 underline-offset-4"
+          className="inline-flex w-fit text-sm font-semibold text-signal-ink underline decoration-red-400/40 underline-offset-4"
         >
           {meta("title")}
         </Link>

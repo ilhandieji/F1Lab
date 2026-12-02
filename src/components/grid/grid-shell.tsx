@@ -13,6 +13,9 @@ import { useSearchParams } from "next/navigation";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { adjacentSeasons, seasonHref } from "@/lib/grid/seasons";
 import { isGridTabId, type GridTabId } from "@/lib/grid/types";
+import { CinemaStill } from "@/components/cinema/still";
+import { TitleReveal } from "@/components/motion/title-reveal";
+import { decadeStill } from "@/lib/cinema/stills";
 import { SeasonNavbar } from "./season-navbar";
 import { useSeasonNavigation } from "./use-season-navigation";
 
@@ -42,6 +45,8 @@ function GridShellBody({
 }: GridShellBodyProps) {
   const t = useTranslations("Grid");
   const common = useTranslations("Common");
+  const stills = useTranslations("Stills");
+  const still = decadeStill(year);
   const locale = useLocale();
   const [announcement, setAnnouncement] = useState("");
   const [touchStart, setTouchStart] = useState<{ x: number; y: number } | null>(null);
@@ -85,7 +90,7 @@ function GridShellBody({
 
   return (
     <main
-      className="relative isolate min-h-screen overflow-x-clip bg-[#07080c] text-white selection:bg-red-500/40"
+      className="relative isolate min-h-screen overflow-x-clip bg-ink-1 text-fg-1 selection:bg-signal/40"
       onTouchStart={(event) => {
         if (
           event.target instanceof Element &&
@@ -101,14 +106,6 @@ function GridShellBody({
       }}
       onTouchEnd={onTouchEnd}
     >
-      <div
-        className="absolute inset-[-8%] -z-30 bg-[radial-gradient(circle_at_20%_20%,rgba(239,68,68,0.18),transparent_18%),radial-gradient(circle_at_80%_0%,rgba(220,38,38,0.22),transparent_24%),linear-gradient(135deg,#07080c_0%,#0d1116_53%,#090a0e_100%)] bg-cover bg-center"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute inset-0 -z-20 opacity-20 [background-image:linear-gradient(rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.04)_1px,transparent_1px)] [background-size:22px_22px]"
-        aria-hidden="true"
-      />
 
       <p className="sr-only" aria-live="polite">
         {announcement}
@@ -124,29 +121,36 @@ function GridShellBody({
         onSelectTab={onSelectTab}
       />
 
-      <div className="mx-auto w-full max-w-[88rem] px-4 pb-12 pt-4 md:px-6">
-        <header className="mt-6 md:mt-8">
-          <div className="inline-flex items-center gap-3 text-[10px] font-black uppercase tracking-[0.22em] text-white/60">
-            <span className="h-2.5 w-2.5 rounded-full bg-red-500 shadow-[0_0_12px_rgba(239,68,68,0.8)]" />
+      <CinemaStill
+        key={still.id}
+        still={still}
+        alt={stills(still.id)}
+        slate={`Season ${year}`}
+        textSide="start"
+        priority
+        className="h-[58vh] min-h-[24rem] max-h-[44rem]"
+      >
+        <header className="mx-auto flex h-full w-full max-w-[88rem] flex-col justify-end px-4 pb-12 md:px-6 md:pb-16">
+          <p className="t-kicker flex items-center gap-2">
+            <span className="tally" aria-hidden="true" />
             {t("archiveKicker")}
-          </div>
-          <h1 className="mt-4 text-4xl font-black uppercase tracking-[-0.08em] text-white md:text-6xl">
+          </p>
+          <TitleReveal key={year} className="t-display mt-4 text-6xl text-fg-1 md:text-8xl">
             {locale === "fa" ? (
               <>
-                <span className="text-red-500">{t("headingWord")}</span>{" "}
-                <span dir="ltr">{year}</span>
+                {t("headingWord")} <bdi dir="ltr">{year}</bdi>
               </>
             ) : (
               <>
-                <span dir="ltr">{year}</span> <span className="text-red-500">{t("headingWord")}</span>
+                <bdi dir="ltr">{year}</bdi> <span className="text-fg-2">{t("headingWord")}</span>
               </>
             )}
-          </h1>
-          <p className="mt-4 max-w-3xl text-sm leading-7 text-white/70 md:text-base">
-            {t("intro")}
-          </p>
+          </TitleReveal>
+          <p className="mt-5 max-w-xl text-sm leading-7 text-fg-2 md:text-base">{t("intro")}</p>
         </header>
+      </CinemaStill>
 
+      <div className="mx-auto w-full max-w-[88rem] px-4 pb-16 pt-8 md:px-6">
         <div id="grid-main-content">{children}</div>
       </div>
     </main>

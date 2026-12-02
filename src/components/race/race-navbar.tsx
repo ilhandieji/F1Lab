@@ -33,7 +33,7 @@ type RaceNavbarProps = {
   next: RaceNeighbour | null;
 };
 
-const arrowClass = `grid h-8 w-8 place-items-center rounded-full border border-white/15 text-sm text-white/80 transition hover:border-red-400/60 hover:text-white ${focusRing}`;
+const arrowClass = `grid h-8 w-8 place-items-center rounded-full border border-line-strong text-sm text-fg-1 transition-colors hover:border-signal/60 hover:text-fg-1 ${focusRing}`;
 
 export function RaceNavbar({ year, round, grandPrixName, tabs, previous, next }: RaceNavbarProps) {
   const t = useTranslations("Race");

@@ -105,3 +105,10 @@ from the site's origin.
 
 The telemetry tab calls the OpenF1 API directly from the browser (it allows cross-origin requests); nothing is stored for it.
 Serve `.wasm` with compression (gzip/brotli) in nginx: the files shrink from ~35 MB to ~8 MB.
+
+## Cinematic stills
+
+`pnpm media:stills` downloads the hand-picked Commons photographs used as page backdrops (landing hero, decade reel,
+page heroes) into `public/cinema/` as WebP at 1280 and 2560 px, and writes `src/lib/cinema/stills.generated.json`
+with author, licence and source page. The list lives at the top of `scripts/media/fetch-cinema-stills.mjs`.
+Every still shows its credit in the corner of the frame and is listed on `/credits`.

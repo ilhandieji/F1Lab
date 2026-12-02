@@ -2,6 +2,10 @@ import { useTranslations } from "next-intl";
 import type { DriverProfile } from "@/lib/driver/types";
 import { NationalityFlags } from "@/components/chrome/country-flag";
 import { distinctFullName } from "@/lib/search/name-query";
+import { CinemaStill } from "@/components/cinema/still";
+import { TitleReveal } from "@/components/motion/title-reveal";
+import { decadeStill } from "@/lib/cinema/stills";
+import { archiveMaxWidthClass } from "@/lib/layout";
 import { DriverPortrait } from "./driver-portrait";
 
 function formatLifeDates(
@@ -28,22 +32,38 @@ type DriverHeroProps = {
 export function DriverHero({ profile, season }: DriverHeroProps) {
   const t = useTranslations("Common");
   const driverText = useTranslations("Driver");
+  const stills = useTranslations("Stills");
   const legalName = distinctFullName(profile.name, profile.fullName);
+  const still = decadeStill(season);
+  const marks = [
+    profile.careerTotals.championshipWins > 0 ? t("worldChampion", { count: profile.careerTotals.championshipWins }) : null,
+    t("debut", { year: profile.debutYear }),
+  ].filter(Boolean);
 
   return (
-    <section className="relative overflow-hidden rounded-3xl border border-white/10 bg-white/3 p-5 md:p-8">
-      <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_12rem] md:items-end">
-        <div>
-          <span className="text-[10px] font-black uppercase tracking-[0.18em] text-red-400">
+    <CinemaStill
+      key={still.id}
+      still={still}
+      alt={stills(still.id)}
+      slate={`${profile.permanentNumber ? `#${profile.permanentNumber} · ` : ""}${profile.abbreviation} · ${season}`}
+      textSide="start"
+      dim
+      priority
+      className="h-[68svh] min-h-[30rem] max-h-[46rem]"
+    >
+      <div className={`mx-auto grid h-full w-full ${archiveMaxWidthClass} items-end gap-8 px-4 pb-12 md:grid-cols-[minmax(0,1fr)_15rem] md:px-6 md:pb-16 lg:grid-cols-[minmax(0,1fr)_18rem]`}>
+        <div className="min-w-0">
+          <p className="t-kicker flex items-center gap-2 text-fg-2">
+            <span className="tally" aria-hidden="true" />
             {driverText("kicker")}
-          </span>
-          <h1 lang="en" className="mt-1 text-4xl font-black uppercase leading-[0.9] tracking-[-0.06em] text-white md:text-5xl">
-            {profile.name}
-          </h1>
+          </p>
+          <TitleReveal key={profile.id} className="t-display mt-4 text-6xl text-fg-1 md:text-8xl">
+            <span lang="en">{profile.name}</span>
+          </TitleReveal>
           {legalName ? (
-            <p lang="en" className="mt-2 text-sm font-medium leading-snug text-white/55">{legalName}</p>
+            <p lang="en" className="mt-3 text-sm text-fg-3">{legalName}</p>
           ) : null}
-          <p className="mt-3 flex flex-wrap items-center gap-2 text-sm text-white/70">
+          <p className="mt-4 flex flex-wrap items-center gap-2 text-sm text-fg-2">
             <NationalityFlags
               primaryAlpha2={profile.nationalityAlpha2}
               primaryName={profile.nationality}
@@ -52,31 +72,22 @@ export function DriverHero({ profile, season }: DriverHeroProps) {
               labelled={false}
             />
             <span lang="en">{formatNationalities(profile)}</span>
+            <span aria-hidden="true" className="text-fg-3">·</span>
+            <span lang="en">{profile.placeOfBirth}, {profile.countryOfBirth}</span>
           </p>
-          <p lang="en" className="mt-1 text-sm text-white/65">
-            {profile.placeOfBirth}, {profile.countryOfBirth}
-          </p>
-          <p className="mt-1 text-sm text-white/50">
+          <p className="mt-1 text-sm text-fg-3">
             {formatLifeDates(profile, (values) => t("born", values), (values) => t("bornDied", values))}
           </p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            {profile.careerTotals.championshipWins > 0 ? (
-              <span className="rounded-full border border-red-500/40 bg-red-500/15 px-3 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-red-300">
-                {t("worldChampion", { count: profile.careerTotals.championshipWins })}
-              </span>
-            ) : null}
-            {profile.permanentNumber ? (
-              <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-white/80">
-                #{profile.permanentNumber}
-              </span>
-            ) : null}
-            <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-white/70">
-              {t("debut", { year: profile.debutYear })}
-            </span>
-          </div>
+          <p className="t-kicker mt-5 flex flex-wrap gap-x-4 gap-y-1 text-fg-1">
+            {marks.map((mark) => (
+              <span key={mark}>{mark}</span>
+            ))}
+          </p>
         </div>
-        <DriverPortrait profile={profile} season={season} className="min-h-[12rem] md:min-h-[14rem]" />
+        <div data-reveal style={{ ["--reveal-delay" as string]: "300ms" }} className="hidden md:block">
+          <DriverPortrait profile={profile} season={season} className="aspect-[4/5] w-full shadow-[0_24px_60px_rgb(0_0_0/0.55)]" />
+        </div>
       </div>
-    </section>
+    </CinemaStill>
   );
 }

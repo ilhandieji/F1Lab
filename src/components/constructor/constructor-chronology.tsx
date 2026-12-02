@@ -19,11 +19,11 @@ export function ConstructorChronology({ links }: ConstructorChronologyProps) {
   if (links.length === 0) return null;
 
   return (
-    <section className="mt-6 rounded-3xl border border-white/10 bg-white/3 p-4 md:p-5">
-      <div className="mb-4 border-b border-white/10 pb-3">
-        <span className="text-[10px] font-black uppercase tracking-[0.18em] text-red-400">{t("heritage")}</span>
-        <h2 className="text-lg font-black tracking-[-0.04em] text-white">{t("previousNames")}</h2>
-        <p className="mt-1 text-sm text-white/65">{t("previousNamesDescription")}</p>
+    <section className="mt-6 rounded-2xl border border-line bg-ink-2 p-4 md:p-5">
+      <div className="mb-4 border-b border-line pb-3">
+        <span className="text-[10px] text-signal-ink font-semibold">{t("heritage")}</span>
+        <h2 className="text-lg text-fg-1 font-semibold">{t("previousNames")}</h2>
+        <p className="mt-1 text-sm text-fg-2">{t("previousNamesDescription")}</p>
       </div>
       <ul className="grid gap-2">
         {links.map((link) => {
@@ -36,7 +36,7 @@ export function ConstructorChronology({ links }: ConstructorChronologyProps) {
           };
           return (
             <li key={`${link.otherConstructorId}-${link.yearFrom}`}>
-              <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 transition hover:border-red-500/50 hover:bg-red-500/5">
+              <div className="flex items-center gap-3 rounded-xl border border-line bg-ink-3 px-4 py-3 transition-colors hover:border-red-500/50 hover:bg-signal/5">
                 <TeamLogo team={team} size="compact" />
                 <Link
                   href={constructorHref(link.otherConstructorId, link.yearFrom)}
@@ -47,9 +47,9 @@ export function ConstructorChronology({ links }: ConstructorChronologyProps) {
                       alpha2={link.otherConstructorCountryAlpha2}
                       name={link.otherConstructorCountryName}
                     />
-                    <span className="truncate font-semibold text-white">{link.otherConstructorName}</span>
+                    <span className="truncate font-semibold text-fg-1">{link.otherConstructorName}</span>
                   </span>
-                  <span className="shrink-0 text-[10px] font-black uppercase tracking-[0.14em] text-white/50">
+                  <span className="shrink-0 text-[10px] text-fg-3 font-semibold">
                     {formatYears(link.yearFrom, link.yearTo)}
                   </span>
                 </Link>

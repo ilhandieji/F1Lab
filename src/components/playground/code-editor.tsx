@@ -67,5 +67,5 @@ export function CodeEditor({ value, onChange, onRun, schema, label }: CodeEditor
     }
   }, [value]);
 
-  return <div ref={host} dir="ltr" className="overflow-hidden rounded-xl border border-white/10" />;
+  return <div ref={host} dir="ltr" className="overflow-hidden rounded-xl border border-line" />;
 }

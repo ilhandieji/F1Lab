@@ -12,17 +12,17 @@ export async function WikiSummary({ kind, id }: { kind: WikiEntityKind; id: stri
   const lang = useFa ? "fa" : "en";
 
   return (
-    <section className="mt-6 rounded-3xl border border-white/10 bg-white/3 p-4 md:p-5">
-      <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-white/60">{t("about")}</h2>
-      <p lang={lang} dir={lang === "fa" ? "rtl" : "ltr"} className="mt-2 max-w-4xl text-sm leading-7 text-white/80">
+    <section className="mt-6 rounded-2xl border border-line bg-ink-2 p-4 md:p-5">
+      <h2 className="text-xs font-medium text-fg-2">{t("about")}</h2>
+      <p lang={lang} dir={lang === "fa" ? "rtl" : "ltr"} className="mt-2 max-w-4xl text-sm leading-7 text-fg-1">
         {text}
       </p>
-      <p className="mt-2 text-[11px] text-white/45">
+      <p className="mt-2 text-[11px] text-fg-3">
         <a
           href={wikipediaUrl(lang, title)}
           target="_blank"
           rel="noopener noreferrer"
-          className="underline decoration-white/20 underline-offset-2 hover:text-white"
+          className="underline decoration-white/20 underline-offset-2 hover:text-fg-1"
         >
           {t("source", { title })}
         </a>{" "}
@@ -31,7 +31,7 @@ export async function WikiSummary({ kind, id }: { kind: WikiEntityKind; id: stri
           href="https://creativecommons.org/licenses/by-sa/4.0/"
           target="_blank"
           rel="noopener noreferrer license"
-          className="underline decoration-white/20 underline-offset-2 hover:text-white"
+          className="underline decoration-white/20 underline-offset-2 hover:text-fg-1"
         >
           CC BY-SA 4.0
         </a>
@@ -42,7 +42,7 @@ export async function WikiSummary({ kind, id }: { kind: WikiEntityKind; id: stri
               href={`https://www.wikidata.org/wiki/${wiki.wikidataQid}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="underline decoration-white/20 underline-offset-2 hover:text-white"
+              className="underline decoration-white/20 underline-offset-2 hover:text-fg-1"
             >
               Wikidata {wiki.wikidataQid}
             </a>

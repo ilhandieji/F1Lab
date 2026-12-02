@@ -44,7 +44,7 @@ export function PlaygroundApp() {
 
   return (
     <div className="grid gap-5">
-      <div className="border-b border-white/10 pb-1">
+      <div className="border-b border-line pb-1">
         <UnderlineTabs
           tabs={PLAYGROUND_TABS.map((id) => ({ id, label: t(`tabs.${id}`) }))}
           activeId={tab}
@@ -54,11 +54,11 @@ export function PlaygroundApp() {
         />
       </div>
       {error ? (
-        <p role="alert" className="rounded-xl border border-red-500/40 bg-red-500/10 p-4 text-sm text-red-200">
-          {t("loadError")} <span dir="ltr" className="block text-xs text-red-200/70">{error}</span>
+        <p role="alert" className="rounded-xl border border-signal/40 bg-signal/10 p-4 text-sm text-signal-ink">
+          {t("loadError")} <span dir="ltr" className="block text-xs text-signal-ink/70">{error}</span>
         </p>
       ) : !manifest ? (
-        <p className="animate-pulse text-sm text-white/60" aria-live="polite">{t("starting")}</p>
+        <p className="animate-pulse text-sm text-fg-2" aria-live="polite">{t("starting")}</p>
       ) : (
         <div role="tabpanel" id={`playground-${tab}-panel`} aria-labelledby={`playground-${tab}-tab`}>
           {tab === "sql" ? <SqlTab manifest={manifest} /> : null}

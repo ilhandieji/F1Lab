@@ -14,16 +14,16 @@ export function CircuitList({ circuits, type, total }: CircuitListProps) {
   const race = useTranslations("Race");
   const chip = (active: boolean) =>
     `rounded-full border px-3 py-1 text-xs font-bold transition ${focusRing} ${
-      active ? "border-red-400/60 bg-red-500/15 text-white" : "border-white/15 text-white/70 hover:text-white"
+      active ? "border-signal/60 bg-signal/15 text-fg-1" : "border-line-strong text-fg-2 hover:text-fg-1"
     }`;
 
   return (
     <>
-      <section className="rounded-3xl border border-white/10 bg-white/3 p-5 md:p-8">
-        <span className="text-[10px] font-black uppercase tracking-[0.18em] text-red-400">{t("listKicker")}</span>
-        <h1 className="mt-1 text-4xl font-black uppercase tracking-[-0.06em] text-white md:text-5xl">{t("listTitle")}</h1>
-        <p className="mt-2 text-sm text-white/65">{t("listIntro", { count: total })}</p>
-        <nav aria-label={t("filterLabel")} className="mt-4 flex flex-wrap gap-2">
+      <section data-reveal>
+        <span className="text-[10px] text-signal-ink font-semibold">{t("listKicker")}</span>
+        <h1 className="t-display mt-1 text-4xl text-fg-1 md:text-5xl">{t("listTitle")}</h1>
+        <p className="mt-2 text-sm text-fg-2">{t("listIntro", { count: total })}</p>
+        <nav aria-label={t("filterLabel")} className="flex flex-wrap gap-2">
           <Link href={CIRCUITS_HREF} className={chip(type === null)} aria-current={type === null ? "page" : undefined}>
             {t("filterAll")}
           </Link>
@@ -45,20 +45,20 @@ export function CircuitList({ circuits, type, total }: CircuitListProps) {
           <li key={circuit.id}>
             <Link
               href={circuitHref(circuit.id)}
-              className={`flex h-full flex-col rounded-2xl border border-white/10 bg-[linear-gradient(160deg,rgba(28,28,31,0.95),rgba(16,16,18,0.98))] p-4 transition hover:border-red-400/40 ${focusRing}`}
+              className={`flex h-full flex-col rounded-2xl border border-line bg-[linear-gradient(160deg,rgba(28,28,31,0.95),rgba(16,16,18,0.98))] p-4 transition-colors hover:border-signal/40 ${focusRing}`}
             >
-              <span className="flex items-center gap-2 text-xs text-white/60">
+              <span className="flex items-center gap-2 text-xs text-fg-2">
                 <CountryFlag alpha2={circuit.countryAlpha2} name={circuit.countryName} />
                 <span lang="en" className="truncate">
                   {circuit.placeName}, {circuit.countryName}
                 </span>
               </span>
-              <span lang="en" className="mt-2 text-lg font-black leading-tight tracking-[-0.03em] text-white">
+              <span lang="en" className="mt-2 text-lg leading-tight text-fg-1 font-semibold">
                 {circuit.name}
               </span>
               <span className="mt-auto flex items-end justify-between gap-2 pt-3 text-xs">
-                <span className="font-bold text-red-300">{t("racesHeld", { count: circuit.totalRacesHeld })}</span>
-                <span dir="ltr" className="tabular-nums text-white/55">
+                <span className="font-medium text-signal-ink">{t("racesHeld", { count: circuit.totalRacesHeld })}</span>
+                <span dir="ltr" className="tabular-nums text-fg-3">
                   {circuit.firstYear && circuit.lastYear
                     ? circuit.firstYear === circuit.lastYear
                       ? circuit.firstYear

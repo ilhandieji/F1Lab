@@ -14,7 +14,7 @@ import type { ConstructorProfile, ConstructorTabId } from "@/lib/constructor/typ
 import { archiveMainClass } from "@/lib/layout";
 import { ConstructorCareerStats } from "./constructor-career-stats";
 import { ConstructorChronology } from "./constructor-chronology";
-import { ConstructorHero } from "./constructor-hero";
+import { ConstructorHero, type HeroBackdrop } from "./constructor-hero";
 import { ConstructorNavbar } from "./constructor-navbar";
 import { ConstructorSeasonRail, type ConstructorSeasonMark } from "./constructor-season-rail";
 import { useConstructorNavigation } from "./use-constructor-navigation";
@@ -23,6 +23,7 @@ type ConstructorProfileShellProps = {
   profile: ConstructorProfile;
   season: number;
   seasonMarks: ConstructorSeasonMark[];
+  backdrop?: HeroBackdrop | null;
   activeTab: ConstructorTabId;
   children: ReactNode;
 };
@@ -31,6 +32,7 @@ function ConstructorProfileShellBody({
   profile,
   season,
   seasonMarks,
+  backdrop,
   activeTab,
   children,
 }: ConstructorProfileShellProps) {
@@ -83,7 +85,7 @@ function ConstructorProfileShellBody({
 
   return (
     <div
-      className="relative min-h-screen bg-[#07080c] text-white"
+      className="relative min-h-screen bg-ink-1 text-fg-1"
       onTouchStart={(event) => {
         const target = event.target as HTMLElement;
         if (target.closest("a, button, [role=tablist], input, textarea")) return;
@@ -92,14 +94,6 @@ function ConstructorProfileShellBody({
       }}
       onTouchEnd={onTouchEnd}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_20%_0%,rgba(239,68,68,0.12),transparent_28%),radial-gradient(circle_at_90%_10%,rgba(220,38,38,0.08),transparent_24%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 opacity-15 [background-image:linear-gradient(rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.04)_1px,transparent_1px)] [background-size:24px_24px]"
-      />
 
       <Suspense fallback={null}>
         <ConstructorNavbar profile={profile} season={season} />
@@ -109,12 +103,12 @@ function ConstructorProfileShellBody({
         {announcement}
       </div>
 
-      <main id="constructor-main-content" className={archiveMainClass}>
+      {resultsOnly ? null : <ConstructorHero profile={profile} season={season} backdrop={backdrop} />}
+      <main id="constructor-main-content" className={`${archiveMainClass} ${resultsOnly ? "" : "pt-10"}`}>
         {resultsOnly ? (
           <ConstructorProfileFocusBar profile={profile} season={season} />
         ) : (
           <>
-            <ConstructorHero profile={profile} season={season} />
             <ConstructorSeasonRail
               season={season}
               marks={seasonMarks}

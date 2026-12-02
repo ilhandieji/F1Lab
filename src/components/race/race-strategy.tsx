@@ -19,7 +19,7 @@ export function RaceStrategy({ data }: { data: RaceLapData }) {
 
   return (
     <div>
-      <ul className="mb-4 flex flex-wrap gap-3 text-xs text-white/70">
+      <ul className="mb-4 flex flex-wrap gap-3 text-xs text-fg-2">
         {used.map((compound) => {
           const style = COMPOUND_STYLE[compound] ?? UNKNOWN_STYLE;
           return (
@@ -33,10 +33,10 @@ export function RaceStrategy({ data }: { data: RaceLapData }) {
       <ol className="grid gap-1.5" dir="ltr">
         {data.stints.map((row) => (
           <li key={row.driver.id} className="grid grid-cols-[3rem_minmax(0,1fr)] items-center gap-2">
-            <span className="text-xs font-black text-white/80" title={row.driver.name}>
+            <span className="text-xs text-fg-1 font-semibold" title={row.driver.name}>
               {row.driver.abbreviation || row.driver.name}
             </span>
-            <div className="relative h-6 rounded bg-white/5">
+            <div className="relative h-6 rounded bg-ink-3">
               {row.bars.map((bar, index) => {
                 const style = COMPOUND_STYLE[bar.compound ?? ""] ?? UNKNOWN_STYLE;
                 const left = ((bar.fromLap - 1) / data.totalLaps) * 100;
@@ -49,7 +49,7 @@ export function RaceStrategy({ data }: { data: RaceLapData }) {
                     key={index}
                     title={label}
                     aria-label={label}
-                    className="absolute inset-y-0 flex items-center overflow-hidden rounded-[4px] border-2 border-[#16161a] px-1 text-[10px] font-bold"
+                    className="absolute inset-y-0 flex items-center overflow-hidden rounded-[4px] border-2 border-[#16161a] px-1 text-[10px] font-medium"
                     style={{ left: `${left}%`, width: `${width}%`, background: style.bg, color: style.fg }}
                   >
                     {width > 6 ? `${bar.compound?.[0] ?? "?"} ${bar.toLap - bar.fromLap + 1}` : ""}
@@ -60,7 +60,7 @@ export function RaceStrategy({ data }: { data: RaceLapData }) {
           </li>
         ))}
       </ol>
-      <p className="mt-3 text-xs text-white/45">{t("lapSource")}</p>
+      <p className="mt-3 text-xs text-fg-3">{t("lapSource")}</p>
     </div>
   );
 }

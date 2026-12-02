@@ -64,13 +64,13 @@ export function UnderlineTabs<T extends string>({
             tabIndex={isActive ? 0 : -1}
             onClick={() => onSelect(tab.id)}
             onKeyDown={(event) => handleTabKey(event, index)}
-            className={`relative shrink-0 px-2 py-2 text-[11px] font-black uppercase tracking-[0.16em] transition-colors md:py-1.5 ${focusRing} ${
-              isActive ? "text-white" : "text-white/70 hover:text-white"
+            className={`relative shrink-0 px-2 py-2 text-[11px] font-semibold transition-colors md:py-1.5 ${focusRing} ${
+              isActive ? "text-fg-1" : "text-fg-2 hover:text-fg-1"
             }`}
           >
             {tab.label}
             {isActive ? (
-              <span className="absolute inset-x-0 bottom-0 h-0.5 bg-red-500" aria-hidden="true" />
+              <span className="absolute inset-x-0 bottom-0 h-0.5 bg-signal" aria-hidden="true" />
             ) : null}
           </button>
         );

@@ -6,7 +6,7 @@ import { driverHref } from "@/lib/driver/routes";
 import type { TeamInfo } from "@/lib/grid/types";
 
 const linkClass =
-  "underline decoration-white/20 underline-offset-2 transition hover:text-red-300 hover:decoration-red-400/50";
+  "underline decoration-white/20 underline-offset-2 transition-colors hover:text-signal-ink hover:decoration-signal/50";
 
 type DriverCellProps = {
   driver: { id: string; name: string; nationalityAlpha2: string | null; nationalityName: string | null };
@@ -17,7 +17,7 @@ export function DriverCell({ driver, season }: DriverCellProps) {
   return (
     <span className="inline-flex min-w-0 items-center gap-2">
       <CountryFlag alpha2={driver.nationalityAlpha2} name={driver.nationalityName} />
-      <Link href={driverHref(driver.id, season)} lang="en" className={`truncate font-medium text-white ${linkClass}`}>
+      <Link href={driverHref(driver.id, season)} lang="en" className={`truncate font-medium text-fg-1 ${linkClass}`}>
         {driver.name}
       </Link>
     </span>
@@ -28,7 +28,7 @@ export function TeamCell({ team, season }: { team: TeamInfo; season?: number }) 
   return (
     <span className="inline-flex min-w-0 items-center gap-2">
       <TeamLogo team={team} size="tiny" />
-      <Link href={constructorHref(team.id, season)} lang="en" className={`truncate text-white/80 ${linkClass}`}>
+      <Link href={constructorHref(team.id, season)} lang="en" className={`truncate text-fg-1 ${linkClass}`}>
         {team.name}
       </Link>
     </span>
@@ -37,7 +37,7 @@ export function TeamCell({ team, season }: { team: TeamInfo; season?: number }) 
 
 export function Mono({ children, muted = false }: { children: React.ReactNode; muted?: boolean }) {
   if (children === null || children === undefined || children === "") {
-    return <span className="text-white/35">—</span>;
+    return <span className="text-fg-3">—</span>;
   }
-  return <span className={`tabular-nums ${muted ? "text-white/65" : "text-white"}`}>{children}</span>;
+  return <span className={`tabular-nums ${muted ? "text-fg-2" : "text-fg-1"}`}>{children}</span>;
 }

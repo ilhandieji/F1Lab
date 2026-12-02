@@ -89,7 +89,7 @@ export function CompareTab() {
             key={String(driver.id)}
             type="button"
             onClick={() => setSelected((cur) => cur.filter((id) => id !== driver.id))}
-            className={`inline-flex items-center gap-2 rounded-full border border-white/20 px-3 py-1 text-xs font-bold text-white ${focusRing}`}
+            className={`inline-flex items-center gap-2 rounded-full border border-line-strong px-3 py-1 text-xs font-medium text-fg-1 ${focusRing}`}
             aria-label={t("removeDriver", { name: String(driver.name) })}
           >
             <span aria-hidden="true" className="h-2 w-2 rounded-full" style={{ background: colorOf(String(driver.id)) }} />
@@ -104,21 +104,21 @@ export function CompareTab() {
               onChange={(e) => setSearch(e.target.value)}
               placeholder={t("addDriver")}
               aria-label={t("addDriver")}
-              className="w-56 rounded-lg border border-white/15 bg-black/40 px-3 py-1.5 text-xs text-white"
+              className="w-56 rounded-lg border border-line-strong bg-ink-0/70 px-3 py-1.5 text-xs text-fg-1"
             />
             {term.length >= 2 && matches.data?.rows.length ? (
-              <ul className="absolute z-20 mt-1 w-72 rounded-xl border border-white/10 bg-[#0c0d12] p-1 shadow-xl">
+              <ul className="absolute z-20 mt-1 w-72 rounded-xl border border-line bg-ink-2 p-1 shadow-xl">
                 {matches.data.rows.map((m) => (
                   <li key={String(m.id)}>
                     <button
                       type="button"
-                      className={`w-full rounded-lg px-3 py-1.5 text-start text-xs text-white hover:bg-white/10 ${focusRing}`}
+                      className={`w-full rounded-lg px-3 py-1.5 text-start text-xs text-fg-1 hover:bg-ink-4 ${focusRing}`}
                       onClick={() => {
                         setSelected((cur) => (cur.includes(String(m.id)) ? cur : [...cur, String(m.id)]));
                         setSearch("");
                       }}
                     >
-                      {String(m.name)} <span className="text-white/45">{String(m.nationality)}</span>
+                      {String(m.name)} <span className="text-fg-3">{String(m.nationality)}</span>
                     </button>
                   </li>
                 ))}
@@ -132,10 +132,10 @@ export function CompareTab() {
         <div className="overflow-x-auto">
           <table className="w-full min-w-[36rem] text-sm" dir="ltr">
             <thead>
-              <tr className="text-xs text-white/60">
+              <tr className="text-xs text-fg-2">
                 <th className="pb-2 text-start" />
                 {rows.map((d) => (
-                  <th key={String(d.id)} className="pb-2 text-end font-bold text-white">{String(d.name)}</th>
+                  <th key={String(d.id)} className="pb-2 text-end font-medium text-fg-1">{String(d.name)}</th>
                 ))}
               </tr>
             </thead>
@@ -144,20 +144,20 @@ export function CompareTab() {
                 const values = rows.map((d) => Number(d[key] ?? 0));
                 const best = Math.max(...values);
                 return (
-                  <tr key={key} className="border-t border-white/10">
-                    <th scope="row" className="py-1.5 text-start text-xs font-bold text-white/65">{t(`stat.${key}`)}</th>
+                  <tr key={key} className="border-t border-line">
+                    <th scope="row" className="py-1.5 text-start text-xs font-medium text-fg-2">{t(`stat.${key}`)}</th>
                     {values.map((v, i) => (
-                      <td key={i} className={`py-1.5 text-end tabular-nums ${v === best && v > 0 ? "font-black text-white" : "text-white/70"}`}>
+                      <td key={i} className={`py-1.5 text-end tabular-nums ${v === best && v > 0 ? "font-semibold text-fg-1" : "text-fg-2"}`}>
                         {Number.isInteger(v) ? v : v.toFixed(1)}
                       </td>
                     ))}
                   </tr>
                 );
               })}
-              <tr className="border-t border-white/10">
-                <th scope="row" className="py-1.5 text-start text-xs font-bold text-white/65">{t("stat.winRate")}</th>
+              <tr className="border-t border-line">
+                <th scope="row" className="py-1.5 text-start text-xs font-medium text-fg-2">{t("stat.winRate")}</th>
                 {rows.map((d) => (
-                  <td key={String(d.id)} className="py-1.5 text-end tabular-nums text-white/70">
+                  <td key={String(d.id)} className="py-1.5 text-end tabular-nums text-fg-2">
                     {Number(d.starts) ? `${((100 * Number(d.wins)) / Number(d.starts)).toFixed(1)}%` : "—"}
                   </td>
                 ))}
@@ -168,20 +168,20 @@ export function CompareTab() {
       ) : null}
 
       {h && Number(h.races) > 0 ? (
-        <section className="rounded-2xl border border-white/10 bg-black/20 p-4 text-sm">
-          <h3 className="mb-2 font-black text-white">{t("teammateH2H", { races: Number(h.races) })}</h3>
-          <p className="text-white/75" dir="ltr">
+        <section className="rounded-2xl border border-line bg-ink-0/50 p-4 text-sm">
+          <h3 className="mb-2 text-fg-1 font-semibold">{t("teammateH2H", { races: Number(h.races) })}</h3>
+          <p className="text-fg-2" dir="ltr">
             {t("h2hRace")}: {names[0]} {Number(h.race_a)} – {Number(h.race_b)} {names[1]} · {t("h2hQuali")}: {names[0]} {Number(h.quali_a)} –{" "}
             {Number(h.quali_b)} {names[1]}
           </p>
         </section>
       ) : selected.length === 2 && h2h.data ? (
-        <p className="text-xs text-white/50">{t("neverTeammates")}</p>
+        <p className="text-xs text-fg-3">{t("neverTeammates")}</p>
       ) : null}
 
       {rows.length ? (
-        <section className="rounded-2xl border border-white/10 bg-black/20 p-3">
-          <h3 className="mb-2 text-sm font-black text-white">{t("winsPerSeason")}</h3>
+        <section className="rounded-2xl border border-line bg-ink-0/50 p-3">
+          <h3 className="mb-2 text-sm text-fg-1 font-semibold">{t("winsPerSeason")}</h3>
           <EChart option={option} height={320} ariaLabel={t("winsPerSeasonLabel")} />
         </section>
       ) : null}

@@ -18,7 +18,9 @@ export function SeasonProgression({ year, races, progression }: SeasonProgressio
     const rounds = races.slice(0, progression[0]?.points.length ?? 0).map((race) => race.grandPrixAbbreviation);
     return {
       color: [...SERIES_COLORS],
-      animationDuration: 400,
+      animation: !(typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches),
+      animationDuration: 1600,
+      animationEasing: "cubicOut" as const,
       grid: { left: 44, right: 72, top: 48, bottom: 32 },
       legend: {
         top: 0,
@@ -54,7 +56,7 @@ export function SeasonProgression({ year, races, progression }: SeasonProgressio
   }, [races, progression]);
 
   if (progression.length === 0) {
-    return <p className="text-sm text-white/70">{t("noProgression")}</p>;
+    return <p className="text-sm text-fg-2">{t("noProgression")}</p>;
   }
 
   return <EChart option={option} height={420} ariaLabel={t("progressionChartLabel", { year })} />;

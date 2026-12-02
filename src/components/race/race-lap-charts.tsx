@@ -15,6 +15,10 @@ const BAND_COLORS: Record<NeutralisationPeriod["kind"], string> = {
   RED: "rgba(230,103,103,0.18)",
 };
 
+function prefersReducedMotion() {
+  return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
 function cumulativeGaps(series: LapSeries[], totalLaps: number) {
   const totals = series.map((s) => {
     let sum = 0;
@@ -83,7 +87,10 @@ export function RaceLapCharts({ data }: { data: RaceLapData }) {
   const positionOption = useMemo(
     () => ({
       ...baseAxes("", true),
-      animation: false,
+      // Lines draw in from the start like a replay; skipped when the user prefers less motion.
+      animation: !prefersReducedMotion(),
+      animationDuration: 1400,
+      animationEasing: "cubicOut" as const,
       series: data.series.map((s, index) => {
         const color = colorOf(s.driver.id);
         return {
@@ -150,7 +157,7 @@ export function RaceLapCharts({ data }: { data: RaceLapData }) {
   return (
     <div className="grid gap-5">
       <fieldset>
-        <legend className="mb-2 text-xs font-bold uppercase tracking-[0.14em] text-white/60">
+        <legend className="mb-2 text-xs font-medium text-fg-2">
           {t("selectDrivers", { max: MAX_HIGHLIGHT })}
         </legend>
         <div className="flex flex-wrap gap-1.5" dir="ltr">
@@ -165,7 +172,7 @@ export function RaceLapCharts({ data }: { data: RaceLapData }) {
                 onClick={() => toggle(s.driver.id)}
                 title={s.driver.name}
                 className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-bold transition ${focusRing} ${
-                  active ? "border-white/40 text-white" : "border-white/10 text-white/55 hover:text-white"
+                  active ? "border-white/40 text-fg-1" : "border-line text-fg-3 hover:text-fg-1"
                 }`}
               >
                 <span aria-hidden="true" className="h-2 w-2 rounded-full" style={{ background: color ?? MUTED_LINE }} />
@@ -190,12 +197,12 @@ export function RaceLapCharts({ data }: { data: RaceLapData }) {
         </div>
       ) : null}
       {data.neutralisations.length > 0 ? (
-        <ul className="flex flex-wrap gap-3 text-xs text-white/60">
+        <ul className="flex flex-wrap gap-3 text-xs text-fg-2">
           {(["SC", "VSC", "RED"] as const)
             .filter((kind) => data.neutralisations.some((p) => p.kind === kind))
             .map((kind) => (
               <li key={kind} className="inline-flex items-center gap-1.5">
-                <span aria-hidden="true" className="h-3 w-5 rounded-sm border border-white/10" style={{ background: BAND_COLORS[kind] }} />
+                <span aria-hidden="true" className="h-3 w-5 rounded-sm border border-line" style={{ background: BAND_COLORS[kind] }} />
                 {t(kind === "SC" ? "sc" : kind === "VSC" ? "vsc" : "red")}:{" "}
                 {data.neutralisations
                   .filter((p) => p.kind === kind)
@@ -205,15 +212,15 @@ export function RaceLapCharts({ data }: { data: RaceLapData }) {
             ))}
         </ul>
       ) : null}
-      <p className="text-xs text-white/45">{t("lapSource")}</p>
+      <p className="text-xs text-fg-3">{t("lapSource")}</p>
     </div>
   );
 }
 
 function ChartBlock({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-2xl border border-white/10 bg-black/20 p-3">
-      <h3 className="mb-2 text-sm font-black text-white">{title}</h3>
+    <section className="rounded-2xl border border-line bg-ink-0/50 p-3">
+      <h3 className="mb-2 text-sm text-fg-1 font-semibold">{title}</h3>
       {children}
     </section>
   );

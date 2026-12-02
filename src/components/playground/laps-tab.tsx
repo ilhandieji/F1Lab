@@ -8,7 +8,7 @@ import type { RaceLapData } from "@/lib/race/race-laps";
 import type { RaceDriverRef } from "@/lib/race/types";
 import { sqlInt, useDuckQuery } from "./use-duck-query";
 
-const control = "rounded-lg border border-white/15 bg-black/40 px-2 py-1 text-xs text-white";
+const control = "rounded-lg border border-line-strong bg-ink-0/70 px-2 py-1 text-xs text-fg-1";
 
 export function LapsTab() {
   const t = useTranslations("Playground");
@@ -68,7 +68,7 @@ export function LapsTab() {
 
   return (
     <div className="grid gap-4">
-      <label className="flex flex-wrap items-center gap-2 text-xs text-white/70">
+      <label className="flex flex-wrap items-center gap-2 text-xs text-fg-2">
         {t("chooseRace")}
         <select className={control} value={selectedId ?? ""} onChange={(e) => setRaceId(Number(e.target.value))}>
           {(races.data?.rows ?? []).map((r) => (
@@ -78,7 +78,7 @@ export function LapsTab() {
           ))}
         </select>
       </label>
-      {laps.loading || races.loading ? <p className="text-sm text-white/60">{t("loading")}</p> : null}
+      {laps.loading || races.loading ? <p className="text-sm text-fg-2">{t("loading")}</p> : null}
       {data ? <RaceLapCharts key={selectedId ?? 0} data={data} /> : null}
     </div>
   );

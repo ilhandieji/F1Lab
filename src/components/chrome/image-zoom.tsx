@@ -80,8 +80,8 @@ export function ImageZoom({ src, alt, light = false, className = "", children }:
         ) : null}
         <button
           type="button"
-          className={`absolute end-4 top-4 z-10 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] ${
-            light ? "bg-black/10 text-black" : "bg-white/10 text-white"
+          className={`absolute end-4 top-4 z-10 rounded-full px-3 py-1 text-xs font-medium ${
+            light ? "bg-black/10 text-black" : "bg-ink-4 text-fg-1"
           } ${focusRing}`}
           onClick={() => dialogRef.current?.close()}
         >

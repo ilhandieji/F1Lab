@@ -18,7 +18,7 @@ export function ArchiveHeader({
   showSearch = true,
 }: ArchiveHeaderProps) {
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#07080c]/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-line bg-ink-1/90 backdrop-blur-md">
       <div className={archiveHeaderInnerClass}>
         {/* Mobile: brand row, search, optional tabs */}
         <div className="flex flex-col gap-1.5 md:hidden">
