@@ -13,6 +13,7 @@ import { parseRaceParams } from "@/lib/race/routes";
 import { getRaceLapAvailability, getRaceLapData, getRaceWeather } from "@/lib/race/race-laps";
 import { getRaceWeekend } from "@/lib/race/race-weekend";
 import { RaceWeatherCard } from "@/components/race/race-weather";
+import { JsonLd } from "@/components/seo/json-ld";
 import { availableRaceTabs, isRaceTabId } from "@/lib/race/types";
 
 type RacePageProps = PageProps<"/[locale]/race/[year]/[round]">;
@@ -69,6 +70,24 @@ async function RacePageContent({ params, searchParams }: RacePageProps) {
         </Suspense>
       }
     >
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "SportsEvent",
+          name: `${race.grandPrixName} ${race.year}`,
+          alternateName: race.officialName,
+          sport: "Formula One",
+          startDate: race.time ? `${race.date}T${race.time}:00Z` : race.date,
+          location: {
+            "@type": "Place",
+            name: race.circuit.name,
+            address: { "@type": "PostalAddress", addressLocality: race.circuit.placeName, addressCountry: race.circuit.countryAlpha2 ?? undefined },
+          },
+          ...(race.results[0] && race.results[0].positionNumber === 1
+            ? { winner: { "@type": "Person", name: race.results[0].driver.name } }
+            : {}),
+        }}
+      />
       <RaceHero race={race} />
       {weather ? <RaceWeatherCard weather={weather} /> : null}
       <div className="mt-6">

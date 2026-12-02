@@ -13,6 +13,8 @@ const serverEnvSchema = z.object({
   DATABASE_URL: z.string().trim().min(1, "DATABASE_URL is required"),
   /** Shared secret for POST /api/revalidate. The route is disabled while this is unset. */
   REVALIDATE_SECRET: z.string().trim().min(32).optional().or(z.literal("").transform(() => undefined)),
+  /** Canonical public origin, used for sitemap.xml and robots.txt. */
+  SITE_URL: optionalUrl,
   NEXT_PUBLIC_DRIVER_IMAGE_BASE_URL: optionalUrl,
   /** Public origin for Parquet, telemetry and other static data files. */
   NEXT_PUBLIC_DATA_BASE_URL: optionalUrl,

@@ -458,7 +458,8 @@
     "seasons": "Seasons",
     "playground": "Playground",
     "credits": "Credits",
-    "explore": "Explore"
+    "explore": "Explore",
+    "points": "Points systems"
   },
   "Records": {
     "kicker": "All-time leaderboards",
@@ -648,5 +649,41 @@
     },
     "traceLabel": "{name} along the lap distance for the selected laps",
     "telemetrySource": "Telemetry: OpenF1 (unofficial, non-commercial use), about 4 samples per second. Distance is integrated from speed, so small offsets between laps are normal."
+  },
+  "Points": {
+    "title": "Points systems since 1950",
+    "intro": "How the World Championship has been scored over the years. The headline tables are simplified: several eras also counted only a driver's best results.",
+    "tryWhatIf": "Recalculate a season",
+    "tableTitle": "Points by finishing position",
+    "era": "Era",
+    "fastestLap": "Fastest lap",
+    "sprint": "Sprint",
+    "notesTitle": "Rules that changed the maths",
+    "notes": {
+      "sharedDrives": {
+        "title": "Shared cars (1950–1957)",
+        "body": "When drivers shared a car, the points for that result were split between them."
+      },
+      "bestResults": {
+        "title": "Best results only (1950–1990)",
+        "body": "For most of these seasons only a driver's best results counted, so points were dropped. In 1988 Prost scored more points in total, but Senna won the title on his best eleven results."
+      },
+      "halfPoints": {
+        "title": "Shortened races",
+        "body": "Races stopped before 75% distance paid half points until 2021. Since 2022 a sliding scale applies, and no points are given below two laps."
+      },
+      "doublePoints": {
+        "title": "Double points (2014)",
+        "body": "The 2014 Abu Dhabi finale paid double points, the only time this rule was used."
+      },
+      "sprints": {
+        "title": "Sprints (2021 onward)",
+        "body": "Sprints paid 3-2-1 in 2021 and the top eight have scored 8 down to 1 since 2022."
+      },
+      "fastestLap": {
+        "title": "Fastest lap point",
+        "body": "One point for the fastest lap in 1950–1959, and again from 2019 to 2024 for drivers finishing in the top ten. It was removed for 2025."
+      }
+    }
   }
 }

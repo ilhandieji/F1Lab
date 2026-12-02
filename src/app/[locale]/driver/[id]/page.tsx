@@ -2,6 +2,7 @@ import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { DriverSeasonContent } from "@/components/driver/driver-season-content";
+import { JsonLd } from "@/components/seo/json-ld";
 import { WikiSummary } from "@/components/wiki/wiki-summary";
 import { routing } from "@/i18n/routing";
 import { getDriverProfile } from "@/lib/driver/driver-profile";
@@ -48,6 +49,19 @@ async function DriverPageContent({ params, searchParams }: DriverPageProps) {
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Person",
+          name: profile.fullName,
+          alternateName: profile.name,
+          birthDate: profile.dateOfBirth,
+          ...(profile.dateOfDeath ? { deathDate: profile.dateOfDeath } : {}),
+          birthPlace: profile.placeOfBirth,
+          nationality: profile.nationality,
+          jobTitle: "Racing driver",
+        }}
+      />
       <DriverSeasonContent view={view} activeTab={activeTab} />
       {activeTab === "season" ? <WikiSummary kind="driver" id={id} /> : null}
     </>
