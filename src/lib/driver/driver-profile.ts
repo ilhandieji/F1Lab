@@ -1,4 +1,5 @@
-import { cacheLife } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
+import { CACHE_TAGS, entityTag } from "@/lib/cache/tags";
 import { pointsToNumber } from "@/lib/decimal";
 import { getPortraitMapForDriverIds } from "./driver-portrait-records";
 import { getDriverProfileRecords } from "./driver-records";
@@ -85,5 +86,6 @@ class DriverProfileService {
 export async function getDriverProfile(driverId: string): Promise<DriverProfile | null> {
   "use cache";
   cacheLife("hours");
+  cacheTag(CACHE_TAGS.f1db, CACHE_TAGS.portraits, entityTag.driver(driverId));
   return new DriverProfileService(driverId).assemble();
 }

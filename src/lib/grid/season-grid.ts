@@ -1,4 +1,5 @@
-import { cacheLife } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
+import { CACHE_TAGS, entityTag } from "@/lib/cache/tags";
 import { ConstructorStandingsBuilder } from "./constructor-standings";
 import { enrichSeasonGridPortraits } from "./enrich-season-portraits";
 import { OpeningGridBuilder } from "./opening-grid";
@@ -33,6 +34,7 @@ class SeasonGridService {
 export async function getSeasonGridData(year: number): Promise<SeasonGrid> {
   "use cache";
   cacheLife("hours");
+  cacheTag(CACHE_TAGS.f1db, entityTag.season(year));
   return new SeasonGridService(year).assemble();
 }
 

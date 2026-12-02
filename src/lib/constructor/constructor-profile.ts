@@ -1,4 +1,5 @@
-import { cacheLife } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
+import { CACHE_TAGS, entityTag } from "@/lib/cache/tags";
 import { pointsToNumber } from "@/lib/decimal";
 import { getConstructorProfileRecords } from "./constructor-records";
 import type { ConstructorProfile } from "./types";
@@ -60,5 +61,6 @@ export async function getConstructorProfile(
 ): Promise<ConstructorProfile | null> {
   "use cache";
   cacheLife("hours");
+  cacheTag(CACHE_TAGS.f1db, entityTag.constructor(constructorId));
   return new ConstructorProfileService(constructorId).assemble();
 }

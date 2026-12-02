@@ -1,4 +1,5 @@
-import { cacheLife } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
+import { CACHE_TAGS, entityTag } from "@/lib/cache/tags";
 import { pointsToNumber } from "@/lib/decimal";
 import { circuitCountry, grandPrixDisplayName } from "@/lib/race/grand-prix-display";
 import { TeamCatalog } from "@/lib/grid/team-catalog";
@@ -115,5 +116,6 @@ class DriverSeasonService {
 export async function getDriverSeasonView(driverId: string, year: number): Promise<DriverSeasonView> {
   "use cache";
   cacheLife("hours");
+  cacheTag(CACHE_TAGS.f1db, entityTag.driver(driverId), entityTag.season(year));
   return new DriverSeasonService(driverId, year).assemble();
 }
