@@ -8,6 +8,7 @@ const LINKS = [
   { id: "seasons", href: `/grid/${FEATURED_SEASON}` },
   { id: "circuits", href: "/circuit" },
   { id: "records", href: "/records" },
+  { id: "credits", href: "/credits" },
 ] as const;
 
 export function SiteFooter() {

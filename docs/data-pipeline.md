@@ -68,3 +68,25 @@ Notes:
 - Set `SYNC_USER_AGENT` to a User-Agent with contact details; Wikimedia asks API clients to identify themselves.
 - After an import, clear cached pages: `pnpm revalidate laps weather wiki`.
 - `validate` flags known edge cases too: winners with an extra lap in the source, and races where the last-lap leader was later penalised.
+
+## Licensed images (`f1lab.media_asset`)
+
+Apply `prisma/manual/f1lab_media.sql` once. Then:
+
+```bash
+pnpm media:fetch -- --dry-run   # what would be collected
+pnpm media:fetch                # record Commons images (served from Commons thumbnails)
+pnpm media:fetch -- --upload    # also mirror 320/960 px WebP copies to object storage (ARVAN_*)
+pnpm media:audit                # reports/image-audit.csv: missing, broken and unlicensed images
+```
+
+- Needs `pnpm ingest:wiki` first: images come from the Wikidata items linked there (P18 image, P154 logo, P15 route map).
+- Only files whose Commons licence is CC0, public domain, CC BY or CC BY-SA are kept. NC / ND / fair-use files are skipped.
+- Every row stores author, licence and the Commons page; the site shows that credit under the image and lists all of them on `/credits`.
+- Nothing is deleted or replaced. Existing `driver_portrait` uploads and `public/assets` logos stay.
+  A Commons image is *preferred* only when the entity has no existing image of that kind. Pass `--prefer-licensed`
+  to prefer licensed images everywhere, or pin one file in `data/overrides/media.json`: `{ "driver:max-verstappen:portrait": "File:Name.jpg" }`.
+- Portrait order on the site: preferred licensed image for the season, uploaded portrait for the season, then the same for `default`,
+  then any licensed image, then the initials placeholder.
+- Preferred licensed team logos are written to `src/lib/media/licensed-team-logos.json` and used when no local logo exists.
+- Uploaded portraits and local team logos have no licence record. The audit marks them "unverified licence".

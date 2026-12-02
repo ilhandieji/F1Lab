@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { ImageZoom } from "@/components/chrome/image-zoom";
 import { useRetryingImage } from "@/components/chrome/use-retrying-image";
-import { resolveDriverPortraitUrl } from "@/lib/driver/driver-photos";
+import { portraitRecordUrl, selectDriverPortrait } from "@/lib/driver/driver-photos";
 import type { DriverProfile } from "@/lib/driver/types";
 
 type DriverPortraitProps = {
@@ -13,10 +13,13 @@ type DriverPortraitProps = {
 };
 
 export function DriverPortrait({ profile, season, className = "" }: DriverPortraitProps) {
-  const photoUrl = resolveDriverPortraitUrl(profile.portraits, season);
+  const selected = selectDriverPortrait(profile.portraits, season);
+  const photoUrl = portraitRecordUrl(selected);
   const image = useRetryingImage(photoUrl);
+  const credit = image.show ? selected?.credit : null;
 
   return (
+    <figure className="m-0">
     <div
       className={`relative overflow-hidden rounded-2xl border border-white/10 bg-[linear-gradient(145deg,rgba(40,40,45,0.95),rgba(18,18,22,0.98))] ${className}`}
     >
@@ -53,5 +56,20 @@ export function DriverPortrait({ profile, season, className = "" }: DriverPortra
         aria-hidden="true"
       />
     </div>
+    {credit ? (
+      <figcaption className="mt-1 line-clamp-2 text-[10px] leading-4 text-white/45">
+        <a
+          href={credit.pageUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          lang="en"
+          dir="ltr"
+          className="underline decoration-white/15 underline-offset-2 hover:text-white"
+        >
+          {credit.text}
+        </a>
+      </figcaption>
+    ) : null}
+    </figure>
   );
 }

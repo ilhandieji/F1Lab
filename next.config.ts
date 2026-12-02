@@ -27,7 +27,12 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   images: {
-    remotePatterns: driverImageRemotePatterns(),
+    remotePatterns: [
+      ...(driverImageRemotePatterns() ?? []),
+      // Openly licensed images from Wikimedia Commons (see scripts/media/commons-fetch.mjs).
+      { protocol: "https", hostname: "upload.wikimedia.org", pathname: "/wikipedia/commons/**" },
+      { protocol: "https", hostname: "thumb.wikimedia.org", pathname: "/wikipedia/commons/**" },
+    ],
   },
   turbopack: {
     rules: {

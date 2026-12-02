@@ -1,9 +1,7 @@
 import type { TeamInfo } from "@/lib/grid/types";
 
-export type DriverPortraitRef = {
-  seasonKey: string;
-  objectKey: string;
-};
+export type { DriverPortraitRecord as DriverPortraitRef } from "./driver-photos";
+import type { DriverPortraitRecord as DriverPortraitRef } from "./driver-photos";
 
 export type DriverFamilyLink = {
   type: string;

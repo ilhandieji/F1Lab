@@ -6,27 +6,57 @@
 
 export const DEFAULT_PORTRAIT_SEASON_KEY = "default";
 
+export type PortraitCredit = {
+  /** Author · licence · file, as required by CC BY / BY-SA. */
+  text: string;
+  pageUrl: string;
+};
+
 export type DriverPortraitRecord = {
   seasonKey: string;
+  /** Object-storage key of an uploaded portrait; empty for a licensed image served from `url`. */
   objectKey: string;
+  /** Absolute URL of an openly licensed image (Wikimedia Commons or its mirror). */
+  url?: string | null;
+  licensed?: boolean;
+  preferred?: boolean;
+  credit?: PortraitCredit | null;
 };
 
 /**
- * Exact season, then the default portrait. Never another year's portrait.
- * A null season skips the exact match and uses the default portrait.
+ * Picks the portrait for a season. Order, for the exact season and then the default key:
+ * a preferred licensed image, then the uploaded portrait. A non-preferred licensed image is used
+ * only when nothing else exists for either key. Never another year's portrait.
+ * A null season skips the exact match.
  */
+export function selectDriverPortrait(
+  portraits: readonly DriverPortraitRecord[],
+  season: number | null,
+): DriverPortraitRecord | null {
+  const keys = season !== null ? [String(season), DEFAULT_PORTRAIT_SEASON_KEY] : [DEFAULT_PORTRAIT_SEASON_KEY];
+  for (const key of keys) {
+    const preferred = portraits.find((p) => p.seasonKey === key && p.licensed && p.preferred);
+    if (preferred) return preferred;
+    const uploaded = portraits.find((p) => p.seasonKey === key && !p.licensed);
+    if (uploaded) return uploaded;
+  }
+  for (const key of keys) {
+    const fallback = portraits.find((p) => p.seasonKey === key && p.licensed);
+    if (fallback) return fallback;
+  }
+  return null;
+}
+
 export function selectDriverPortraitObjectKey(
   portraits: readonly DriverPortraitRecord[],
   season: number | null,
 ): string | null {
-  if (season !== null) {
-    const exact = portraits.find((portrait) => portrait.seasonKey === String(season));
-    if (exact) return exact.objectKey;
-  }
+  return selectDriverPortrait(portraits, season)?.objectKey || null;
+}
 
-  return (
-    portraits.find((portrait) => portrait.seasonKey === DEFAULT_PORTRAIT_SEASON_KEY)?.objectKey ?? null
-  );
+export function portraitRecordUrl(record: DriverPortraitRecord | null): string | null {
+  if (!record) return null;
+  return record.url ?? driverPortraitUrl(record.objectKey);
 }
 
 export function driverPortraitUrl(objectKey: string | null | undefined): string | null {
@@ -40,7 +70,7 @@ export function resolveDriverPortraitUrl(
   portraits: readonly DriverPortraitRecord[],
   season: number | null,
 ): string | null {
-  return driverPortraitUrl(selectDriverPortraitObjectKey(portraits, season));
+  return portraitRecordUrl(selectDriverPortrait(portraits, season));
 }
 
 export function driverDisplayInitials(fullName: string): string {

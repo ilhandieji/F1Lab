@@ -8,6 +8,8 @@ import { SimpleNavbar } from "@/components/archive/simple-navbar";
 import { ArchiveHeaderSkeleton } from "@/components/chrome/archive-header-skeleton";
 import { CircuitDetail } from "@/components/circuit/circuit-detail";
 import { TrackMap } from "@/components/circuit/track-map";
+import { LicensedPhoto } from "@/components/media/licensed-photo";
+import { getPrimaryImage } from "@/lib/media/media";
 import { WikiSummary } from "@/components/wiki/wiki-summary";
 import { routing } from "@/i18n/routing";
 import { getCircuitProfile } from "@/lib/circuit/circuit-profile";
@@ -46,7 +48,10 @@ async function CircuitPageContent({ params }: CircuitPageProps) {
   const circuit = await loadCircuit(id);
   if (!circuit) notFound();
   const resolved = hasLocale(routing.locales, locale) ? locale : routing.defaultLocale;
-  const nav = await getTranslations({ locale: resolved, namespace: "Nav" });
+  const [nav, photo] = await Promise.all([
+    getTranslations({ locale: resolved, namespace: "Nav" }),
+    getPrimaryImage("circuit", circuit.id, "photo"),
+  ]);
 
   return (
     <ArchivePageShell
@@ -54,7 +59,15 @@ async function CircuitPageContent({ params }: CircuitPageProps) {
         <SimpleNavbar crumbs={[{ href: CIRCUITS_HREF, label: nav("circuits") }, { label: circuit.name }]} />
       }
     >
-      <CircuitDetail circuit={circuit} map={<TrackMap circuitId={circuit.id} name={circuit.name} />} />
+      <CircuitDetail
+        circuit={circuit}
+        map={
+          <div className="grid gap-3">
+            <TrackMap circuitId={circuit.id} name={circuit.name} />
+            {photo ? <LicensedPhoto image={photo} alt={circuit.fullName} /> : null}
+          </div>
+        }
+      />
       <WikiSummary kind="circuit" id={circuit.id} />
     </ArchivePageShell>
   );

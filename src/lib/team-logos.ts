@@ -1,3 +1,4 @@
+import licensedTeamLogos from "./media/licensed-team-logos.json";
 type LogoFormat = "svg" | "webp";
 
 type TeamLogoStyle = {
@@ -161,6 +162,13 @@ export class TeamLogoCatalog {
 
 const catalog = new TeamLogoCatalog();
 
+type LicensedLogo = { src: string; credit: string; page: string };
+const licensedLogos = licensedTeamLogos as Record<string, LicensedLogo>;
+
+/** Local badge first; otherwise an openly licensed logo from Wikimedia Commons, if one was collected. */
 export function getTeamLogo(teamId: string, year: number): TeamLogo | null {
-  return catalog.resolve(teamId, year);
+  const local = catalog.resolve(teamId, year);
+  if (local) return local;
+  const licensed = Object.prototype.hasOwnProperty.call(licensedLogos, teamId) ? licensedLogos[teamId] : undefined;
+  return licensed ? { src: licensed.src, light: false } : null;
 }

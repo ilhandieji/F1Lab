@@ -4,6 +4,7 @@ import {
   driverPortraitUrl,
   resolveDriverPortraitUrl,
   selectDriverPortraitObjectKey,
+  selectDriverPortrait,
 } from "./driver-photos.ts";
 
 const verstappen = [
@@ -109,5 +110,38 @@ describe("driverPortraitUrl", () => {
   it("returns null when the base URL is unset", () => {
     delete process.env.NEXT_PUBLIC_DRIVER_IMAGE_BASE_URL;
     assert.equal(driverPortraitUrl("drivers/max-verstappen/default/portrait.webp"), null);
+  });
+});
+
+describe("licensed portraits", () => {
+  const uploaded2026 = { seasonKey: "2026", objectKey: "drivers/x/2026/portrait.webp" };
+  const uploadedDefault = { seasonKey: "default", objectKey: "drivers/x/default/portrait.webp" };
+  const licensedDefault = {
+    seasonKey: "default",
+    objectKey: "",
+    url: "https://upload.example/x.jpg",
+    licensed: true,
+    preferred: false,
+    credit: { text: "A · CC BY-SA 4.0", pageUrl: "https://commons.example/x" },
+  };
+
+  it("keeps the uploaded portrait when the licensed one is not preferred", () => {
+    assert.equal(selectDriverPortrait([licensedDefault, uploadedDefault], null), uploadedDefault);
+  });
+
+  it("uses a preferred licensed image before the uploaded default", () => {
+    const preferred = { ...licensedDefault, preferred: true };
+    assert.equal(selectDriverPortrait([uploadedDefault, preferred], 2018), preferred);
+  });
+
+  it("still prefers an uploaded portrait of the exact season over a default licensed one", () => {
+    const preferred = { ...licensedDefault, preferred: true };
+    assert.equal(selectDriverPortrait([preferred, uploaded2026], 2026), uploaded2026);
+  });
+
+  it("falls back to a non-preferred licensed image before the placeholder", () => {
+    assert.equal(selectDriverPortrait([uploaded2026, licensedDefault], 2018), licensedDefault);
+    process.env.NEXT_PUBLIC_DRIVER_IMAGE_BASE_URL = "https://media.example";
+    assert.equal(resolveDriverPortraitUrl([uploaded2026, licensedDefault], 2018), "https://upload.example/x.jpg");
   });
 });

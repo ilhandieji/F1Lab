@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test src/i18n/locale-href.test.ts src/lib/driver/driver-photos.test.ts src/lib/search/name-query.test.ts src/lib/records/age.test.ts src/lib/cache/tags.test.ts src/lib/race/types.test.ts scripts/lib/lib.test.mjs scripts/f1db-update.test.mjs src/lib/race/neutralisation.test.ts scripts/ingest/openf1-lib.test.mjs scripts/ingest/weather-lib.test.mjs scripts/ingest/wiki-lib.test.mjs",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test src/i18n/locale-href.test.ts src/lib/driver/driver-photos.test.ts src/lib/search/name-query.test.ts src/lib/records/age.test.ts src/lib/cache/tags.test.ts src/lib/race/types.test.ts scripts/lib/lib.test.mjs scripts/f1db-update.test.mjs src/lib/race/neutralisation.test.ts scripts/ingest/openf1-lib.test.mjs scripts/ingest/weather-lib.test.mjs scripts/ingest/wiki-lib.test.mjs scripts/media/commons-lib.test.mjs",
     "portraits:sync": "node scripts/sync-driver-portraits.mjs",
     "portraits:sync:dry-run": "node scripts/sync-driver-portraits.mjs --dry-run",
     "typecheck": "tsc --noEmit",
@@ -19,7 +19,9 @@
     "ingest:weather": "node scripts/ingest/weather-history.mjs",
     "ingest:circuits": "node scripts/ingest/circuit-geometry.mjs",
     "ingest:wiki": "node scripts/ingest/wiki-enrich.mjs",
-    "ingest:validate": "node scripts/ingest/validate.mjs"
+    "ingest:validate": "node scripts/ingest/validate.mjs",
+    "media:fetch": "node scripts/media/commons-fetch.mjs",
+    "media:audit": "node scripts/media/image-audit.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -50,6 +52,7 @@
     "eslint": "^9.39.5",
     "eslint-config-next": "16.4.0",
     "prisma": "^7.10.0",
+    "sharp": "^0.35.5",
     "tailwindcss": "^4.3.3",
     "typescript": "npm:@typescript/typescript6@^6.0.2"
   },

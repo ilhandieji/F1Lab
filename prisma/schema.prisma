@@ -973,3 +973,31 @@ model openf1_session {
   @@id([race_id, session])
   @@schema("f1lab")
 }
+
+/// Openly licensed images from Wikimedia Commons. See prisma/manual/f1lab_media.sql.
+model media_asset {
+  id              BigInt   @id @default(autoincrement())
+  entity_kind     String   @db.VarChar(16)
+  entity_id       String   @db.VarChar(100)
+  season_key      String   @default("default") @db.VarChar(16)
+  role            String   @db.VarChar(16)
+  source          String   @db.VarChar(16)
+  file_title      String   @db.VarChar(255)
+  source_page_url String
+  remote_url      String
+  object_key      String?  @db.VarChar(512)
+  width           Int?
+  height          Int?
+  mime            String?  @db.VarChar(64)
+  license_code    String   @db.VarChar(64)
+  license_url     String?
+  author          String?
+  credit_text     String
+  is_preferred    Boolean  @default(false)
+  quality_score   Int      @default(0)
+  fetched_at      DateTime @default(now()) @db.Timestamptz(6)
+
+  @@unique([entity_kind, entity_id, role, file_title], map: "media_asset_unique")
+  @@index([entity_kind, entity_id, role], map: "media_asset_entity_idx")
+  @@schema("f1lab")
+}

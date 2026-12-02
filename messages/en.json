@@ -499,5 +499,29 @@
   "Wiki": {
     "about": "About",
     "source": "From Wikipedia: {title}"
+  },
+  "Credits": {
+    "title": "Credits and licences",
+    "intro": "F1Lab is an unofficial, non-commercial fan project built on open data. These are the sources it uses and the licences they come under.",
+    "data": "Data sources",
+    "images": "Openly licensed images ({count})",
+    "imagesNote": "Images from Wikimedia Commons are used under the licence named next to each one. Other driver portraits and team logos on the site come from the project's own collection.",
+    "kind": {
+      "driver": "Drivers",
+      "constructor": "Constructors",
+      "circuit": "Circuits",
+      "engine": "Engines",
+      "tyre": "Tyres"
+    },
+    "sources": {
+      "f1db": "Seasons, races, results, standings, drivers, constructors and circuits.",
+      "jolpica": "Lap-by-lap timing since 1996.",
+      "openf1": "Sectors, tyre stints, race control and trackside weather since 2023.",
+      "openmeteo": "Estimated race-day weather for every race since 1950.",
+      "circuits": "Track outlines.",
+      "wikipedia": "Biography summaries in English and Persian.",
+      "wikidata": "Links between records and Wikipedia / Commons.",
+      "commons": "Photos, logos and circuit maps."
+    }
   }
 }
