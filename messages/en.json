@@ -370,7 +370,47 @@
       "CLOCKWISE": "Clockwise",
       "ANTI_CLOCKWISE": "Anti-clockwise"
     },
-    "colGrandPrix": "Grand Prix"
+    "colGrandPrix": "Grand Prix",
+    "tabLaps": "Lap by lap",
+    "tabStrategy": "Tyres",
+    "lapChart": "Position, lap by lap",
+    "lapChartLabel": "Line chart of every driver's race position on each lap",
+    "gapChart": "Gap to the leader",
+    "gapChartLabel": "Line chart of selected drivers' gap to the race leader in seconds on each lap",
+    "lapTimes": "Lap times",
+    "lapTimesLabel": "Line chart of selected drivers' lap times in seconds",
+    "selectDrivers": "Highlight up to {max} drivers",
+    "lap": "Lap",
+    "gapSeconds": "Gap (s)",
+    "lapTimeSeconds": "Lap time (s)",
+    "sc": "Safety car",
+    "vsc": "Virtual safety car",
+    "red": "Red flag",
+    "lapSource": "Lap timing: Jolpica F1 (CC BY-NC-SA 4.0); sectors and tyres 2023+: OpenF1.",
+    "strategyTitle": "Tyre strategy",
+    "compound": {
+      "SOFT": "Soft",
+      "MEDIUM": "Medium",
+      "HARD": "Hard",
+      "INTERMEDIATE": "Intermediate",
+      "WET": "Wet",
+      "UNKNOWN": "Unknown"
+    },
+    "tyreAge": "{laps} laps old at fit",
+    "weather": "Weather",
+    "airTemp": "Air",
+    "trackTemp": "Track",
+    "humidity": "Humidity",
+    "wind": "Wind",
+    "rain": "Rain",
+    "dry": "Dry",
+    "wet": "Wet",
+    "weatherSourceOpenf1": "Trackside station via OpenF1",
+    "weatherSourceEra5": "Estimated from ERA5 reanalysis (Open-Meteo, CC BY 4.0) for the race hours",
+    "celsius": "{value} °C",
+    "percent": "{value}%",
+    "kmh": "{value} km/h",
+    "mm": "{value} mm"
   },
   "Circuit": {
     "kicker": "Circuit",
@@ -403,7 +443,9 @@
     "mostPoles": "Most poles",
     "mostTeamWins": "Most team wins",
     "year": "Year",
-    "noRaces": "No championship races recorded here."
+    "noRaces": "No championship races recorded here.",
+    "mapLabel": "Track outline of {name}; the red dot marks the start of the lap trace",
+    "mapCredit": "Track outline:"
   },
   "Nav": {
     "circuits": "Circuits",
@@ -453,5 +495,9 @@
   "Footer": {
     "nav": "Site",
     "data": "Data: F1DB (CC BY 4.0). F1Lab is an unofficial, non-commercial fan project and is not associated with Formula 1 companies. F1, FORMULA ONE and related marks are trademarks of Formula One Licensing B.V."
+  },
+  "Wiki": {
+    "about": "About",
+    "source": "From Wikipedia: {title}"
   }
 }

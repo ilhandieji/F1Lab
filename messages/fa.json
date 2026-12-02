@@ -370,7 +370,47 @@
       "CLOCKWISE": "ساعت‌گرد",
       "ANTI_CLOCKWISE": "پادساعت‌گرد"
     },
-    "colGrandPrix": "گرندپری"
+    "colGrandPrix": "گرندپری",
+    "tabLaps": "دور به دور",
+    "tabStrategy": "لاستیک‌ها",
+    "lapChart": "جایگاه، دور به دور",
+    "lapChartLabel": "نمودار خطی جایگاه هر راننده در هر دور",
+    "gapChart": "فاصله تا نفر اول",
+    "gapChartLabel": "نمودار خطی فاصله‌ی رانندگان منتخب تا نفر اول بر حسب ثانیه در هر دور",
+    "lapTimes": "زمان دورها",
+    "lapTimesLabel": "نمودار خطی زمان دور رانندگان منتخب بر حسب ثانیه",
+    "selectDrivers": "حداکثر {max} راننده را برجسته کنید",
+    "lap": "دور",
+    "gapSeconds": "فاصله (ثانیه)",
+    "lapTimeSeconds": "زمان دور (ثانیه)",
+    "sc": "خودروی ایمنی",
+    "vsc": "خودروی ایمنی مجازی",
+    "red": "پرچم قرمز",
+    "lapSource": "زمان‌بندی دورها: Jolpica F1 (CC BY-NC-SA 4.0)؛ سکتورها و لاستیک‌ها از ۲۰۲۳: OpenF1.",
+    "strategyTitle": "استراتژی لاستیک",
+    "compound": {
+      "SOFT": "نرم",
+      "MEDIUM": "متوسط",
+      "HARD": "سخت",
+      "INTERMEDIATE": "نیمه‌خیس",
+      "WET": "خیس",
+      "UNKNOWN": "نامشخص"
+    },
+    "tyreAge": "{laps} دور کارکرد هنگام نصب",
+    "weather": "آب‌وهوا",
+    "airTemp": "هوا",
+    "trackTemp": "پیست",
+    "humidity": "رطوبت",
+    "wind": "باد",
+    "rain": "باران",
+    "dry": "خشک",
+    "wet": "بارانی",
+    "weatherSourceOpenf1": "ایستگاه کنار پیست از طریق OpenF1",
+    "weatherSourceEra5": "برآورد از بازتحلیل ERA5 (Open-Meteo، CC BY 4.0) برای ساعات مسابقه",
+    "celsius": "{value} درجه",
+    "percent": "{value}٪",
+    "kmh": "{value} کیلومتر بر ساعت",
+    "mm": "{value} میلی‌متر"
   },
   "Circuit": {
     "kicker": "پیست",
@@ -403,7 +443,9 @@
     "mostPoles": "بیشترین پول",
     "mostTeamWins": "بیشترین پیروزی تیم‌ها",
     "year": "سال",
-    "noRaces": "مسابقه‌ی قهرمانی‌ای در این پیست ثبت نشده است."
+    "noRaces": "مسابقه‌ی قهرمانی‌ای در این پیست ثبت نشده است.",
+    "mapLabel": "طرح پیست {name}؛ نقطه‌ی قرمز شروع مسیر را نشان می‌دهد",
+    "mapCredit": "طرح پیست:"
   },
   "Nav": {
     "circuits": "پیست‌ها",
@@ -453,5 +495,9 @@
   "Footer": {
     "nav": "سایت",
     "data": "داده: F1DB (CC BY 4.0). F1Lab یک پروژه‌ی غیررسمی و غیرتجاری هواداری است و ارتباطی با شرکت‌های فرمول یک ندارد. F1، FORMULA ONE و نشان‌های مرتبط علائم تجاری Formula One Licensing B.V. هستند."
+  },
+  "Wiki": {
+    "about": "درباره",
+    "source": "از ویکی‌پدیا: {title}"
   }
 }

@@ -3,6 +3,12 @@
  * with exponential backoff (honouring Retry-After), and times out slow calls.
  * The User-Agent is generic unless SYNC_USER_AGENT is set; it never carries personal data.
  */
+import net from "node:net";
+
+// Node tries each resolved address for only 250 ms by default; slow links then fail
+// with ConnectTimeoutError even though the host is reachable.
+net.setDefaultAutoSelectFamilyAttemptTimeout(2500);
+
 const DEFAULT_USER_AGENT = "f1-data-sync/0.1 (open-source data importer)";
 const RETRYABLE = new Set([408, 425, 429, 500, 502, 503, 504]);
 

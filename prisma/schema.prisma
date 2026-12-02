@@ -871,3 +871,105 @@ model sync_state {
   @@id([source, scope])
   @@schema("f1lab")
 }
+
+/// Lap-by-lap timing (Jolpica 1996+, OpenF1 sectors 2023+). See prisma/manual/f1lab_data.sql.
+model lap_time {
+  race_id        Int
+  session        String   @db.VarChar(8)
+  driver_id      String   @db.VarChar(100)
+  lap            Int      @db.SmallInt
+  position       Int?     @db.SmallInt
+  time_ms        Int?
+  sector1_ms     Int?
+  sector2_ms     Int?
+  sector3_ms     Int?
+  speed_i1       Int?     @db.SmallInt
+  speed_i2       Int?     @db.SmallInt
+  speed_st       Int?     @db.SmallInt
+  is_pit_out_lap Boolean?
+  source         String   @db.VarChar(16)
+
+  @@id([race_id, session, driver_id, lap])
+  @@index([driver_id], map: "lap_time_driver_idx")
+  @@schema("f1lab")
+}
+
+model stint {
+  race_id           Int
+  session           String  @db.VarChar(8)
+  driver_id         String  @db.VarChar(100)
+  stint             Int     @db.SmallInt
+  compound          String? @db.VarChar(16)
+  lap_start         Int?    @db.SmallInt
+  lap_end           Int?    @db.SmallInt
+  tyre_age_at_start Int?    @db.SmallInt
+
+  @@id([race_id, session, driver_id, stint])
+  @@schema("f1lab")
+}
+
+model race_control {
+  race_id   Int
+  session   String   @db.VarChar(8)
+  seq       Int
+  at        DateTime @db.Timestamptz(6)
+  lap       Int?     @db.SmallInt
+  category  String?  @db.VarChar(32)
+  flag      String?  @db.VarChar(32)
+  scope     String?  @db.VarChar(16)
+  driver_id String?  @db.VarChar(100)
+  message   String
+
+  @@id([race_id, session, seq])
+  @@schema("f1lab")
+}
+
+model session_weather {
+  race_id          Int
+  session          String   @db.VarChar(8)
+  source           String   @db.VarChar(16)
+  air_temp_c       Decimal? @db.Decimal(4, 1)
+  track_temp_c     Decimal? @db.Decimal(4, 1)
+  humidity_pct     Decimal? @db.Decimal(4, 1)
+  wind_speed_kmh   Decimal? @db.Decimal(5, 1)
+  precipitation_mm Decimal? @db.Decimal(5, 1)
+  rainfall         Boolean?
+  weather_code     Int?     @db.SmallInt
+
+  @@id([race_id, session, source])
+  @@schema("f1lab")
+}
+
+model circuit_geometry {
+  circuit_id String @id @db.VarChar(100)
+  source     String @db.VarChar(32)
+  source_id  String @db.VarChar(100)
+  geojson    Json
+  length_m   Int?
+
+  @@schema("f1lab")
+}
+
+model entity_wiki {
+  entity_kind  String   @db.VarChar(16)
+  entity_id    String   @db.VarChar(100)
+  wikidata_qid String?  @db.VarChar(16)
+  enwiki_title String?  @db.VarChar(255)
+  fawiki_title String?  @db.VarChar(255)
+  summary_en   String?
+  summary_fa   String?
+  fetched_at   DateTime @default(now()) @db.Timestamptz(6)
+
+  @@id([entity_kind, entity_id])
+  @@schema("f1lab")
+}
+
+model openf1_session {
+  race_id     Int
+  session     String @db.VarChar(8)
+  meeting_key Int
+  session_key Int    @unique(map: "openf1_session_key_unique")
+
+  @@id([race_id, session])
+  @@schema("f1lab")
+}

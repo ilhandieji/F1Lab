@@ -45,3 +45,26 @@ plus entity tags such as `driver:max-verstappen`, `constructor:ferrari`, `season
 - `http.mjs`: spaced requests, retries on 429/5xx with backoff and `Retry-After`, generic User-Agent (override with `SYNC_USER_AGENT`).
 - `db.mjs`: pg pool, transactions, and `f1lab.sync_state` bookkeeping so long syncs can resume.
 - `storage.mjs`: Arvan S3 adapter (`put`, `exists`, `publicUrl`). Credentials come from `ARVAN_*` and are never used by the website.
+
+## Extra data (`f1lab` schema)
+
+Apply `prisma/manual/f1lab_data.sql` once (after `f1lab_schema.sql`). Then run the importers. Each one supports `--dry-run`,
+records progress in `f1lab.sync_state`, and skips work already done unless `--force` is given.
+
+| Command | Fills | Source and licence | Coverage |
+|---|---|---|---|
+| `pnpm ingest:laps` | `lap_time` (position and lap time per driver per lap; also practice / qualifying / sprint laps) | Jolpica F1 database dump, CC BY-NC-SA 4.0 | races 1996 onward |
+| `pnpm ingest:openf1` | `lap_time` sectors and speed traps, `stint`, `race_control`, `session_weather`, `openf1_session` | OpenF1 API, non-commercial use | 2023 onward |
+| `pnpm ingest:weather` | `session_weather` (source `open-meteo`) | Open-Meteo archive, ERA5 reanalysis, CC BY 4.0 | every race since 1950 |
+| `pnpm ingest:circuits` | `circuit_geometry` (track outline GeoJSON) | bacinger/f1-circuits, MIT | 40 modern circuits |
+| `pnpm ingest:wiki` | `entity_wiki` (Wikidata QID, en/fa Wikipedia titles and lead summaries) | Wikipedia (CC BY-SA 4.0), Wikidata (CC0) | drivers, constructors, circuits |
+| `pnpm ingest:validate` | `reports/ingest-validation.csv` | cross-checks against F1DB | |
+
+Notes:
+
+- The OpenF1 importer waits about 2 seconds between requests to stay under the free rate limit, so a full 2023–2026 run takes a few hours. It resumes where it stopped.
+- ERA5 weather is a ~25 km grid estimate for the race hours. Races with a trackside OpenF1 reading show that instead.
+- Matching overrides live in `data/overrides/` (`circuit-geometry.json`, `wiki.json`).
+- Set `SYNC_USER_AGENT` to a User-Agent with contact details; Wikimedia asks API clients to identify themselves.
+- After an import, clear cached pages: `pnpm revalidate laps weather wiki`.
+- `validate` flags known edge cases too: winners with an extra lap in the source, and races where the last-lap leader was later penalised.

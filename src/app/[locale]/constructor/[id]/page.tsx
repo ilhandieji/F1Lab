@@ -2,6 +2,7 @@ import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { ConstructorSeasonContent } from "@/components/constructor/constructor-season-content";
+import { WikiSummary } from "@/components/wiki/wiki-summary";
 import { routing } from "@/i18n/routing";
 import { getConstructorProfile } from "@/lib/constructor/constructor-profile";
 import { getConstructorSeasonView } from "@/lib/constructor/constructor-season";
@@ -48,5 +49,10 @@ async function ConstructorPageContent({ params, searchParams }: ConstructorPageP
 
   const view = await getConstructorSeasonView(id, season, profile.name);
 
-  return <ConstructorSeasonContent view={view} activeTab={activeTab} />;
+  return (
+    <>
+      <ConstructorSeasonContent view={view} activeTab={activeTab} />
+      {activeTab === "season" ? <WikiSummary kind="constructor" id={id} /> : null}
+    </>
+  );
 }

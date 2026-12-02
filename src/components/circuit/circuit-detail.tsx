@@ -49,7 +49,7 @@ function LeaderList<T>({
   );
 }
 
-export function CircuitDetail({ circuit }: { circuit: CircuitProfile }) {
+export function CircuitDetail({ circuit, map }: { circuit: CircuitProfile; map?: React.ReactNode }) {
   const t = useTranslations("Circuit");
   const race = useTranslations("Race");
 
@@ -151,7 +151,8 @@ export function CircuitDetail({ circuit }: { circuit: CircuitProfile }) {
         </dl>
       </section>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-3">
+      <div className="mt-6 grid gap-6 lg:grid-cols-4">
+        {map ? <div className="lg:row-span-1">{map}</div> : null}
         <LeaderList title={t("mostWins")} leaders={circuit.topDriverWins} render={renderDriver} />
         <LeaderList title={t("mostPoles")} leaders={circuit.topDriverPoles} render={renderDriver} />
         <LeaderList title={t("mostTeamWins")} leaders={circuit.topTeamWins} render={renderTeam} />

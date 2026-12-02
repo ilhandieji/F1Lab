@@ -33,10 +33,16 @@ describe("availableRaceTabs", () => {
   });
 });
 
+describe("availableRaceTabs with lap data", () => {
+  it("adds lap and strategy tabs when the data exists", () => {
+    assert.deepEqual(availableRaceTabs(emptyRace(), { laps: true, stints: true }), ["results", "laps", "strategy"]);
+  });
+});
+
 describe("isRaceTabId", () => {
   it("narrows known ids", () => {
     assert.equal(isRaceTabId("pitstops"), true);
-    assert.equal(isRaceTabId("laps"), false);
+    assert.equal(isRaceTabId("telemetry"), false);
     assert.equal(isRaceTabId(null), false);
   });
 });

@@ -7,6 +7,8 @@ import { ArchivePageShell } from "@/components/archive/archive-page-shell";
 import { SimpleNavbar } from "@/components/archive/simple-navbar";
 import { ArchiveHeaderSkeleton } from "@/components/chrome/archive-header-skeleton";
 import { CircuitDetail } from "@/components/circuit/circuit-detail";
+import { TrackMap } from "@/components/circuit/track-map";
+import { WikiSummary } from "@/components/wiki/wiki-summary";
 import { routing } from "@/i18n/routing";
 import { getCircuitProfile } from "@/lib/circuit/circuit-profile";
 import { CIRCUITS_HREF } from "@/lib/circuit/routes";
@@ -52,7 +54,8 @@ async function CircuitPageContent({ params }: CircuitPageProps) {
         <SimpleNavbar crumbs={[{ href: CIRCUITS_HREF, label: nav("circuits") }, { label: circuit.name }]} />
       }
     >
-      <CircuitDetail circuit={circuit} />
+      <CircuitDetail circuit={circuit} map={<TrackMap circuitId={circuit.id} name={circuit.name} />} />
+      <WikiSummary kind="circuit" id={circuit.id} />
     </ArchivePageShell>
   );
 }

@@ -10,7 +10,9 @@ import { RaceNavbar } from "@/components/race/race-navbar";
 import { RaceTabContent } from "@/components/race/race-panels";
 import { routing } from "@/i18n/routing";
 import { parseRaceParams } from "@/lib/race/routes";
+import { getRaceLapAvailability, getRaceLapData, getRaceWeather } from "@/lib/race/race-laps";
 import { getRaceWeekend } from "@/lib/race/race-weekend";
+import { RaceWeatherCard } from "@/components/race/race-weather";
 import { availableRaceTabs, isRaceTabId } from "@/lib/race/types";
 
 type RacePageProps = PageProps<"/[locale]/race/[year]/[round]">;
@@ -41,10 +43,15 @@ async function RacePageContent({ params, searchParams }: RacePageProps) {
   const race = await getRaceWeekend(parsed.year, parsed.round);
   if (!race) notFound();
 
-  const tabs = availableRaceTabs(race);
+  const [lapAvailability, weather] = await Promise.all([getRaceLapAvailability(race.id), getRaceWeather(race.id)]);
+  const tabs = availableRaceTabs(race, lapAvailability);
   const tabValue = (await searchParams).tab;
   const tabRaw = Array.isArray(tabValue) ? tabValue[0] : tabValue;
   const activeTab = isRaceTabId(tabRaw) && tabs.includes(tabRaw) ? tabRaw : "results";
+  const lapData =
+    activeTab === "laps" || activeTab === "strategy"
+      ? await getRaceLapData(race.id, race.laps, race.results.map((row) => row.driver))
+      : null;
 
   return (
     <ArchivePageShell
@@ -63,8 +70,9 @@ async function RacePageContent({ params, searchParams }: RacePageProps) {
       }
     >
       <RaceHero race={race} />
+      {weather ? <RaceWeatherCard weather={weather} /> : null}
       <div className="mt-6">
-        <RaceTabContent race={race} tab={activeTab} />
+        <RaceTabContent race={race} tab={activeTab} lapData={lapData} />
       </div>
     </ArchivePageShell>
   );

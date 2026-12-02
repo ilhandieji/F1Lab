@@ -3,6 +3,9 @@ import { ResultMarks } from "@/components/chrome/result-marks";
 import { DataTable, type DataColumn } from "@/components/archive/data-table";
 import { DriverCell, Mono, TeamCell } from "@/components/archive/entity-cells";
 import { Panel } from "@/components/archive/panel";
+import type { RaceLapData } from "@/lib/race/race-laps";
+import { RaceLapCharts } from "./race-lap-charts";
+import { RaceStrategy } from "./race-strategy";
 import type {
   ConstructorStandingRow,
   DriverOfTheDayRow,
@@ -252,9 +255,9 @@ function SessionPanels({ sessions, year, t }: { sessions: PracticeSession[]; yea
   );
 }
 
-type RaceTabContentProps = { race: RaceWeekend; tab: RaceTabId };
+type RaceTabContentProps = { race: RaceWeekend; tab: RaceTabId; lapData?: RaceLapData | null };
 
-export function RaceTabContent({ race, tab }: RaceTabContentProps) {
+export function RaceTabContent({ race, tab, lapData }: RaceTabContentProps) {
   const t = useTranslations("Race");
   const { year } = race;
   const panelProps = { id: `race-${tab}-panel`, role: "tabpanel", labelledBy: `race-${tab}-tab` };
@@ -317,6 +320,18 @@ export function RaceTabContent({ race, tab }: RaceTabContentProps) {
             </Panel>
           ) : null}
         </div>
+      );
+    case "laps":
+      return (
+        <Panel {...panelProps} kicker={year} title={t("tabLaps")}>
+          {lapData ? <RaceLapCharts data={lapData} /> : <p className="text-sm text-white/70">{t("noResults")}</p>}
+        </Panel>
+      );
+    case "strategy":
+      return (
+        <Panel {...panelProps} kicker={year} title={t("strategyTitle")}>
+          {lapData ? <RaceStrategy data={lapData} /> : <p className="text-sm text-white/70">{t("noResults")}</p>}
+        </Panel>
       );
     case "standings":
       return (

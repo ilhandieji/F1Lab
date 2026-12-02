@@ -2,6 +2,7 @@ import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { DriverSeasonContent } from "@/components/driver/driver-season-content";
+import { WikiSummary } from "@/components/wiki/wiki-summary";
 import { routing } from "@/i18n/routing";
 import { getDriverProfile } from "@/lib/driver/driver-profile";
 import { getDriverSeasonView } from "@/lib/driver/driver-season";
@@ -45,5 +46,10 @@ async function DriverPageContent({ params, searchParams }: DriverPageProps) {
 
   const view = await getDriverSeasonView(id, season);
 
-  return <DriverSeasonContent view={view} activeTab={activeTab} />;
+  return (
+    <>
+      <DriverSeasonContent view={view} activeTab={activeTab} />
+      {activeTab === "season" ? <WikiSummary kind="driver" id={id} /> : null}
+    </>
+  );
 }

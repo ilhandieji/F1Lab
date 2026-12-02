@@ -8,6 +8,8 @@ export const RACE_TABS = [
   { id: "practice" },
   { id: "pitstops" },
   { id: "fastest" },
+  { id: "laps" },
+  { id: "strategy" },
   { id: "standings" },
 ] as const;
 
@@ -173,7 +175,10 @@ export type RaceWeekend = {
 };
 
 /** Tabs that have data for this race, in display order. */
-export function availableRaceTabs(race: RaceWeekend): RaceTabId[] {
+export function availableRaceTabs(
+  race: RaceWeekend,
+  lapData: { laps: boolean; stints: boolean } = { laps: false, stints: false },
+): RaceTabId[] {
   const has: Record<RaceTabId, boolean> = {
     results: true,
     sprint: race.sprint.length > 0,
@@ -182,6 +187,8 @@ export function availableRaceTabs(race: RaceWeekend): RaceTabId[] {
     practice: race.practice.length > 0,
     pitstops: race.pitStops.length > 0,
     fastest: race.fastestLaps.length > 0,
+    laps: lapData.laps,
+    strategy: lapData.stints,
     standings: race.driverStandings.length > 0 || race.constructorStandings.length > 0,
   };
   return RACE_TABS.map((tab) => tab.id).filter((id) => has[id]);

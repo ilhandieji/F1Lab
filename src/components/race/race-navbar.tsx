@@ -19,6 +19,8 @@ const TAB_LABEL_KEYS = {
   practice: "tabPractice",
   pitstops: "tabPitstops",
   fastest: "tabFastest",
+  laps: "tabLaps",
+  strategy: "tabStrategy",
   standings: "tabStandings",
 } as const satisfies Record<RaceTabId, string>;
 
