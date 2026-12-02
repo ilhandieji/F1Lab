@@ -18,6 +18,7 @@ const paths = [
   { id: "calendar", href: `/grid/${FEATURED_SEASON}?tab=calendar` },
   { id: "circuits", href: "/circuit" },
   { id: "records", href: "/records" },
+  { id: "playground", href: "/playground" },
 ] as const;
 
 export function LandingHero() {

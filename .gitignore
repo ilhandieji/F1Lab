@@ -56,3 +56,7 @@ qodana.yaml
 /headshots-webp/
 # ingest reports
 /reports/
+
+# generated: playground data and DuckDB-WASM bundles
+/public/playground-data/
+/public/duckdb/

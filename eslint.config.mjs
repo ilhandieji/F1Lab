@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Generated: DuckDB-WASM bundles and Playground data (scripts/copy-duckdb-wasm.mjs, scripts/export-parquet.mjs).
+    "public/duckdb/**",
+    "public/playground-data/**",
   ]),
 ]);
 

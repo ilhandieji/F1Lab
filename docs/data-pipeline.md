@@ -90,3 +90,18 @@ pnpm media:audit                # reports/image-audit.csv: missing, broken and u
   then any licensed image, then the initials placeholder.
 - Preferred licensed team logos are written to `src/lib/media/licensed-team-logos.json` and used when no local logo exists.
 - Uploaded portraits and local team logos have no licence record. The audit marks them "unverified licence".
+
+## Playground data (client-side)
+
+The `/playground` page runs DuckDB-WASM in the browser. The server only serves static files:
+
+- `public/duckdb/` – DuckDB-WASM bundles, copied from `node_modules` by `scripts/copy-duckdb-wasm.mjs` (runs before `dev` and `build`).
+- `public/playground-data/` – Parquet export of the database plus `manifest.json`, written by `pnpm playground:export` (~5 MB).
+
+Both folders are generated and gitignored. On the VPS run `pnpm playground:export` before `pnpm build` after every data update.
+To serve the Parquet files from object storage instead, run `pnpm playground:export -- --upload`, set `NEXT_PUBLIC_DATA_BASE_URL`
+to the bucket origin before building, and add a CORS rule on the bucket that allows `GET` and `HEAD` (with the `Range` header)
+from the site's origin.
+
+The telemetry tab calls the OpenF1 API directly from the browser (it allows cross-origin requests); nothing is stored for it.
+Serve `.wasm` with compression (gzip/brotli) in nginx: the files shrink from ~35 MB to ~8 MB.
