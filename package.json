@@ -10,7 +10,7 @@
     "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test src/i18n/locale-href.test.ts src/lib/driver/driver-photos.test.ts src/lib/search/name-query.test.ts src/lib/records/age.test.ts src/lib/cache/tags.test.ts src/lib/race/types.test.ts scripts/lib/lib.test.mjs scripts/f1db-update.test.mjs src/lib/race/neutralisation.test.ts scripts/ingest/openf1-lib.test.mjs scripts/ingest/weather-lib.test.mjs scripts/ingest/wiki-lib.test.mjs scripts/media/commons-lib.test.mjs src/lib/playground/points-engine.test.ts src/lib/playground/telemetry.test.ts src/lib/media/media-url.test.ts",
     "portraits:sync": "node scripts/sync-driver-portraits.mjs",
     "portraits:sync:dry-run": "node scripts/sync-driver-portraits.mjs --dry-run",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "f1db:update": "node scripts/f1db-update.mjs",
     "f1db:update:dry-run": "node scripts/f1db-update.mjs --dry-run",
     "revalidate": "node scripts/revalidate.mjs",
