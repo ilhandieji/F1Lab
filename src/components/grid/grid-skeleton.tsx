@@ -17,16 +17,16 @@ type GridPanelFrameProps = {
 function GridPanelFrame({ children, "aria-label": ariaLabel }: GridPanelFrameProps) {
   return (
     <section
-      className="mt-6 rounded-3xl border border-white/10 bg-white/3 p-3 shadow-lg shadow-black/10 md:p-5"
+      className=""
       aria-busy="true"
       aria-label={ariaLabel}
     >
-      <div className="mb-4 flex items-end justify-between gap-3 border-b border-white/10 pb-3">
+      <div className="mb-4 flex items-end justify-between gap-3 border-b border-line pb-3">
         <div className="space-y-2">
-          <Pulse className="h-3 w-24 rounded-full bg-white/10" />
-          <Pulse className="h-7 w-40 rounded-lg bg-white/10 md:h-8 md:w-48" />
+          <Pulse className="h-3 w-24 rounded-full bg-ink-4" />
+          <Pulse className="h-7 w-40 rounded-lg bg-ink-4 md:h-8 md:w-48" />
         </div>
-        <Pulse className="hidden h-4 max-w-xs flex-1 rounded-full bg-white/10 md:block" />
+        <Pulse className="hidden h-4 max-w-xs flex-1 rounded-full bg-ink-4 md:block" />
       </div>
       {children}
     </section>
@@ -36,18 +36,18 @@ function GridPanelFrame({ children, "aria-label": ariaLabel }: GridPanelFramePro
 function ListRowSkeleton() {
   return (
     <div
-      className="grid min-h-12 grid-cols-[2.25rem_minmax(0,1fr)_auto] items-center rounded-lg border border-white/10 bg-white/[0.04] md:grid-cols-[2.75rem_minmax(0,1fr)_auto]"
+      className="grid min-h-12 grid-cols-[2.25rem_minmax(0,1fr)_auto] items-center rounded-lg border border-line bg-ink-2 md:grid-cols-[2.75rem_minmax(0,1fr)_auto]"
       aria-hidden="true"
     >
-      <Pulse className="mx-auto h-4 w-5 rounded bg-white/10" />
+      <Pulse className="mx-auto h-4 w-5 rounded bg-ink-4" />
       <div className="flex min-w-0 items-center gap-2 px-2 py-2">
-        <Pulse className="h-7 w-9 shrink-0 rounded-md bg-white/10" />
+        <Pulse className="h-7 w-9 shrink-0 rounded-md bg-ink-4" />
         <div className="min-w-0 flex-1 space-y-1.5">
-          <Pulse className="h-4 w-28 rounded bg-white/10" />
-          <Pulse className="h-3 w-20 rounded-full bg-white/10" />
+          <Pulse className="h-4 w-28 rounded bg-ink-4" />
+          <Pulse className="h-3 w-20 rounded-full bg-ink-4" />
         </div>
       </div>
-      <Pulse className="me-3 h-5 w-10 rounded bg-white/10" />
+      <Pulse className="me-3 h-5 w-10 rounded bg-ink-4" />
     </div>
   );
 }
@@ -58,9 +58,9 @@ function ColumnHeadersSkeleton() {
       className="mb-2 grid grid-cols-[2.25rem_minmax(0,1fr)_auto] px-2 py-2 md:grid-cols-[2.75rem_minmax(0,1fr)_auto] md:px-3"
       aria-hidden="true"
     >
-      <Pulse className="h-3 w-6 rounded-full bg-white/10" />
-      <Pulse className="h-3 w-14 rounded-full bg-white/10" />
-      <Pulse className="ms-auto h-3 w-12 rounded-full bg-white/10" />
+      <Pulse className="h-3 w-6 rounded-full bg-ink-4" />
+      <Pulse className="h-3 w-14 rounded-full bg-ink-4" />
+      <Pulse className="ms-auto h-3 w-12 rounded-full bg-ink-4" />
     </div>
   );
 }
@@ -98,16 +98,16 @@ export function ConstructorStandingsSkeleton() {
 function TimelineItemSkeleton() {
   return (
     <li className="relative min-w-0 list-none" aria-hidden="true">
-      <Pulse className="absolute -start-[1.45rem] top-0 h-5 w-5 rounded-full bg-white/10 md:-start-[1.95rem]" />
+      <Pulse className="absolute -start-[1.45rem] top-0 h-5 w-5 rounded-full bg-ink-4 md:-start-[1.95rem]" />
       <div className="mb-2 flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
-        <Pulse className="h-4 w-40 rounded bg-white/10" />
-        <Pulse className="h-3 w-24 rounded-full bg-white/10" />
+        <Pulse className="h-4 w-40 rounded bg-ink-4" />
+        <Pulse className="h-3 w-24 rounded-full bg-ink-4" />
       </div>
       <div className="grid gap-2 lg:grid-cols-2">
         {Array.from({ length: 2 }, (_, index) => (
           <Pulse
             key={index}
-            className="min-h-[4.5rem] rounded-xl border border-white/10 bg-white/[0.04]"
+            className="min-h-[4.5rem] rounded-xl border border-line bg-ink-2"
           />
         ))}
       </div>
@@ -119,23 +119,23 @@ export function ActivityViewSkeleton() {
   const t = useTranslations("Grid");
   return (
     <section
-      className="mt-6 space-y-9 rounded-3xl border border-white/10 bg-white/3 p-3 shadow-lg shadow-black/10 md:p-5"
+      className="space-y-12"
       aria-busy="true"
       aria-label={t("loadingChanges")}
     >
       <div className="space-y-4">
         <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
           <div className="space-y-2">
-            <Pulse className="h-3 w-28 rounded-full bg-white/10" />
-            <Pulse className="h-7 w-44 rounded-lg bg-white/10" />
+            <Pulse className="h-3 w-28 rounded-full bg-ink-4" />
+            <Pulse className="h-7 w-44 rounded-lg bg-ink-4" />
           </div>
-          <Pulse className="h-4 max-w-md flex-1 rounded-full bg-white/10" />
+          <Pulse className="h-4 max-w-md flex-1 rounded-full bg-ink-4" />
         </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {Array.from({ length: 3 }, (_, index) => (
             <Pulse
               key={index}
-              className="h-24 rounded-xl border border-white/10 bg-white/[0.04]"
+              className="h-24 rounded-xl border border-line bg-ink-2"
             />
           ))}
         </div>
@@ -143,11 +143,11 @@ export function ActivityViewSkeleton() {
 
       <div className="space-y-4">
         <div className="space-y-2">
-          <Pulse className="h-3 w-32 rounded-full bg-white/10" />
-          <Pulse className="h-7 w-52 rounded-lg bg-white/10" />
+          <Pulse className="h-3 w-32 rounded-full bg-ink-4" />
+          <Pulse className="h-7 w-52 rounded-lg bg-ink-4" />
         </div>
         <ol
-          className="ms-2 grid gap-5 border-s border-white/15 py-1 ps-4 md:ms-4 md:ps-6"
+          className="ms-2 grid gap-5 border-s border-line-strong py-1 ps-4 md:ms-4 md:ps-6"
           aria-hidden="true"
         >
           {Array.from({ length: 4 }, (_, index) => (

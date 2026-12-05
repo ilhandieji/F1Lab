@@ -12,7 +12,7 @@ export function DriverNameList({ drivers, year }: { drivers: ActivityDriverRef[]
     <>
       {drivers.map((driver, index) => (
         <span key={driver.id} className="inline-flex max-w-full items-center gap-1.5 align-middle">
-          {index > 0 ? <span className="text-white/40"> / </span> : null}
+          {index > 0 ? <span className="text-fg-3"> / </span> : null}
           <DriverAvatar
             photoUrl={driver.portraitUrl}
             fullName={driver.name}
@@ -22,7 +22,7 @@ export function DriverNameList({ drivers, year }: { drivers: ActivityDriverRef[]
           <CountryFlag alpha2={driver.nationalityAlpha2} name={driver.nationalityName} />
           <Link
             href={driverHref(driver.id, year)}
-            className={`underline decoration-white/20 underline-offset-2 transition hover:text-red-300 hover:decoration-red-400/50 ${focusRing}`}
+            className={`underline decoration-line-strong underline-offset-2 transition-colors hover:text-signal-ink hover:decoration-signal/50 ${focusRing}`}
           >
             {driver.name}
           </Link>

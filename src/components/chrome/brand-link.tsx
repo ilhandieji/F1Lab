@@ -1,17 +1,20 @@
 import { useTranslations } from "next-intl";
-import { focusRing } from "./focus";
 import { Link } from "@/i18n/navigation";
+import { focusRing } from "./focus";
 
+/** Wordmark with the tally light: the same red dot that marks every still. */
 export function BrandLink() {
   const t = useTranslations("Common");
 
   return (
     <Link
       href="/"
-      className={`brand-mark shrink-0 text-[11px] font-black uppercase tracking-[0.34em] text-white ${focusRing}`}
+      dir="ltr"
+      className={`brand-mark inline-flex shrink-0 items-center gap-2 text-[15px] font-medium text-fg-1 ${focusRing}`}
       aria-label={t("home")}
     >
-      F1<span className="text-red-500">Lab</span>
+      <span className="tally" aria-hidden="true" />
+      F1Lab
     </Link>
   );
 }

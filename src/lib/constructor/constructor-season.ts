@@ -1,4 +1,5 @@
-import { cacheLife } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
+import { CACHE_TAGS, entityTag } from "@/lib/cache/tags";
 import { pointsToNumber } from "@/lib/decimal";
 import {
   getPortraitMapForDriverIds,
@@ -203,5 +204,6 @@ export async function getConstructorSeasonView(
 ): Promise<ConstructorSeasonView> {
   "use cache";
   cacheLife("hours");
+  cacheTag(CACHE_TAGS.f1db, entityTag.constructor(constructorId), entityTag.season(year));
   return new ConstructorSeasonService(constructorId, year, constructorName).assemble();
 }

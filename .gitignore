@@ -32,6 +32,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel
@@ -53,3 +54,9 @@ qodana.yaml
 
 # Local portrait and flag sources (uploaded to object storage separately)
 /headshots-webp/
+# ingest reports
+/reports/
+
+# generated: playground data and DuckDB-WASM bundles
+/public/playground-data/
+/public/duckdb/

@@ -1,6 +1,7 @@
-import { cacheLife } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
+import { CACHE_TAGS, entityTag } from "@/lib/cache/tags";
 import { pointsToNumber } from "@/lib/decimal";
-import { getPortraitMapForDriverIds } from "./driver-portrait-records";
+import { getLicensedPortraits, getPortraitMapForDriverIds } from "./driver-portrait-records";
 import { getDriverProfileRecords } from "./driver-records";
 import type { DriverProfile } from "./types";
 
@@ -20,9 +21,10 @@ class DriverProfileService {
     const defaultSeason = careerYears[careerYears.length - 1] ?? debutYear;
     const familyLinks =
       record.driver_family_relationship_driver_family_relationship_driver_idTodriver;
-    const familyPortraitMap = await getPortraitMapForDriverIds(
-      familyLinks.map((link) => link.other_driver_id),
-    );
+    const [familyPortraitMap, licensedPortraits] = await Promise.all([
+      getPortraitMapForDriverIds(familyLinks.map((link) => link.other_driver_id)),
+      getLicensedPortraits([record.id]),
+    ]);
 
     return {
       id: record.id,
@@ -69,15 +71,15 @@ class DriverProfileService {
         nationalityName:
           link.driver_driver_family_relationship_other_driver_idTodriver
             .country_driver_nationality_country_idTocountry?.name ?? null,
-        portraits: (familyPortraitMap.get(link.other_driver_id) ?? []).map((portrait) => ({
-          seasonKey: portrait.seasonKey,
-          objectKey: portrait.objectKey,
+        portraits: familyPortraitMap.get(link.other_driver_id) ?? [],
+      })),
+      portraits: [
+        ...record.driver_portrait.map((portrait) => ({
+          seasonKey: portrait.season_key,
+          objectKey: portrait.object_key,
         })),
-      })),
-      portraits: record.driver_portrait.map((portrait) => ({
-        seasonKey: portrait.season_key,
-        objectKey: portrait.object_key,
-      })),
+        ...(licensedPortraits.get(record.id) ?? []),
+      ],
     };
   }
 }
@@ -85,5 +87,6 @@ class DriverProfileService {
 export async function getDriverProfile(driverId: string): Promise<DriverProfile | null> {
   "use cache";
   cacheLife("hours");
+  cacheTag(CACHE_TAGS.f1db, CACHE_TAGS.portraits, CACHE_TAGS.media, entityTag.driver(driverId));
   return new DriverProfileService(driverId).assemble();
 }

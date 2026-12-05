@@ -1,0 +1,20 @@
+{
+  "circuit:jeddah": "Jeddah Corniche Circuit",
+  "circuit:las-vegas": "Las Vegas Strip Circuit",
+  "constructor:cadillac": "Cadillac Formula 1 Team",
+  "constructor:racing-bulls": "Racing Bulls",
+  "constructor:rb": "Racing Bulls",
+  "constructor:kick-sauber": "Sauber Motorsport",
+  "constructor:manor": "Manor Racing",
+  "constructor:midland": "Midland F1 Racing",
+  "constructor:lotus-racing": "Team Lotus (2010–2011)",
+  "constructor:wolf-williams": "Frank Williams Racing Cars",
+  "constructor:frank-williams-racing-cars": "Frank Williams Racing Cars",
+  "constructor:simca-gordini": "Gordini",
+  "constructor:venturi": "Larrousse",
+  "driver:alex-palou": "Álex Palou",
+  "driver:callum-ilott": "Callum Ilott",
+  "driver:alexander-dunne": "Alex Dunne",
+  "driver:arthur-leclerc": "Arthur Leclerc",
+  "driver:antonio-fuoco": "Antonio Fuoco"
+}

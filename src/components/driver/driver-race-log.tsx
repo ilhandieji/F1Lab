@@ -1,5 +1,7 @@
 import { useTranslations } from "next-intl";
+import { SectionHeading } from "@/components/archive/section-heading";
 import { GrandPrixName } from "@/components/chrome/grand-prix-name";
+import { raceHref } from "@/lib/race/routes";
 import { ResultMarks } from "@/components/chrome/result-marks";
 import { TeamLogo } from "@/components/grid/team-logo";
 import type { DriverRaceResult, DriverSeasonView, DriverSprintResult } from "@/lib/driver/types";
@@ -53,9 +55,9 @@ function resultRows(races: DriverRaceResult[], sprints: DriverSprintResult[]): R
 }
 
 function SprintMark({ sprint, pointsLabel }: { sprint: DriverSprintResult | null; pointsLabel: (points: number) => string }) {
-  if (!sprint) return <span className="text-white/40">—</span>;
+  if (!sprint) return <span className="text-fg-3">—</span>;
   return (
-    <span dir="ltr" className="font-semibold tabular-nums text-white">
+    <span dir="ltr" className="font-semibold tabular-nums text-fg-1">
       {sprint.finishPosition} · {pointsLabel(sprint.points)}
     </span>
   );
@@ -75,7 +77,7 @@ function ResultsTableColgroup({ showSprint }: { showSprint: boolean }) {
   );
 }
 
-const thBase = "pb-2 pe-3 text-start align-bottom font-bold";
+const thBase = "pb-2 pe-3 text-start align-bottom font-medium";
 const tdBase = "py-3 pe-3 align-top";
 
 export function DriverRaceLog({ view }: DriverRaceLogProps) {
@@ -87,26 +89,21 @@ export function DriverRaceLog({ view }: DriverRaceLogProps) {
   return (
     <section
       id="driver-races-panel"
-      className="rounded-3xl border border-white/10 bg-white/3 p-4 md:p-5"
+      className=""
       role="tabpanel"
       aria-labelledby="driver-races-tab"
     >
-      <div className="mb-4 border-b border-white/10 pb-3">
-        <span className="text-[11px] font-black uppercase tracking-[0.18em] text-red-400">
-          {view.year}
-        </span>
-        <h2 className="text-xl font-black tracking-[-0.04em] text-white">{t("results")}</h2>
-      </div>
+      <SectionHeading index={4} kicker={String(view.year)} title={t("results")} />
 
       {rows.length === 0 ? (
-        <p className="text-sm text-white/70">{t("noRaceResults")}</p>
+        <p className="text-sm text-fg-2">{t("noRaceResults")}</p>
       ) : (
         <>
           <div className="hidden overflow-x-auto md:block">
             <table dir="ltr" className="w-full min-w-[40rem] table-fixed border-collapse text-start text-sm">
               <ResultsTableColgroup showSprint={showSprint} />
               <thead>
-                <tr className="text-xs font-bold uppercase tracking-[0.12em] text-white/70">
+                <tr className="text-xs font-medium text-fg-2">
                   <th className={thBase}>{t("round")}</th>
                   <th className={thBase}>{t("grandPrix")}</th>
                   <th className={thBase}>{t("team")}</th>
@@ -118,11 +115,12 @@ export function DriverRaceLog({ view }: DriverRaceLogProps) {
               </thead>
               <tbody>
                 {rows.map((row) => (
-                  <tr key={row.key} className="border-t border-white/10">
-                    <td className={`${tdBase} font-black tabular-nums text-white/80`}>{row.round}</td>
-                    <td className={`${tdBase} font-medium text-white`}>
+                  <tr key={row.key} className="border-t border-line">
+                    <td className={`${tdBase} tabular-nums text-fg-1 font-semibold`}>{row.round}</td>
+                    <td className={`${tdBase} font-medium text-fg-1`}>
                       <GrandPrixName
                         name={row.grandPrixName}
+                        href={raceHref(view.year, row.round)}
                         countryAlpha2={row.countryAlpha2}
                         countryName={row.countryName}
                       />
@@ -130,25 +128,25 @@ export function DriverRaceLog({ view }: DriverRaceLogProps) {
                     <td className={tdBase}>
                       <div className="flex min-w-0 items-center gap-2">
                         <TeamLogo team={row.team} size="compact" />
-                        <span className="truncate text-white/80">{row.team.name}</span>
+                        <span className="truncate text-fg-1">{row.team.name}</span>
                       </div>
                     </td>
-                    <td className={`${tdBase} text-end tabular-nums text-white/80`}>
+                    <td className={`${tdBase} text-end tabular-nums text-fg-1`}>
                       {row.race?.gridPosition ?? "—"}
                     </td>
                     <td className={tdBase}>
                       {row.race ? (
                         <div className="flex flex-wrap items-center gap-x-1 gap-y-0.5">
-                          <span className={row.race.retired ? "text-amber-200" : "font-semibold text-white"}>
+                          <span className={row.race.retired ? "text-caution" : "font-semibold text-fg-1"}>
                             {row.race.finishPosition}
                           </span>
                           <ResultMarks pole={row.race.pole} fastestLap={row.race.fastestLap} />
                           {row.race.retirementReason ? (
-                            <span lang="en" dir="ltr" className="w-full text-xs text-white/65">{row.race.retirementReason}</span>
+                            <span lang="en" dir="ltr" className="w-full text-xs text-fg-2">{row.race.retirementReason}</span>
                           ) : null}
                         </div>
                       ) : (
-                        <span className="text-white/40">—</span>
+                        <span className="text-fg-3">—</span>
                       )}
                     </td>
                     {showSprint ? (
@@ -156,7 +154,7 @@ export function DriverRaceLog({ view }: DriverRaceLogProps) {
                         <SprintMark sprint={row.sprint} pointsLabel={pointsLabel} />
                       </td>
                     ) : null}
-                    <td className={`${tdBase} text-end font-black tabular-nums text-white`}>
+                    <td className={`${tdBase} text-end tabular-nums text-fg-1 font-semibold`}>
                       {row.race ? row.race.points : "—"}
                     </td>
                   </tr>
@@ -165,41 +163,42 @@ export function DriverRaceLog({ view }: DriverRaceLogProps) {
             </table>
           </div>
 
-          <ul className="grid gap-3 md:hidden">
+          <ul className="grid border-t border-line md:hidden">
             {rows.map((row) => (
               <li
                 key={`mobile-${row.key}`}
-                className="rounded-2xl border border-white/10 bg-[linear-gradient(160deg,rgba(28,28,31,0.95),rgba(16,16,18,0.98))] p-4"
+                className="border-b border-line px-1 py-4"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-[0.14em] text-red-300">
+                    <p className="text-xs font-medium text-signal-ink">
                       R{row.round}
                     </p>
-                    <p className="mt-1 font-semibold text-white">
+                    <p className="mt-1 font-semibold text-fg-1">
                       <GrandPrixName
                         name={row.grandPrixName}
+                        href={raceHref(view.year, row.round)}
                         countryAlpha2={row.countryAlpha2}
                         countryName={row.countryName}
                       />
                     </p>
                   </div>
-                  <p className="text-xl font-black tabular-nums text-white">
+                  <p className="t-title text-xl tabular-nums text-fg-1">
                     {row.race ? pointsLabel(row.race.points) : "—"}
                   </p>
                 </div>
-                <div className="mt-3 flex items-center gap-2 text-sm text-white/80">
+                <div className="mt-3 flex items-center gap-2 text-sm text-fg-1">
                   <TeamLogo team={row.team} size="compact" />
                   <span>{row.team.name}</span>
                 </div>
-                <dl className={`mt-3 grid gap-2 text-xs text-white/70 ${showSprint ? "grid-cols-3" : "grid-cols-2"}`}>
+                <dl className={`mt-3 grid gap-2 text-xs text-fg-2 ${showSprint ? "grid-cols-3" : "grid-cols-2"}`}>
                   <div>
-                    <dt className="uppercase tracking-[0.12em] text-white/65">{t("gridCol")}</dt>
-                    <dd className="mt-0.5 font-semibold text-white">{row.race?.gridPosition ?? "—"}</dd>
+                    <dt className="text-fg-2">{t("gridCol")}</dt>
+                    <dd className="mt-0.5 font-semibold text-fg-1">{row.race?.gridPosition ?? "—"}</dd>
                   </div>
                   <div>
-                    <dt className="uppercase tracking-[0.12em] text-white/65">{t("finish")}</dt>
-                    <dd className="mt-0.5 font-semibold text-white">
+                    <dt className="text-fg-2">{t("finish")}</dt>
+                    <dd className="mt-0.5 font-semibold text-fg-1">
                       {row.race ? (
                         <>
                           {row.race.finishPosition}
@@ -212,7 +211,7 @@ export function DriverRaceLog({ view }: DriverRaceLogProps) {
                   </div>
                   {showSprint ? (
                     <div>
-                      <dt className="uppercase tracking-[0.12em] text-white/65">{t("sprint")}</dt>
+                      <dt className="text-fg-2">{t("sprint")}</dt>
                       <dd className="mt-0.5">
                         <SprintMark sprint={row.sprint} pointsLabel={pointsLabel} />
                       </dd>
@@ -220,7 +219,7 @@ export function DriverRaceLog({ view }: DriverRaceLogProps) {
                   ) : null}
                 </dl>
                 {row.race?.retirementReason ? (
-                  <p lang="en" dir="ltr" className="mt-2 text-xs text-white/65">{row.race.retirementReason}</p>
+                  <p lang="en" dir="ltr" className="mt-2 text-xs text-fg-2">{row.race.retirementReason}</p>
                 ) : null}
               </li>
             ))}

@@ -1,9 +1,19 @@
+import type { SeasonCalendar } from "@/lib/grid/season-calendar";
 import type { GridTabId, SeasonGrid } from "@/lib/grid/types";
 import { ActivityView } from "./activity-view";
 import { ConstructorStandings } from "./constructor-standings";
 import { DriverGrid } from "./driver-grid";
+import { SeasonCalendarView, SeasonProgressionView } from "./season-calendar";
 
-export function GridViews({ data, activeTab }: { data: SeasonGrid; activeTab: GridTabId }) {
+export function GridViews({
+  data,
+  calendar,
+  activeTab,
+}: {
+  data: SeasonGrid;
+  calendar: SeasonCalendar;
+  activeTab: GridTabId;
+}) {
   return (
     <div className="animate-in fade-in duration-300 motion-reduce:animate-none">
       <div hidden={activeTab !== "drivers"}>
@@ -20,6 +30,10 @@ export function GridViews({ data, activeTab }: { data: SeasonGrid; activeTab: Gr
           emptyMessage={data.constructorStandingsEmptyMessage}
         />
       </div>
+      <div hidden={activeTab !== "calendar"}>
+        <SeasonCalendarView calendar={calendar} />
+      </div>
+      {activeTab === "progression" ? <SeasonProgressionView calendar={calendar} /> : null}
     </div>
   );
 }

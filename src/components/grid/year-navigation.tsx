@@ -46,12 +46,12 @@ export function YearNavigation({ year, previous, next, hrefFor, navigate }: Year
   return (
     <div className="flex items-center gap-2 self-end md:self-auto">
       <div
-        className="flex items-center gap-1 rounded-lg border border-white/10 bg-white/5 px-1.5 py-1"
+        className="flex items-center gap-1 rounded-lg border border-line bg-ink-3 px-1.5 py-1"
         aria-label={t("seasonNavigation")}
       >
         <button
           type="button"
-          className={`inline-flex h-11 w-11 items-center justify-center rounded-md border border-transparent text-white/80 transition hover:border-white/10 hover:bg-white/5 hover:text-white disabled:cursor-not-allowed disabled:opacity-30 ${focusRing}`}
+          className={`inline-flex h-11 w-11 items-center justify-center rounded-md border border-transparent text-fg-1 transition-colors hover:border-line hover:bg-ink-3 hover:text-fg-1 disabled:cursor-not-allowed disabled:opacity-30 ${focusRing}`}
           aria-label={previous ? t("previousSeason", { year: previous }) : t("noEarlierSeason")}
           disabled={previous === null}
           onClick={() => previous !== null && navigate(previous)}
@@ -59,13 +59,13 @@ export function YearNavigation({ year, previous, next, hrefFor, navigate }: Year
           <ChevronLeft size={16} />
         </button>
 
-        <span className="min-w-[4.5rem] text-center text-[12px] font-black uppercase tracking-[0.22em] text-white" aria-current="date">
+        <span className="min-w-[4.5rem] text-center text-[12px] text-fg-1 font-semibold" aria-current="date">
           {year}
         </span>
 
         <button
           type="button"
-          className={`inline-flex h-11 w-11 items-center justify-center rounded-md border border-transparent text-white/80 transition hover:border-white/10 hover:bg-white/5 hover:text-white disabled:cursor-not-allowed disabled:opacity-30 ${focusRing}`}
+          className={`inline-flex h-11 w-11 items-center justify-center rounded-md border border-transparent text-fg-1 transition-colors hover:border-line hover:bg-ink-3 hover:text-fg-1 disabled:cursor-not-allowed disabled:opacity-30 ${focusRing}`}
           aria-label={next ? t("nextSeason", { year: next }) : t("noLaterSeason")}
           disabled={next === null}
           onClick={() => next !== null && navigate(next)}
@@ -77,7 +77,7 @@ export function YearNavigation({ year, previous, next, hrefFor, navigate }: Year
       <div className="relative" ref={wrapperRef}>
         <button
           type="button"
-          className={`inline-flex h-11 w-11 items-center justify-center rounded-md border border-white/10 bg-white/5 text-white/80 transition hover:border-red-500/50 hover:bg-red-500/10 hover:text-white ${focusRing}`}
+          className={`inline-flex h-11 w-11 items-center justify-center rounded-md border border-line bg-ink-3 text-fg-1 transition-colors hover:border-signal/50 hover:bg-signal/10 hover:text-fg-1 ${focusRing}`}
           aria-label={t("jumpSeason")}
           aria-expanded={open}
           aria-haspopup="dialog"
@@ -88,11 +88,11 @@ export function YearNavigation({ year, previous, next, hrefFor, navigate }: Year
 
         {open ? (
           <div
-            className="absolute end-0 top-full z-50 mt-3 w-[min(22rem,calc(100vw-2rem))] rounded-2xl border border-white/10 bg-[#111417]/95 p-3 shadow-[0_24px_70px_rgba(0,0,0,0.45)] backdrop-blur-md"
+            className="absolute end-0 top-full z-50 mt-3 w-[min(22rem,calc(100vw-2rem))] rounded-2xl border border-line bg-ink-2/95 p-3 shadow-[0_24px_70px_rgba(0,0,0,0.45)] backdrop-blur-md"
             role="dialog"
             aria-label={t("chooseSeason")}
           >
-            <p className="mb-3 text-[10px] font-black uppercase tracking-[0.2em] text-white/60">
+            <p className="mb-3 text-[10px] text-fg-2 font-semibold">
               {t("everySeasonRange", { from: FIRST_SEASON, to: LAST_SEASON })}
             </p>
             <div className="grid max-h-64 grid-cols-6 gap-1.5 overflow-y-auto pe-1">
@@ -104,7 +104,7 @@ export function YearNavigation({ year, previous, next, hrefFor, navigate }: Year
                   onMouseEnter={() => router.prefetch(hrefFor(candidate))}
                   onFocus={() => router.prefetch(hrefFor(candidate))}
                   onClick={() => setOpen(false)}
-                  className={`rounded-md px-2 py-2 text-center text-[11px] font-bold text-white/70 transition hover:bg-red-500 hover:text-white ${focusRing} ${candidate === year ? "bg-red-500 text-white" : ""}`}
+                  className={`rounded-md px-2 py-2 text-center text-[11px] font-medium text-fg-2 transition-colors hover:bg-signal hover:text-fg-1 ${focusRing} ${candidate === year ? "bg-signal text-fg-1" : ""}`}
                 >
                   {candidate}
                 </Link>

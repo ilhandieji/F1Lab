@@ -76,8 +76,8 @@ export function ConstructorSeasonRail({ season, marks, hrefFor, navigate }: Cons
                 onClick={(event) => onYearClick(event, mark.year)}
                 className={`flex min-h-11 min-w-[4.5rem] flex-col items-center justify-center gap-1 rounded-xl border px-3 py-2 no-underline transition ${focusRing} ${
                   active
-                    ? "border-red-500/50 bg-red-500/15 text-white"
-                    : "border-white/10 bg-white/5 text-white/70 hover:border-white/25 hover:text-white"
+                    ? "border-signal/50 bg-signal/15 text-fg-1"
+                    : "border-line bg-ink-3 text-fg-2 hover:border-line-strong hover:text-fg-1"
                 }`}
               >
                 {mark.logoPath ? (
@@ -90,9 +90,9 @@ export function ConstructorSeasonRail({ season, marks, hrefFor, navigate }: Cons
                     />
                   </span>
                 ) : (
-                  <span className="h-5 w-7 rounded border border-dashed border-white/20" aria-hidden="true" />
+                  <span className="h-5 w-7 rounded border border-dashed border-line-strong" aria-hidden="true" />
                 )}
-                <span className="text-[10px] font-black uppercase tracking-[0.16em]">{mark.year}</span>
+                <span className="text-[10px] font-semibold">{mark.year}</span>
               </Link>
             </li>
           );

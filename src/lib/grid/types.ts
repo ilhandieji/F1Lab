@@ -120,6 +120,8 @@ export const GRID_TABS = [
   { id: "drivers" },
   { id: "constructors" },
   { id: "activity" },
+  { id: "calendar" },
+  { id: "progression" },
 ] as const;
 
 export type GridTabId = (typeof GRID_TABS)[number]["id"];

@@ -3,7 +3,8 @@
 import Image from "next/image";
 import { ImageZoom } from "@/components/chrome/image-zoom";
 import { useRetryingImage } from "@/components/chrome/use-retrying-image";
-import { resolveDriverPortraitUrl } from "@/lib/driver/driver-photos";
+import { portraitRecordUrl, selectDriverPortrait } from "@/lib/driver/driver-photos";
+import { commonsThumbUrl, isCommonsUrl } from "@/lib/media/media-url";
 import type { DriverProfile } from "@/lib/driver/types";
 
 type DriverPortraitProps = {
@@ -13,17 +14,23 @@ type DriverPortraitProps = {
 };
 
 export function DriverPortrait({ profile, season, className = "" }: DriverPortraitProps) {
-  const photoUrl = resolveDriverPortraitUrl(profile.portraits, season);
+  const selected = selectDriverPortrait(profile.portraits, season);
+  const rawUrl = portraitRecordUrl(selected);
+  const commons = isCommonsUrl(rawUrl);
+  const photoUrl = rawUrl && commons ? commonsThumbUrl(rawUrl, 500) : rawUrl;
   const image = useRetryingImage(photoUrl);
+  const credit = image.show ? selected?.credit : null;
 
   return (
+    <figure className="m-0">
     <div
-      className={`relative overflow-hidden rounded-2xl border border-white/10 bg-[linear-gradient(145deg,rgba(40,40,45,0.95),rgba(18,18,22,0.98))] ${className}`}
+      className={`relative overflow-hidden rounded-2xl border border-line bg-ink-2 ${className}`}
     >
       {image.show && photoUrl ? (
         <ImageZoom
           src={photoUrl}
           alt={profile.fullName}
+          credit={selected?.credit ?? null}
           className="absolute inset-0 block h-full w-full overflow-hidden"
         >
           <Image
@@ -32,17 +39,17 @@ export function DriverPortrait({ profile, season, className = "" }: DriverPortra
             alt=""
             fill
             priority
-            unoptimized
-            sizes="(min-width: 768px) 12rem, calc(100vw - 2rem)"
+            unoptimized={commons || image.attempt > 0}
+            sizes="(min-width: 1024px) 288px, (min-width: 768px) 240px, 100vw"
             className="object-cover object-[center_22%] scale-[1.05]"
             onError={image.onError}
           />
         </ImageZoom>
       ) : (
         <div className="flex h-full min-h-[12rem] flex-col items-center justify-center gap-2 p-6">
-          <span className="text-4xl font-black tracking-tight text-white/90">{profile.abbreviation}</span>
+          <span className="t-display text-4xl text-fg-1">{profile.abbreviation}</span>
           {profile.permanentNumber ? (
-            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-red-400">
+            <span className="text-[10px] text-signal-ink font-semibold">
               #{profile.permanentNumber}
             </span>
           ) : null}
@@ -53,5 +60,20 @@ export function DriverPortrait({ profile, season, className = "" }: DriverPortra
         aria-hidden="true"
       />
     </div>
+    {credit ? (
+      <figcaption className="mt-1 line-clamp-2 text-[10px] leading-4 text-fg-3">
+        <a
+          href={credit.pageUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          lang="en"
+          dir="ltr"
+          className="underline decoration-line-strong underline-offset-2 hover:text-fg-1"
+        >
+          {credit.text}
+        </a>
+      </figcaption>
+    ) : null}
+    </figure>
   );
 }

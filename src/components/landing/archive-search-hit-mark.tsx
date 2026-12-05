@@ -29,14 +29,14 @@ export function TeamSearchMark({ teamId }: { teamId: string }) {
   if (!logo) {
     return (
       <span
-        className="relative h-8 w-9 shrink-0 rounded-md border border-dashed border-white/25 bg-white/5"
+        className="relative h-8 w-9 shrink-0 rounded-md border border-dashed border-line-strong bg-ink-3"
         aria-hidden="true"
       />
     );
   }
 
   return (
-    <span className="relative h-8 w-9 shrink-0 rounded-md bg-white/5" aria-hidden="true">
+    <span className="relative h-8 w-9 shrink-0 rounded-md bg-ink-3" aria-hidden="true">
       <Image
         src={logo.src}
         alt=""

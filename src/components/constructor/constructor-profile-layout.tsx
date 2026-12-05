@@ -6,17 +6,20 @@ import { parseConstructorSeasonParam, resolveConstructorSeason } from "@/lib/con
 import type { ConstructorProfile } from "@/lib/constructor/types";
 import { isConstructorTabId, type ConstructorTabId } from "@/lib/constructor/types";
 import { ConstructorProfileShell } from "./constructor-profile-shell";
+import type { HeroBackdrop } from "./constructor-hero";
 import type { ConstructorSeasonMark } from "./constructor-season-rail";
 
 type ConstructorProfileLayoutProps = {
   profile: ConstructorProfile;
   seasonMarks: ConstructorSeasonMark[];
+  backdrop?: HeroBackdrop | null;
   children: ReactNode;
 };
 
 function ConstructorProfileLayoutConnected({
   profile,
   seasonMarks,
+  backdrop,
   children,
 }: ConstructorProfileLayoutProps) {
   const searchParams = useSearchParams();
@@ -32,6 +35,7 @@ function ConstructorProfileLayoutConnected({
       profile={profile}
       season={season}
       seasonMarks={seasonMarks}
+      backdrop={backdrop}
       activeTab={activeTab}
     >
       {children}
@@ -42,11 +46,12 @@ function ConstructorProfileLayoutConnected({
 export function ConstructorProfileLayout({
   profile,
   seasonMarks,
+  backdrop,
   children,
 }: ConstructorProfileLayoutProps) {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#07080c]" aria-busy="true" />}>
-      <ConstructorProfileLayoutConnected profile={profile} seasonMarks={seasonMarks}>
+    <Suspense fallback={<div className="min-h-screen bg-ink-1" aria-busy="true" />}>
+      <ConstructorProfileLayoutConnected profile={profile} seasonMarks={seasonMarks} backdrop={backdrop}>
         {children}
       </ConstructorProfileLayoutConnected>
     </Suspense>

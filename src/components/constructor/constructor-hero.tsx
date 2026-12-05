@@ -1,16 +1,22 @@
 import { useTranslations } from "next-intl";
-import Image from "next/image";
 import { CountryFlag } from "@/components/chrome/country-flag";
+import { CinemaStill } from "@/components/cinema/still";
 import { TeamLogo } from "@/components/grid/team-logo";
+import { TitleReveal } from "@/components/motion/title-reveal";
+import { archiveMaxWidthClass } from "@/lib/layout";
 import { getTeamLogo } from "@/lib/team-logos";
 import type { ConstructorProfile } from "@/lib/constructor/types";
+
+/** The team's own openly licensed photo, used instead of the decade still when there is one. */
+export type HeroBackdrop = { src: string; credit: string; pageUrl: string; alt: string };
 
 type ConstructorHeroProps = {
   profile: ConstructorProfile;
   season: number;
+  backdrop?: HeroBackdrop | null;
 };
 
-export function ConstructorHero({ profile, season }: ConstructorHeroProps) {
+export function ConstructorHero({ profile, season, backdrop }: ConstructorHeroProps) {
   const t = useTranslations("Common");
   const teamText = useTranslations("Constructor");
   const logo = getTeamLogo(profile.id, season);
@@ -21,54 +27,50 @@ export function ConstructorHero({ profile, season }: ConstructorHeroProps) {
     lightLogo: logo?.light ?? false,
   };
 
+
+  const span = t("active", { from: profile.debutYear, to: profile.careerYears.at(-1) ?? profile.debutYear });
+
   return (
-    <section className="relative overflow-hidden rounded-3xl border border-white/10 bg-white/3 p-5 md:p-8">
-      {team.logoPath ? (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -end-6 -top-6 h-40 w-52 opacity-[0.12] md:h-56 md:w-72 md:opacity-[0.16]"
-        >
-          <Image
-            src={team.logoPath}
-            alt=""
-            fill
-            className={`object-contain object-right-top rtl:object-left-top ${team.lightLogo ? "brightness-0 invert" : ""}`}
-          />
-        </div>
-      ) : null}
-      <div className="relative grid gap-5 md:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] md:items-stretch md:gap-8">
-        <div className="flex min-h-[6.5rem] items-center justify-center rounded-2xl border border-white/10 bg-black/30 px-4 py-3 md:min-h-[10rem] md:px-5 md:py-4">
-          <TeamLogo team={team} size="hero" />
-        </div>
+    <CinemaStill
+      key={backdrop ? `team-${profile.id}` : `card-${profile.id}`}
+      still={backdrop ?? null}
+      alt={backdrop ? backdrop.alt : ""}
+      monogram={profile.name.slice(0, 2)}
+      slate={`${profile.name} · ${season}`}
+      textSide="start"
+      dim
+      priority
+      className="h-[64svh] min-h-[28rem] max-h-[44rem]"
+    >
+      <div className={`mx-auto grid h-full w-full ${archiveMaxWidthClass} items-end gap-8 px-4 pb-12 md:grid-cols-[minmax(0,1fr)_16rem] md:px-6 md:pb-16`}>
         <div className="min-w-0">
-          <span className="text-[10px] font-black uppercase tracking-[0.18em] text-red-400">
+          <p className="t-kicker flex items-center gap-2 text-fg-2">
+            <span className="tally" aria-hidden="true" />
             {teamText("kicker")}
-          </span>
-          <h1 lang="en" className="mt-1 text-4xl font-black uppercase leading-[0.9] tracking-[-0.06em] text-white md:text-5xl">
-            {profile.name}
-          </h1>
-          <p lang="en" className="mt-2 text-sm text-white/60">{profile.fullName}</p>
-          <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-white/50">
-            <CountryFlag alpha2={profile.countryAlpha2} name={profile.country} labelled={false} />
-            <span>
-              <span lang="en">{profile.country}</span> · {t("active", {
-                from: profile.debutYear,
-                to: profile.careerYears.at(-1) ?? profile.debutYear,
-              })}
-            </span>
           </p>
-          <div className="mt-4 flex flex-wrap gap-2">
+          <TitleReveal key={profile.id} className="t-display mt-4 text-6xl text-fg-1 md:text-8xl">
+            <span lang="en">{profile.name}</span>
+          </TitleReveal>
+          <p lang="en" className="mt-3 text-sm text-fg-2">{profile.fullName}</p>
+          <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-fg-3">
+            <CountryFlag alpha2={profile.countryAlpha2} name={profile.country} labelled={false} />
+            <span lang="en">{profile.country}</span>
+            <span aria-hidden="true">·</span>
+            <span>{span}</span>
+          </p>
+          <p className="t-kicker mt-5 flex flex-wrap gap-x-4 gap-y-1 text-fg-1">
             {profile.careerTotals.championshipWins > 0 ? (
-              <span className="rounded-full border border-red-500/40 bg-red-500/15 px-3 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-red-300">
-                {t("constructorsChampion", { count: profile.careerTotals.championshipWins })}
-              </span>
+              <span>{t("constructorsChampion", { count: profile.careerTotals.championshipWins })}</span>
             ) : null}
-            <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-white/70">
-              {t("debut", { year: profile.debutYear })}
-            </span>
-          </div>
+            <span>{t("debut", { year: profile.debutYear })}</span>
+          </p>
         </div>
+        {team.logoPath ? (
+          <div data-reveal style={{ ["--reveal-delay" as string]: "300ms" }} className="hidden h-40 items-center justify-center rounded-2xl border border-line bg-ink-0/60 p-6 md:flex">
+            <TeamLogo team={team} size="hero" />
+          </div>
+        ) : null}
       </div>
-    </section>
+    </CinemaStill>
   );
 }
