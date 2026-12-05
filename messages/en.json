@@ -99,7 +99,9 @@
     "engineLabel": "Engine: {name}",
     "noRaceResults": "No race results recorded for this season.",
     "careerStats": "Career statistics",
-    "position": "P{position}"
+    "position": "P{position}",
+    "lightboxHint": "Press Esc or click anywhere to close",
+    "imageUnavailable": "Image unavailable"
   },
   "Search": {
     "label": "Search drivers and teams",
@@ -273,12 +275,14 @@
     "progressionTitle": "Championship points, round by round",
     "progressionNote": "Cumulative points of the top eight drivers in the final standings. Hover for every driver's total after each round.",
     "progressionChartLabel": "Line chart of cumulative championship points per round in {year}",
-    "noProgression": "No round-by-round standings recorded for this season."
+    "noProgression": "No round-by-round standings recorded for this season.",
+    "podiumLabel": "{year} podium"
   },
   "Driver": {
     "kicker": "Driver",
     "views": "Driver profile views",
-    "noEntrant": "No entrant record for this season."
+    "noEntrant": "No entrant record for this season.",
+    "teamCarAlt": "The {team} car"
   },
   "Constructor": {
     "kicker": "Team",

@@ -160,6 +160,8 @@ html[lang="fa"] .brand-mark {
   --color-line: rgb(238 240 245 / 0.08);
   --color-line-strong: rgb(238 240 245 / 0.16);
   --color-gain: #4cc38a;
+  --color-caution: #e0b052;
+  --color-info: #7fb2f0;
   --color-loss: #e5484d;
   --font-display: var(--font-display-face), "Times New Roman", serif;
   --ease-cine: cubic-bezier(0.22, 1, 0.36, 1);
@@ -268,49 +270,59 @@ html[lang="fa"] {
     font-feature-settings: "tnum";
   }
 
-  /* Scroll reveals (driven by components/motion/reveal.tsx). */
-  html[data-motion="on"] [data-reveal] {
-    opacity: 0;
-    transform: translate3d(0, 16px, 0);
-    transition:
-      opacity 700ms var(--ease-cine),
-      transform 900ms var(--ease-cine);
-    transition-delay: var(--reveal-delay, 0ms);
-  }
-  html[data-motion="on"] [data-reveal="wipe"] {
-    opacity: 1;
-    transform: none;
-    clip-path: inset(0 100% 0 0);
-    transition: clip-path 1100ms var(--ease-cut);
-    transition-delay: var(--reveal-delay, 0ms);
-  }
-  html[data-motion="on"][dir="rtl"] [data-reveal="wipe"] {
-    clip-path: inset(0 0 0 100%);
-  }
-  html[data-motion="on"] [data-reveal][data-shown="true"] {
-    opacity: 1;
-    transform: none;
-    clip-path: inset(0 0 0 0);
+  /* Scroll reveals: pure CSS scroll-driven animations, so no script touches server-rendered
+     markup. Browsers without animation-timeline simply show the content. */
+  @supports (animation-timeline: view()) {
+    html[data-motion="on"] [data-reveal] {
+      animation: reveal-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+    html[data-motion="on"] [data-reveal="wipe"] {
+      animation-name: reveal-wipe;
+    }
+    html[data-motion="on"][dir="rtl"] [data-reveal="wipe"] {
+      animation-name: reveal-wipe-rtl;
+    }
+    html[data-motion="on"] [data-reveal="fade"] {
+      animation-name: reveal-fade;
+    }
   }
 
-  /* Slow push-in on stills when they enter, once. */
+  /* Slow push-in on stills when the page opens, once. */
   html[data-motion="on"] .still-push {
-    transform: scale(1.08);
-    transition: transform 2600ms var(--ease-cine);
-  }
-  html[data-motion="on"] [data-shown="true"] .still-push {
-    transform: scale(1);
+    animation: still-push 2600ms var(--ease-cine) both;
   }
 }
 
+@keyframes reveal-rise {
+  from { opacity: 0; transform: translate3d(0, 24px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes reveal-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes reveal-wipe {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes reveal-wipe-rtl {
+  from { clip-path: inset(0 0 0 100%); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes still-push {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  [data-reveal],
-  [data-reveal="wipe"],
-  .still-push {
+  html[data-motion="on"] [data-reveal],
+  html[data-motion="on"] .still-push {
+    animation: none !important;
     opacity: 1 !important;
     transform: none !important;
     clip-path: none !important;
-    transition: none !important;
   }
 }
 
@@ -358,4 +370,27 @@ html[data-motion="on"] .hero-letterbox span {
 }
 @media (prefers-reduced-motion: reduce) {
   html[data-motion="on"] .hero-letterbox span { animation: none; }
+}
+
+/* Lightbox (components/chrome/image-zoom.tsx) */
+.lightbox::backdrop {
+  background: rgb(5 6 9 / 0.86);
+  backdrop-filter: blur(6px);
+}
+.lightbox[open] {
+  animation: lightbox-in 260ms var(--ease-cine) both;
+}
+.lightbox[open]::backdrop {
+  animation: lightbox-fade 260ms var(--ease-cine) both;
+}
+@keyframes lightbox-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes lightbox-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lightbox[open], .lightbox[open]::backdrop { animation: none; }
 }

@@ -15,12 +15,15 @@ import { adjacentSeasons, seasonHref } from "@/lib/grid/seasons";
 import { isGridTabId, type GridTabId } from "@/lib/grid/types";
 import { CinemaStill } from "@/components/cinema/still";
 import { TitleReveal } from "@/components/motion/title-reveal";
+import type { TeamBackdrop } from "@/lib/cinema/backdrops";
 import { decadeStill } from "@/lib/cinema/stills";
 import { SeasonNavbar } from "./season-navbar";
 import { useSeasonNavigation } from "./use-season-navigation";
 
 type GridShellProps = {
   year: number;
+  /** Photo of the season's winningest team; the era still is used when there is none. */
+  backdrop?: TeamBackdrop | null;
   children: ReactNode;
 };
 
@@ -35,6 +38,7 @@ type GridShellBodyProps = GridShellProps & {
 
 function GridShellBody({
   year,
+  backdrop,
   children,
   activeTab,
   onSelectTab,
@@ -46,7 +50,9 @@ function GridShellBody({
   const t = useTranslations("Grid");
   const common = useTranslations("Common");
   const stills = useTranslations("Stills");
-  const still = decadeStill(year);
+  const driverText = useTranslations("Driver");
+  const era = decadeStill(year);
+  const still = backdrop ?? era;
   const locale = useLocale();
   const [announcement, setAnnouncement] = useState("");
   const [touchStart, setTouchStart] = useState<{ x: number; y: number } | null>(null);
@@ -122,10 +128,10 @@ function GridShellBody({
       />
 
       <CinemaStill
-        key={still.id}
+        key={backdrop ? `${backdrop.teamId}-${year}` : era.id}
         still={still}
-        alt={stills(still.id)}
-        slate={`Season ${year}`}
+        alt={backdrop ? driverText("teamCarAlt", { team: backdrop.teamName }) : stills(era.id)}
+        slate={backdrop ? `Season ${year} · ${backdrop.teamName}` : `Season ${year}`}
         textSide="start"
         priority
         className="h-[58vh] min-h-[24rem] max-h-[44rem]"
@@ -157,13 +163,14 @@ function GridShellBody({
   );
 }
 
-function GridShellStatic({ year, children }: GridShellProps) {
+function GridShellStatic({ year, backdrop, children }: GridShellProps) {
   const { previous, next } = adjacentSeasons(year);
   const hrefFor = (targetYear: number) => seasonHref(targetYear);
 
   return (
     <GridShellBody
       year={year}
+      backdrop={backdrop}
       previous={previous}
       next={next}
       hrefFor={hrefFor}
@@ -176,7 +183,7 @@ function GridShellStatic({ year, children }: GridShellProps) {
   );
 }
 
-function GridShellConnected({ year, children }: GridShellProps) {
+function GridShellConnected({ year, backdrop, children }: GridShellProps) {
   const pathname = usePathname();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -196,6 +203,7 @@ function GridShellConnected({ year, children }: GridShellProps) {
   return (
     <GridShellBody
       year={year}
+      backdrop={backdrop}
       previous={previous}
       next={next}
       hrefFor={hrefFor}
@@ -208,10 +216,10 @@ function GridShellConnected({ year, children }: GridShellProps) {
   );
 }
 
-export function GridShell({ year, children }: GridShellProps) {
+export function GridShell({ year, backdrop, children }: GridShellProps) {
   return (
-    <Suspense fallback={<GridShellStatic year={year}>{children}</GridShellStatic>}>
-      <GridShellConnected year={year}>{children}</GridShellConnected>
+    <Suspense fallback={<GridShellStatic year={year} backdrop={backdrop}>{children}</GridShellStatic>}>
+      <GridShellConnected year={year} backdrop={backdrop}>{children}</GridShellConnected>
     </Suspense>
   );
 }

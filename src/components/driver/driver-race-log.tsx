@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import { SectionHeading } from "@/components/archive/section-heading";
 import { GrandPrixName } from "@/components/chrome/grand-prix-name";
 import { raceHref } from "@/lib/race/routes";
 import { ResultMarks } from "@/components/chrome/result-marks";
@@ -88,16 +89,11 @@ export function DriverRaceLog({ view }: DriverRaceLogProps) {
   return (
     <section
       id="driver-races-panel"
-      className="rounded-2xl border border-line bg-ink-2 p-4 md:p-5"
+      className=""
       role="tabpanel"
       aria-labelledby="driver-races-tab"
     >
-      <div className="mb-4 border-b border-line pb-3">
-        <span className="text-[11px] text-signal-ink font-semibold">
-          {view.year}
-        </span>
-        <h2 className="t-title text-xl text-fg-1">{t("results")}</h2>
-      </div>
+      <SectionHeading index={4} kicker={String(view.year)} title={t("results")} />
 
       {rows.length === 0 ? (
         <p className="text-sm text-fg-2">{t("noRaceResults")}</p>
@@ -141,7 +137,7 @@ export function DriverRaceLog({ view }: DriverRaceLogProps) {
                     <td className={tdBase}>
                       {row.race ? (
                         <div className="flex flex-wrap items-center gap-x-1 gap-y-0.5">
-                          <span className={row.race.retired ? "text-amber-200" : "font-semibold text-fg-1"}>
+                          <span className={row.race.retired ? "text-caution" : "font-semibold text-fg-1"}>
                             {row.race.finishPosition}
                           </span>
                           <ResultMarks pole={row.race.pole} fastestLap={row.race.fastestLap} />
@@ -167,11 +163,11 @@ export function DriverRaceLog({ view }: DriverRaceLogProps) {
             </table>
           </div>
 
-          <ul className="grid gap-3 md:hidden">
+          <ul className="grid border-t border-line md:hidden">
             {rows.map((row) => (
               <li
                 key={`mobile-${row.key}`}
-                className="rounded-2xl border border-line bg-[linear-gradient(160deg,rgba(28,28,31,0.95),rgba(16,16,18,0.98))] p-4"
+                className="border-b border-line px-1 py-4"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>

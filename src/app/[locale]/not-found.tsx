@@ -14,7 +14,7 @@ export default async function NotFound() {
         <p className="max-w-xl text-sm leading-6 text-fg-2">{t("notFoundBody")}</p>
         <Link
           href="/"
-          className="inline-flex w-fit text-sm font-semibold text-signal-ink underline decoration-red-400/40 underline-offset-4"
+          className="inline-flex w-fit text-sm font-semibold text-signal-ink underline decoration-signal/40 underline-offset-4"
         >
           {meta("title")}
         </Link>

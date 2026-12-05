@@ -3,7 +3,10 @@ import type { ReactNode } from "react";
 import type { Still } from "@/lib/cinema/stills";
 
 type CinemaStillProps = {
-  still: { src: string; credit: string; pageUrl: string; width?: number; height?: number };
+  /** Null renders a title card: black frame with a large monogram, for when no fitting photo exists. */
+  still: { src: string; credit: string; pageUrl: string; width?: number; height?: number } | null;
+  /** Letters or number set huge and faint on a title card. */
+  monogram?: string;
   alt: string;
   /** Mono caption in the corner, e.g. "R22 · Yas Marina · 2021-12-12". */
   slate?: ReactNode;
@@ -31,6 +34,7 @@ export function CinemaStill({
   children,
   objectPosition = "center",
   dim = false,
+  monogram,
 }: CinemaStillProps) {
   const scrim =
     textSide === "start"
@@ -41,6 +45,7 @@ export function CinemaStill({
 
   return (
     <figure data-reveal="fade" className={`relative isolate m-0 overflow-hidden bg-ink-0 ${className}`}>
+      {still ? (
       <div className="still-push absolute inset-0">
         <Image
           src={still.src}
@@ -54,6 +59,19 @@ export function CinemaStill({
           style={{ objectPosition }}
         />
       </div>
+      ) : (
+        <div aria-hidden="true" className="absolute inset-0 overflow-hidden bg-ink-0">
+          {monogram ? (
+            <span
+              dir="ltr"
+              className="still-push t-display absolute -bottom-[0.18em] end-[-0.04em] select-none text-[min(48vw,36rem)] leading-none text-fg-1/[0.05]"
+            >
+              {monogram}
+            </span>
+          ) : null}
+          <span className="absolute inset-x-0 top-1/2 h-px bg-line" />
+        </div>
+      )}
       {dim ? <div aria-hidden="true" className="absolute inset-0 bg-ink-1/55" /> : null}
       <div aria-hidden="true" className={`absolute inset-0 ${scrim}`} />
       <div
@@ -67,6 +85,7 @@ export function CinemaStill({
           <span dir="ltr">{slate}</span>
         </div>
       ) : null}
+      {still ? (
       <figcaption className="absolute bottom-3 end-4 z-10 max-w-[min(28rem,70%)] truncate text-[10px] leading-4 text-fg-3 md:end-6">
         <a
           href={still.pageUrl}
@@ -79,6 +98,7 @@ export function CinemaStill({
           {still.credit}
         </a>
       </figcaption>
+      ) : null}
     </figure>
   );
 }

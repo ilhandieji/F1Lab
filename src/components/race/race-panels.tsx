@@ -57,7 +57,7 @@ function ResultsTable({ rows, year, t }: { rows: RaceResultRow[]; year: number; 
         return value ? (
           <Mono>{value}</Mono>
         ) : (
-          <span lang="en" className="text-amber-200/90">{row.retiredReason ?? "—"}</span>
+          <span lang="en" className="text-caution">{row.retiredReason ?? "—"}</span>
         );
       },
     },
@@ -69,7 +69,7 @@ function ResultsTable({ rows, year, t }: { rows: RaceResultRow[]; year: number; 
         const value = signed(row.positionsGained);
         const tone =
           row.positionsGained && row.positionsGained > 0
-            ? "text-emerald-300"
+            ? "text-gain"
             : row.positionsGained && row.positionsGained < 0
               ? "text-signal-ink"
               : "text-fg-2";
@@ -85,12 +85,12 @@ function ResultsTable({ rows, year, t }: { rows: RaceResultRow[]; year: number; 
         <span className="whitespace-nowrap">
           <ResultMarks pole={row.pole} fastestLap={row.fastestLap} />
           {row.driverOfTheDay ? (
-            <span className="ms-1 rounded-sm border border-sky-400/40 px-1 py-0.5 text-[11px] font-medium text-sky-200">
+            <span className="ms-1 rounded-sm border border-info/40 px-1 py-0.5 text-[11px] font-medium text-info">
               {t("dotd")}
             </span>
           ) : null}
           {row.grandSlam ? (
-            <span className="ms-1 rounded-sm border border-amber-300/50 px-1 py-0.5 text-[11px] font-medium text-amber-200">
+            <span className="ms-1 rounded-sm border border-caution/40 px-1 py-0.5 text-[11px] font-medium text-caution">
               GS
             </span>
           ) : null}
@@ -151,7 +151,7 @@ function GridTable({ rows, year, t }: { rows: GridRow[]; year: number; t: Transl
     {
       key: "penalty",
       header: t("colPenalty"),
-      cell: (row) => (row.penalty ? <span lang="en" className="text-amber-200/90">{row.penalty}</span> : <Mono>{null}</Mono>),
+      cell: (row) => (row.penalty ? <span lang="en" className="text-caution">{row.penalty}</span> : <Mono>{null}</Mono>),
     },
     { key: "time", header: t("colTime"), cell: (row) => <Mono muted>{row.time}</Mono> },
   ];
@@ -212,7 +212,7 @@ function StandingsTables({
     {
       key: "pts",
       header: t("colPoints"),
-      cell: (row) => <span className={`tabular-nums font-semibold ${row.championshipWon ? "text-amber-200" : ""}`}>{row.points}</span>,
+      cell: (row) => <span className={`tabular-nums font-semibold ${row.championshipWon ? "text-caution" : ""}`}>{row.points}</span>,
       align: "end",
     },
   ];
@@ -223,7 +223,7 @@ function StandingsTables({
     {
       key: "pts",
       header: t("colPoints"),
-      cell: (row) => <span className={`tabular-nums font-semibold ${row.championshipWon ? "text-amber-200" : ""}`}>{row.points}</span>,
+      cell: (row) => <span className={`tabular-nums font-semibold ${row.championshipWon ? "text-caution" : ""}`}>{row.points}</span>,
       align: "end",
     },
   ];

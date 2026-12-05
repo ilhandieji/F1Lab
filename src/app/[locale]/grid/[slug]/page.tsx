@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { PageTopAnchor } from "@/components/chrome/page-top-anchor";
 import { GridExplorer } from "@/components/grid/grid-explorer";
 import { GridContentSkeleton } from "@/components/grid/grid-skeleton";
 import { routing } from "@/i18n/routing";
@@ -51,5 +52,10 @@ async function SeasonPageContent({
   const activeTab = typeof tab === "string" && isGridTabId(tab) ? tab : "drivers";
   const [data, calendar] = await Promise.all([getSeasonGrid(year), getSeasonCalendar(year)]);
 
-  return <GridExplorer data={data} calendar={calendar} activeTab={activeTab} />;
+  return (
+    <>
+      <PageTopAnchor />
+      <GridExplorer data={data} calendar={calendar} activeTab={activeTab} />
+    </>
+  );
 }

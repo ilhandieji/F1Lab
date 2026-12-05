@@ -38,7 +38,7 @@ export async function TrackMap({ circuitId, name }: { circuitId: string; name: s
           href="https://github.com/bacinger/f1-circuits"
           target="_blank"
           rel="noopener noreferrer"
-          className="underline decoration-white/20 underline-offset-2 hover:text-fg-1"
+          className="underline decoration-line-strong underline-offset-2 hover:text-fg-1"
         >
           bacinger/f1-circuits
         </a>{" "}

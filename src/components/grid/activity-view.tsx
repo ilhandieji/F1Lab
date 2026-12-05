@@ -47,7 +47,7 @@ export function ActivityView({ activity, year }: { activity: SeasonActivity; yea
   return (
     <section
       id="grid-activity-panel"
-      className="mt-6 space-y-9 rounded-2xl border border-line bg-ink-2 p-3 shadow-lg shadow-black/10 md:p-5"
+      className="space-y-12"
       role="tabpanel"
       aria-labelledby="grid-activity-tab"
     >
@@ -140,17 +140,17 @@ export function ActivityView({ activity, year }: { activity: SeasonActivity; yea
                 <DriverAvatar photoUrl={driver.portraitUrl} fullName={driver.name} variant="row" />
                 <CountryFlag alpha2={driver.nationalityAlpha2} name={driver.nationalityName} />
                 <div className="min-w-0 flex-1">
-                <Link
-                  href={driverHref(driver.id, year)}
-                  className={`truncate text-sm font-medium text-fg-1 transition-colors hover:text-signal-ink ${focusRing}`}
-                >
-                  {driver.name}
-                </Link>
-                <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-xs text-fg-2">
-                  {driver.teams.map((team) => (
-                    <CompactTeam team={team} key={team.id} />
-                  ))}
-                </div>
+                  <Link
+                    href={driverHref(driver.id, year)}
+                    className={`truncate text-sm font-medium text-fg-1 transition-colors hover:text-signal-ink ${focusRing}`}
+                  >
+                    {driver.name}
+                  </Link>
+                  <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-xs text-fg-2">
+                    {driver.teams.map((team) => (
+                      <CompactTeam team={team} key={team.id} />
+                    ))}
+                  </div>
                 </div>
               </li>
             ))}

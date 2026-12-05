@@ -43,7 +43,7 @@ export function RaceHero({ race }: { race: RaceWeekend }) {
           <Link
             href={circuitHref(circuit.id)}
             lang="en"
-            className="underline decoration-white/20 underline-offset-2 hover:text-signal-ink"
+            className="underline decoration-line-strong underline-offset-2 hover:text-signal-ink"
           >
             {circuit.name}
           </Link>

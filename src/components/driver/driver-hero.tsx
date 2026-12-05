@@ -4,7 +4,7 @@ import { NationalityFlags } from "@/components/chrome/country-flag";
 import { distinctFullName } from "@/lib/search/name-query";
 import { CinemaStill } from "@/components/cinema/still";
 import { TitleReveal } from "@/components/motion/title-reveal";
-import { decadeStill } from "@/lib/cinema/stills";
+import type { TeamBackdrop } from "@/lib/cinema/backdrops";
 import { archiveMaxWidthClass } from "@/lib/layout";
 import { DriverPortrait } from "./driver-portrait";
 
@@ -27,14 +27,14 @@ function formatNationalities(profile: DriverProfile): string {
 type DriverHeroProps = {
   profile: DriverProfile;
   season: number;
+  /** Photo of the team the driver raced for that season; null shows a title card instead. */
+  backdrop?: TeamBackdrop | null;
 };
 
-export function DriverHero({ profile, season }: DriverHeroProps) {
+export function DriverHero({ profile, season, backdrop = null }: DriverHeroProps) {
   const t = useTranslations("Common");
   const driverText = useTranslations("Driver");
-  const stills = useTranslations("Stills");
   const legalName = distinctFullName(profile.name, profile.fullName);
-  const still = decadeStill(season);
   const marks = [
     profile.careerTotals.championshipWins > 0 ? t("worldChampion", { count: profile.careerTotals.championshipWins }) : null,
     t("debut", { year: profile.debutYear }),
@@ -42,10 +42,11 @@ export function DriverHero({ profile, season }: DriverHeroProps) {
 
   return (
     <CinemaStill
-      key={still.id}
-      still={still}
-      alt={stills(still.id)}
-      slate={`${profile.permanentNumber ? `#${profile.permanentNumber} · ` : ""}${profile.abbreviation} · ${season}`}
+      key={backdrop ? `${backdrop.teamId}-${season}` : `card-${season}`}
+      still={backdrop}
+      alt={backdrop ? driverText("teamCarAlt", { team: backdrop.teamName }) : ""}
+      monogram={profile.permanentNumber ?? profile.abbreviation}
+      slate={`${profile.permanentNumber ? `#${profile.permanentNumber} · ` : ""}${profile.abbreviation} · ${backdrop ? `${backdrop.teamName} · ` : ""}${season}`}
       textSide="start"
       dim
       priority

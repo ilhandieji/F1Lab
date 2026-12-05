@@ -1,60 +1,33 @@
 import { useTranslations } from "next-intl";
-import { formatGroupedNumber } from "@/lib/format-number";
+import { SectionHeading } from "@/components/archive/section-heading";
+import { StatStrip, type StatItem } from "@/components/archive/stat-strip";
 import type { DriverCareerTotals } from "@/lib/driver/types";
 
-const STAT_ITEMS: {
-  key: keyof DriverCareerTotals;
-  label: "wins" | "podiums" | "poles" | "fastestLaps" | "points" | "grandSlams" | "titles" | "bestFinish";
-  format?: "grouped" | "position";
-}[] = [
+const STAT_ITEMS = [
+  { key: "championshipWins", label: "titles" },
   { key: "raceWins", label: "wins" },
   { key: "podiums", label: "podiums" },
   { key: "polePositions", label: "poles" },
   { key: "fastestLaps", label: "fastestLaps" },
-  { key: "careerPoints", label: "points", format: "grouped" },
   { key: "grandSlams", label: "grandSlams" },
-  { key: "championshipWins", label: "titles" },
-  { key: "bestChampionshipPosition", label: "bestFinish", format: "position" },
-];
+  { key: "careerPoints", label: "points" },
+  { key: "bestChampionshipPosition", label: "bestFinish" },
+] as const satisfies ReadonlyArray<{ key: keyof DriverCareerTotals; label: string }>;
 
-type DriverCareerStatsProps = {
-  totals: DriverCareerTotals;
-};
-
-export function DriverCareerStats({ totals }: DriverCareerStatsProps) {
+export function DriverCareerStats({ totals }: { totals: DriverCareerTotals }) {
   const t = useTranslations("Common");
+  const items: StatItem[] = STAT_ITEMS.map(({ key, label }) => {
+    const value = totals[key];
+    if (key === "bestChampionshipPosition") {
+      return { key, label: t(label), value: value ? t("position", { position: value }) : null };
+    }
+    return { key, label: t(label), value: typeof value === "number" ? value : null, emphasis: key === "championshipWins" && (value ?? 0) > 0 };
+  });
 
   return (
-    <section
-      className="mt-8 rounded-2xl border border-line bg-ink-2 p-4 md:p-5"
-      aria-label={t("careerStats")}
-    >
-      <div className="mb-4 border-b border-line pb-3">
-        <h2 className="t-title text-xl text-fg-1">{t("career")}</h2>
-      </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {STAT_ITEMS.map(({ key, label, format }) => {
-          const raw = totals[key];
-          const value = typeof raw === "number" ? raw : null;
-          const display =
-            value === null || (key === "bestChampionshipPosition" && value === 0)
-              ? "—"
-              : format === "grouped"
-                ? formatGroupedNumber(value, 0)
-                : format === "position"
-                  ? t("position", { position: value })
-                  : String(value);
-          return (
-            <div
-              key={key}
-              className="rounded-2xl border border-line bg-[linear-gradient(160deg,rgba(28,28,31,0.9),rgba(16,16,18,0.95))] p-4"
-            >
-              <p className="text-xs font-medium text-fg-2">{t(label)}</p>
-              <p dir="ltr" className="t-title mt-2 text-2xl tabular-nums text-fg-1">{display}</p>
-            </div>
-          );
-        })}
-      </div>
+    <section aria-labelledby="driver-career-title">
+      <SectionHeading index={1} kicker={t("career")} title={t("careerStats")} id="driver-career-title" />
+      <StatStrip items={items} columns={8} size="md" />
     </section>
   );
 }

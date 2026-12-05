@@ -11,6 +11,7 @@ import {
 import { useTranslations } from "next-intl";
 import { DriverProfileFocusBar } from "@/components/chrome/profile-focus-bar";
 import type { DriverProfile, DriverTabId } from "@/lib/driver/types";
+import type { TeamBackdrop } from "@/lib/cinema/backdrops";
 import { archiveMainClass } from "@/lib/layout";
 import { DriverCareerStats } from "./driver-career-stats";
 import { DriverFamily } from "./driver-family";
@@ -20,12 +21,13 @@ import { useDriverNavigation } from "./use-driver-navigation";
 
 type DriverProfileShellProps = {
   profile: DriverProfile;
+  backdrops?: Record<number, TeamBackdrop>;
   season: number;
   activeTab: DriverTabId;
   children: ReactNode;
 };
 
-function DriverProfileShellBody({ profile, season, activeTab, children }: DriverProfileShellProps) {
+function DriverProfileShellBody({ profile, season, activeTab, backdrops, children }: DriverProfileShellProps) {
   const common = useTranslations("Common");
   const resultsOnly = activeTab === "races";
   const { previous, next, navigate } = useDriverNavigation(profile.id, profile.careerYears, season);
@@ -87,7 +89,7 @@ function DriverProfileShellBody({ profile, season, activeTab, children }: Driver
 
       <div className="sr-only" aria-live="polite">{announcement}</div>
 
-      {resultsOnly ? null : <DriverHero profile={profile} season={season} />}
+      {resultsOnly ? null : <DriverHero profile={profile} season={season} backdrop={backdrops?.[season] ?? null} />}
       <main id="driver-main-content" className={`${archiveMainClass} ${resultsOnly ? "" : "pt-10"}`}>
         {resultsOnly ? (
           <DriverProfileFocusBar profile={profile} season={season} />
@@ -97,7 +99,7 @@ function DriverProfileShellBody({ profile, season, activeTab, children }: Driver
             <DriverFamily family={profile.family} season={season} />
           </>
         )}
-        <div className={resultsOnly ? "" : "mt-8"}>{children}</div>
+        <div className={resultsOnly ? "" : "mt-16"}>{children}</div>
       </main>
     </div>
   );
@@ -107,10 +109,11 @@ export function DriverProfileShell({
   profile,
   season,
   activeTab,
+  backdrops,
   children,
 }: DriverProfileShellProps) {
   return (
-    <DriverProfileShellBody profile={profile} season={season} activeTab={activeTab}>
+    <DriverProfileShellBody profile={profile} season={season} activeTab={activeTab} backdrops={backdrops}>
       {children}
     </DriverProfileShellBody>
   );

@@ -45,7 +45,7 @@ export function CircuitList({ circuits, type, total }: CircuitListProps) {
           <li key={circuit.id}>
             <Link
               href={circuitHref(circuit.id)}
-              className={`flex h-full flex-col rounded-2xl border border-line bg-[linear-gradient(160deg,rgba(28,28,31,0.95),rgba(16,16,18,0.98))] p-4 transition-colors hover:border-signal/40 ${focusRing}`}
+              className={`flex h-full flex-col rounded-2xl border border-line bg-ink-2 p-4 transition-colors hover:border-signal/40 ${focusRing}`}
             >
               <span className="flex items-center gap-2 text-xs text-fg-2">
                 <CountryFlag alpha2={circuit.countryAlpha2} name={circuit.countryName} />

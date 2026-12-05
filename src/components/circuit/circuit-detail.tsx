@@ -132,7 +132,7 @@ export function CircuitDetail({ circuit, map }: { circuit: CircuitProfile; map?:
               target="_blank"
               rel="noopener noreferrer"
               dir="ltr"
-              className="tabular-nums underline decoration-white/20 underline-offset-2 hover:text-signal-ink"
+              className="tabular-nums underline decoration-line-strong underline-offset-2 hover:text-signal-ink"
               title={t("openMap")}
             >
               {circuit.latitude.toFixed(4)}, {circuit.longitude.toFixed(4)}

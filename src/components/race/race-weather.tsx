@@ -33,7 +33,7 @@ export function RaceWeatherCard({ weather }: { weather: RaceWeather }) {
           .map(([label, value]) => (
             <div key={label}>
               <dt className="text-[10px] text-fg-3">{label}</dt>
-              <dd className={`text-sm font-medium ${label === t("rain") && weather.rainfall ? "text-sky-300" : "text-fg-1"}`}>
+              <dd className={`text-sm font-medium ${label === t("rain") && weather.rainfall ? "text-info" : "text-fg-1"}`}>
                 {value}
               </dd>
             </div>

@@ -14,7 +14,7 @@ export function TeamNameLink({ team, year, className }: TeamNameLinkProps) {
       href={constructorHref(team.id, year)}
       className={
         className ??
-        "underline decoration-white/20 underline-offset-2 transition-colors hover:text-signal-ink hover:decoration-signal/50"
+        "underline decoration-line-strong underline-offset-2 transition-colors hover:text-signal-ink hover:decoration-signal/50"
       }
     >
       {team.name}

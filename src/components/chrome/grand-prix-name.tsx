@@ -23,7 +23,7 @@ export function GrandPrixName({
       {href ? (
         <Link
           href={href}
-          className="underline decoration-white/20 underline-offset-2 transition-colors hover:text-signal-ink hover:decoration-signal/50"
+          className="underline decoration-line-strong underline-offset-2 transition-colors hover:text-signal-ink hover:decoration-signal/50"
         >
           {name}
         </Link>

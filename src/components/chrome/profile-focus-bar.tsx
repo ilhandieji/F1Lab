@@ -59,7 +59,7 @@ export function ConstructorProfileFocusBar({
       className="mb-6 flex items-center gap-4 rounded-2xl border border-line bg-ink-2 p-3 md:p-4"
       aria-label={profile.name}
     >
-      <div className="flex shrink-0 items-center justify-center rounded-xl border border-line bg-black/30 px-3 py-2 md:px-4">
+      <div className="flex shrink-0 items-center justify-center rounded-xl border border-line bg-ink-0/60 px-3 py-2 md:px-4">
         <TeamLogo team={team} size="hero" className="!h-16 !w-[4.5rem] md:!h-20 md:!w-28" />
       </div>
       <div className="min-w-0">

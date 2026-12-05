@@ -109,7 +109,7 @@ async function CreditsContent({ params }: CreditsPageProps) {
                 {list.map((image) => (
                   <li key={`${image.entityId}-${image.fileTitle}`}>
                     <span className="text-fg-3">{image.entityId} · </span>
-                    <a href={image.pageUrl} target="_blank" rel="noopener noreferrer" className="underline decoration-white/15 underline-offset-2 hover:text-fg-1">
+                    <a href={image.pageUrl} target="_blank" rel="noopener noreferrer" className="underline decoration-line-strong underline-offset-2 hover:text-fg-1">
                       {image.credit}
                     </a>
                     {image.licenseUrl ? (

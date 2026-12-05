@@ -83,7 +83,7 @@ function DriverSearchField() {
         value={query}
         placeholder={t("driverSearchPlaceholder")}
         autoComplete="off"
-        className="w-full rounded-2xl border border-line-strong bg-ink-3 px-4 py-3 text-sm text-fg-1 placeholder:text-fg-3 outline-none ring-red-500/40 transition-colors focus:border-red-500/50 focus:ring-2"
+        className="w-full rounded-2xl border border-line-strong bg-ink-3 px-4 py-3 text-sm text-fg-1 placeholder:text-fg-3 outline-none ring-signal/40 transition-colors focus:border-signal/50 focus:ring-2"
         onChange={(event) => onChange(event.target.value)}
         onInput={(event) => onChange(event.currentTarget.value)}
         onFocus={() => {

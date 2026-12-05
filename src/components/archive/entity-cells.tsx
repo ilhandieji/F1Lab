@@ -6,7 +6,7 @@ import { driverHref } from "@/lib/driver/routes";
 import type { TeamInfo } from "@/lib/grid/types";
 
 const linkClass =
-  "underline decoration-white/20 underline-offset-2 transition-colors hover:text-signal-ink hover:decoration-signal/50";
+  "underline decoration-line-strong underline-offset-2 transition-colors hover:text-signal-ink hover:decoration-signal/50";
 
 type DriverCellProps = {
   driver: { id: string; name: string; nationalityAlpha2: string | null; nationalityName: string | null };

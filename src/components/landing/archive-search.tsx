@@ -272,10 +272,10 @@ export function ArchiveSearchField({
         value={query}
         placeholder={isNav ? t("placeholderNav") : t("placeholderHero")}
         autoComplete="off"
-        className={`w-full border border-white/15 bg-ink-3 text-fg-1 placeholder:text-fg-3 outline-none ring-red-500/40 transition focus:border-red-500/50 focus:ring-2 ${
+        className={`w-full border border-line bg-ink-2 text-fg-1 placeholder:text-fg-3 outline-none ring-signal/30 transition-colors duration-150 hover:border-line-strong focus:border-signal/60 focus:ring-2 ${
           isNav
-            ? "rounded-xl px-3 py-2 text-sm"
-            : "rounded-2xl px-4 py-3 text-sm"
+            ? "h-9 rounded-[10px] px-3 text-sm"
+            : "h-12 rounded-xl px-4 text-base"
         }`}
         onChange={(event) => onChange(event.target.value)}
         onInput={(event) => onChange(event.currentTarget.value)}
@@ -296,14 +296,14 @@ export function ArchiveSearchField({
         <div
           id="archive-search-listbox"
           role="listbox"
-          className={`absolute z-50 mt-2 w-[min(40rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-line bg-[#0c0d12] shadow-xl ${
+          className={`absolute z-50 mt-2 w-[min(40rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-line bg-ink-2 shadow-xl ${
             isNav ? "end-0" : "start-0"
           }`}
         >
           {loading ? (
             <p className="px-3 py-2 text-sm text-fg-3">{t("searching")}</p>
           ) : (
-            <div className="grid max-h-80 md:grid-cols-2 md:divide-x md:divide-white/10">
+            <div className="grid max-h-80 md:grid-cols-2 md:divide-x md:divide-line">
               <div className="min-w-0 overflow-y-auto p-2">
                 <p className="px-3 py-1.5 text-xs font-medium text-fg-2">
                   {t("drivers")}

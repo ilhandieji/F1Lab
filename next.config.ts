@@ -26,7 +26,13 @@ function driverImageRemotePatterns(): NonNullable<NextConfig["images"]>["remoteP
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: {
+    // Object storage can be slow from some networks; give the image optimiser time before it gives up.
+    imgOptTimeoutInSeconds: 30,
+  },
   images: {
+    // Portrait and logo files rarely change; keep optimised copies for a week.
+    minimumCacheTTL: 604800,
     remotePatterns: [
       ...(driverImageRemotePatterns() ?? []),
       // Openly licensed images from Wikimedia Commons (see scripts/media/commons-fetch.mjs).

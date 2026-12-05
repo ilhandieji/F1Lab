@@ -112,3 +112,13 @@ Serve `.wasm` with compression (gzip/brotli) in nginx: the files shrink from ~35
 page heroes) into `public/cinema/` as WebP at 1280 and 2560 px, and writes `src/lib/cinema/stills.generated.json`
 with author, licence and source page. The list lives at the top of `scripts/media/fetch-cinema-stills.mjs`.
 Every still shows its credit in the corner of the frame and is listed on `/credits`.
+
+## UI checks
+
+`pnpm test:e2e -- --base=http://localhost:3000` drives headless Chrome (`playwright-core`, using the system
+Google Chrome at `/usr/bin/google-chrome`; pass `--chrome=` for another path) against a running site. It loads every
+route type in English and Persian and fails on HTTP errors or console errors, checks phones for horizontal overflow,
+opens and closes the image lightbox (Escape, click outside, click on the picture) and the scroll lock, checks that
+navigation lands at the top of the next page, that driver pages show their own team's car, that avatars request small
+optimised images, that content is visible with reduced motion, and that keyboard focus is visible.
+`--shots=dir` also saves a screenshot of every page.

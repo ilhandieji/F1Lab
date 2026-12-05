@@ -119,7 +119,7 @@ function ConstructorProfileShellBody({
             <ConstructorChronology links={profile.chronology} />
           </>
         )}
-        <div className={resultsOnly ? "" : "mt-8"}>{children}</div>
+        <div className={resultsOnly ? "" : "mt-16"}>{children}</div>
       </main>
     </div>
   );

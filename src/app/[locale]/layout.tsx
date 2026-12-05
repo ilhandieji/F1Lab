@@ -8,7 +8,6 @@ import "../globals.css";
 import { ScrollToTop } from "@/components/chrome/scroll-to-top";
 import { SiteFooter } from "@/components/chrome/site-footer";
 import { MotionBoot } from "@/components/motion/motion-boot";
-import { MotionRoot } from "@/components/motion/motion-root";
 import { routing } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 
@@ -94,7 +93,6 @@ export default async function RootLayout({
       <body className="min-h-full bg-ink-1 text-fg-1">
         <MotionBoot />
         <NextIntlClientProvider locale={locale} messages={messages}>
-          <MotionRoot />
           <Suspense fallback={null}>
             <ScrollToTop />
           </Suspense>

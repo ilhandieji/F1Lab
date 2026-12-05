@@ -77,7 +77,7 @@ export function YearNavigation({ year, previous, next, hrefFor, navigate }: Year
       <div className="relative" ref={wrapperRef}>
         <button
           type="button"
-          className={`inline-flex h-11 w-11 items-center justify-center rounded-md border border-line bg-ink-3 text-fg-1 transition-colors hover:border-red-500/50 hover:bg-signal/10 hover:text-fg-1 ${focusRing}`}
+          className={`inline-flex h-11 w-11 items-center justify-center rounded-md border border-line bg-ink-3 text-fg-1 transition-colors hover:border-signal/50 hover:bg-signal/10 hover:text-fg-1 ${focusRing}`}
           aria-label={t("jumpSeason")}
           aria-expanded={open}
           aria-haspopup="dialog"
@@ -88,7 +88,7 @@ export function YearNavigation({ year, previous, next, hrefFor, navigate }: Year
 
         {open ? (
           <div
-            className="absolute end-0 top-full z-50 mt-3 w-[min(22rem,calc(100vw-2rem))] rounded-2xl border border-line bg-[#111417]/95 p-3 shadow-[0_24px_70px_rgba(0,0,0,0.45)] backdrop-blur-md"
+            className="absolute end-0 top-full z-50 mt-3 w-[min(22rem,calc(100vw-2rem))] rounded-2xl border border-line bg-ink-2/95 p-3 shadow-[0_24px_70px_rgba(0,0,0,0.45)] backdrop-blur-md"
             role="dialog"
             aria-label={t("chooseSeason")}
           >

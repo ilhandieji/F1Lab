@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import { SectionHeading } from "@/components/archive/section-heading";
 import { Link } from "@/i18n/navigation";
 import { CountryFlag } from "@/components/chrome/country-flag";
 import { GrandPrixName } from "@/components/chrome/grand-prix-name";
@@ -19,16 +20,11 @@ export function ConstructorRaceLog({ view }: ConstructorRaceLogProps) {
   return (
     <section
       id="constructor-races-panel"
-      className="rounded-2xl border border-line bg-ink-2 p-4 md:p-5"
+      className=""
       role="tabpanel"
       aria-labelledby="constructor-races-tab"
     >
-      <div className="mb-4 border-b border-line pb-3">
-        <span className="text-[10px] text-signal-ink font-semibold">
-          {view.year}
-        </span>
-        <h2 className="t-title text-xl text-fg-1">{t("results")}</h2>
-      </div>
+      <SectionHeading index={4} kicker={String(view.year)} title={t("results")} />
 
       {races.length === 0 ? (
         <p className="text-sm text-fg-3">{t("noRaceResults")}</p>
@@ -69,7 +65,7 @@ export function ConstructorRaceLog({ view }: ConstructorRaceLogProps) {
                         <CountryFlag alpha2={race.nationalityAlpha2} name={race.nationalityName} />
                         <Link
                           href={driverHref(race.driverId, view.year)}
-                          className="text-fg-1 underline decoration-white/20 underline-offset-2 hover:text-signal-ink"
+                          className="text-fg-1 underline decoration-line-strong underline-offset-2 hover:text-signal-ink"
                         >
                           {race.driverName}
                         </Link>
@@ -77,7 +73,7 @@ export function ConstructorRaceLog({ view }: ConstructorRaceLogProps) {
                     </td>
                     <td className="py-3 pe-2 text-fg-2">{race.gridPosition ?? "—"}</td>
                     <td className="py-3 pe-2">
-                      <span className={race.retired ? "text-amber-200" : "font-semibold text-fg-1"}>
+                      <span className={race.retired ? "text-caution" : "font-semibold text-fg-1"}>
                         {race.finishPosition}
                       </span>
                       <ResultMarks pole={race.pole} fastestLap={race.fastestLap} />
@@ -93,11 +89,11 @@ export function ConstructorRaceLog({ view }: ConstructorRaceLogProps) {
             </table>
           </div>
 
-          <ul className="grid gap-3 md:hidden">
+          <ul className="grid border-t border-line md:hidden">
             {races.map((race, index) => (
               <li
                 key={`mobile-${race.round}-${race.driverId}-${index}`}
-                className="rounded-2xl border border-line bg-[linear-gradient(160deg,rgba(28,28,31,0.95),rgba(16,16,18,0.98))] p-4"
+                className="border-b border-line px-1 py-4"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
@@ -124,7 +120,7 @@ export function ConstructorRaceLog({ view }: ConstructorRaceLogProps) {
                   <CountryFlag alpha2={race.nationalityAlpha2} name={race.nationalityName} />
                   <Link
                     href={driverHref(race.driverId, view.year)}
-                    className="text-sm font-medium text-fg-1 underline decoration-white/20 underline-offset-2"
+                    className="text-sm font-medium text-fg-1 underline decoration-line-strong underline-offset-2"
                   >
                     {race.driverName}
                   </Link>

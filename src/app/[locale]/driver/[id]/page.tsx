@@ -2,6 +2,7 @@ import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { DriverSeasonContent } from "@/components/driver/driver-season-content";
+import { PageTopAnchor } from "@/components/chrome/page-top-anchor";
 import { JsonLd } from "@/components/seo/json-ld";
 import { WikiSummary } from "@/components/wiki/wiki-summary";
 import { routing } from "@/i18n/routing";
@@ -49,6 +50,7 @@ async function DriverPageContent({ params, searchParams }: DriverPageProps) {
 
   return (
     <>
+      <PageTopAnchor />
       <JsonLd
         data={{
           "@context": "https://schema.org",

@@ -15,7 +15,9 @@ git merge main
 git push origin server
 ```
 
-Run this commands to deploy the App to VPS
+Run this commands to deploy the App to VPS.
+
+On the VPS, `f1lab.service` must start Next with `pnpm start --port 3000`. Do not pass `--hostname 127.0.0.1` (or `-H 127.0.0.1`): Next.js 16 then treats next-intl `as-needed` rewrites as external HTTPS and `https://f1lab.ir/` returns 500. UFW already blocks port 3000 from the public internet.
 
 ## Driver portraits
 

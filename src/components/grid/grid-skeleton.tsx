@@ -17,7 +17,7 @@ type GridPanelFrameProps = {
 function GridPanelFrame({ children, "aria-label": ariaLabel }: GridPanelFrameProps) {
   return (
     <section
-      className="mt-6 rounded-2xl border border-line bg-ink-2 p-3 shadow-lg shadow-black/10 md:p-5"
+      className=""
       aria-busy="true"
       aria-label={ariaLabel}
     >
@@ -36,7 +36,7 @@ function GridPanelFrame({ children, "aria-label": ariaLabel }: GridPanelFramePro
 function ListRowSkeleton() {
   return (
     <div
-      className="grid min-h-12 grid-cols-[2.25rem_minmax(0,1fr)_auto] items-center rounded-lg border border-line bg-white/[0.04] md:grid-cols-[2.75rem_minmax(0,1fr)_auto]"
+      className="grid min-h-12 grid-cols-[2.25rem_minmax(0,1fr)_auto] items-center rounded-lg border border-line bg-ink-2 md:grid-cols-[2.75rem_minmax(0,1fr)_auto]"
       aria-hidden="true"
     >
       <Pulse className="mx-auto h-4 w-5 rounded bg-ink-4" />
@@ -107,7 +107,7 @@ function TimelineItemSkeleton() {
         {Array.from({ length: 2 }, (_, index) => (
           <Pulse
             key={index}
-            className="min-h-[4.5rem] rounded-xl border border-line bg-white/[0.04]"
+            className="min-h-[4.5rem] rounded-xl border border-line bg-ink-2"
           />
         ))}
       </div>
@@ -119,7 +119,7 @@ export function ActivityViewSkeleton() {
   const t = useTranslations("Grid");
   return (
     <section
-      className="mt-6 space-y-9 rounded-2xl border border-line bg-ink-2 p-3 shadow-lg shadow-black/10 md:p-5"
+      className="space-y-12"
       aria-busy="true"
       aria-label={t("loadingChanges")}
     >
@@ -135,7 +135,7 @@ export function ActivityViewSkeleton() {
           {Array.from({ length: 3 }, (_, index) => (
             <Pulse
               key={index}
-              className="h-24 rounded-xl border border-line bg-white/[0.04]"
+              className="h-24 rounded-xl border border-line bg-ink-2"
             />
           ))}
         </div>

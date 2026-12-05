@@ -76,8 +76,8 @@ export function ConstructorSeasonRail({ season, marks, hrefFor, navigate }: Cons
                 onClick={(event) => onYearClick(event, mark.year)}
                 className={`flex min-h-11 min-w-[4.5rem] flex-col items-center justify-center gap-1 rounded-xl border px-3 py-2 no-underline transition ${focusRing} ${
                   active
-                    ? "border-red-500/50 bg-signal/15 text-fg-1"
-                    : "border-line bg-ink-3 text-fg-2 hover:border-white/25 hover:text-fg-1"
+                    ? "border-signal/50 bg-signal/15 text-fg-1"
+                    : "border-line bg-ink-3 text-fg-2 hover:border-line-strong hover:text-fg-1"
                 }`}
               >
                 {mark.logoPath ? (

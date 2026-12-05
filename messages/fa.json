@@ -99,7 +99,9 @@
     "engineLabel": "موتور: {name}",
     "noRaceResults": "برای این فصل نتیجهٔ مسابقه‌ای ثبت نشده.",
     "careerStats": "آمار دوران حرفه‌ای",
-    "position": "P{position}"
+    "position": "P{position}",
+    "lightboxHint": "برای بستن Esc را بزنید یا هر جای صفحه کلیک کنید",
+    "imageUnavailable": "تصویر در دسترس نیست"
   },
   "Search": {
     "label": "جستجوی راننده و تیم",
@@ -273,12 +275,14 @@
     "progressionTitle": "امتیازات قهرمانی، راند به راند",
     "progressionNote": "امتیاز تجمعی هشت راننده‌ی برتر جدول نهایی. برای دیدن مجموع امتیاز هر راننده پس از هر راند، نشانگر را روی نمودار ببرید.",
     "progressionChartLabel": "نمودار خطی امتیاز تجمعی قهرمانی در هر راند در سال {year}",
-    "noProgression": "جدول راند به راند برای این فصل ثبت نشده است."
+    "noProgression": "جدول راند به راند برای این فصل ثبت نشده است.",
+    "podiumLabel": "سکوی {year}"
   },
   "Driver": {
     "kicker": "راننده",
     "views": "نمای پروفایل راننده",
-    "noEntrant": "برای این فصل ثبت‌نامی نیست."
+    "noEntrant": "برای این فصل ثبت‌نامی نیست.",
+    "teamCarAlt": "خودروی {team}"
   },
   "Constructor": {
     "kicker": "تیم",

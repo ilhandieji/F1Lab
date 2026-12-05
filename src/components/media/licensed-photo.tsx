@@ -15,7 +15,7 @@ export function LicensedPhoto({ image, alt, className = "" }: { image: LicensedI
           rel="noopener noreferrer"
           lang="en"
           dir="ltr"
-          className="underline decoration-white/15 underline-offset-2 hover:text-fg-1"
+          className="underline decoration-line-strong underline-offset-2 hover:text-fg-1"
         >
           {image.credit}
         </a>

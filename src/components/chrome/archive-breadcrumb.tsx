@@ -14,7 +14,7 @@ export function ArchiveBreadcrumb({ items }: { items: Crumb[] }) {
   return (
     <nav
       aria-label={t("breadcrumb")}
-      className="flex min-w-0 items-center gap-2 text-[11px] font-medium text-fg-2"
+      className="t-slate flex min-w-0 items-center gap-2 text-fg-3"
     >
       {items.map((item, index) => (
         <span key={`${item.label}-${index}`} className="flex min-w-0 items-center gap-2">

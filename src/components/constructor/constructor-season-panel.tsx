@@ -5,6 +5,8 @@ import { CountryFlag } from "@/components/chrome/country-flag";
 import { GrandPrixName } from "@/components/chrome/grand-prix-name";
 import { raceHref } from "@/lib/race/routes";
 import { engineHref } from "@/lib/manufacturer/routes";
+import { SectionHeading } from "@/components/archive/section-heading";
+import { StatStrip } from "@/components/archive/stat-strip";
 import { TeamLogo } from "@/components/grid/team-logo";
 import { DriverAvatar } from "@/components/driver/driver-avatar";
 import { driverHref } from "@/lib/driver/routes";
@@ -22,8 +24,8 @@ function DetailSection({
   children: ReactNode;
 }) {
   return (
-    <div className="mt-6">
-      <h3 className="mb-3 text-xs font-medium text-fg-2">{title}</h3>
+    <div data-reveal className="mt-12">
+      <h3 className="t-kicker mb-3">{title}</h3>
       {children}
     </div>
   );
@@ -36,77 +38,69 @@ export function ConstructorSeasonPanel({ view }: ConstructorSeasonPanelProps) {
     view;
 
   return (
-    <section
-      id="constructor-season-panel"
-      className="rounded-2xl border border-line bg-ink-2 p-4 md:p-5"
-      role="tabpanel"
-      aria-labelledby="constructor-season-tab"
-    >
-      <div className="mb-4 flex flex-wrap items-end justify-between gap-3 border-b border-line pb-3">
-        <div className="flex min-w-0 items-center gap-3">
-          <TeamLogo team={view.team} size="featured" />
-          <div>
-            <span className="text-[10px] text-signal-ink font-semibold">
-              {t("seasonLabel", { year: view.year })}
-            </span>
-            <h2 className="t-title text-xl text-fg-1">{teamText("entryList")}</h2>
-          </div>
-        </div>
-        {standing ? (
-          <div className="text-end">
-            <p className="text-xs font-medium text-fg-2">{t("standing")}</p>
-            <p className="t-title text-2xl text-fg-1">
-              <span dir="ltr">{t("position", { position: standing.position })}</span>
-              {standing.championshipWon ? (
-                <span className="ms-2 text-sm text-signal-ink">{t("champion")}</span>
-              ) : null}
-            </p>
-            <p className="text-sm text-fg-2">
-              {t("pointsValue", { points: standing.points })} · <span lang="en">{standing.engineManufacturerName}</span>
-            </p>
-          </div>
-        ) : (
-          <p className="text-sm text-fg-3">{t("noStanding")}</p>
-        )}
-      </div>
+    <section id="constructor-season-panel" role="tabpanel" aria-labelledby="constructor-season-tab">
+      <SectionHeading
+        index={3}
+        kicker={t("seasonLabel", { year: view.year })}
+        title={teamText("entryList")}
+        aside={
+          standing ? (
+            <div data-reveal className="flex items-end gap-5 text-end">
+              <TeamLogo team={view.team} size="featured" />
+              <div>
+                <p className="t-kicker">{t("standing")}</p>
+                <p className="t-display mt-1 text-5xl text-fg-1 md:text-6xl">
+                  <span dir="ltr">{t("position", { position: standing.position })}</span>
+                </p>
+                <p className="mt-1 text-sm text-fg-2">
+                  {t("pointsValue", { points: standing.points })} · <span lang="en">{standing.engineManufacturerName}</span>
+                  {standing.championshipWon ? <span className="ms-2 text-signal-ink">{t("champion")}</span> : null}
+                </p>
+              </div>
+            </div>
+          ) : (
+            <p className="text-sm text-fg-3">{t("noStanding")}</p>
+          )
+        }
+      />
 
       {totals ? (
-        <div className="mb-6 grid grid-cols-2 gap-2 sm:grid-cols-4">
-          {[
-            { label: t("wins"), value: totals.wins },
-            { label: t("podiums"), value: totals.podiums },
-            { label: t("poles"), value: totals.polePositions },
-            { label: t("points"), value: totals.points },
-            { label: teamText("oneTwoShort"), value: totals.oneTwoFinishes },
-            { label: t("fastestLaps"), value: totals.fastestLaps },
-            { label: teamText("sprintWins"), value: totals.sprintRaceWins },
-            {
-              label: teamText("bestResult"),
-              value: totals.bestRaceResult ? t("position", { position: totals.bestRaceResult }) : "—",
-            },
-          ].map((stat) => (
-            <div key={stat.label} className="rounded-xl border border-line bg-ink-3 px-3 py-2">
-              <p className="text-xs font-medium text-fg-2">{stat.label}</p>
-              <p className="text-lg text-fg-1 font-semibold">{stat.value}</p>
-            </div>
-          ))}
+        <div className="mb-4">
+          <StatStrip
+            size="md"
+            columns={8}
+            items={[
+              { key: "wins", label: t("wins"), value: totals.wins },
+              { key: "podiums", label: t("podiums"), value: totals.podiums },
+              { key: "poles", label: t("poles"), value: totals.polePositions },
+              { key: "points", label: t("points"), value: totals.points },
+              { key: "oneTwos", label: teamText("oneTwoShort"), value: totals.oneTwoFinishes },
+              { key: "fastestLaps", label: t("fastestLaps"), value: totals.fastestLaps },
+              { key: "sprintWins", label: teamText("sprintWins"), value: totals.sprintRaceWins },
+              {
+                key: "best",
+                label: teamText("bestResult"),
+                value: totals.bestRaceResult ? t("position", { position: totals.bestRaceResult }) : null,
+              },
+            ]}
+          />
         </div>
       ) : null}
 
       <DetailSection title={teamText("entrants")}>
         {entrantRegistrations.length > 0 ? (
-          <ul className="grid gap-2">
+          <ul className="grid border-t border-line">
             {entrantRegistrations.map((entry) => (
               <li
                 key={`${entry.entrantId}-${entry.engineManufacturerId}`}
-                className="rounded-xl border border-line bg-ink-3 px-4 py-3 text-sm"
+                className="border-b border-line px-2 py-3 text-sm"
               >
-                <p className="font-semibold text-fg-1">{entry.entrantName}</p>
+                <p lang="en" className="text-fg-1">{entry.entrantName}</p>
                 <p className="mt-1 text-fg-3">
                   <span lang="en">{entry.entrantCountry}</span> ·{" "}
                   <Link
                     href={engineHref(entry.engineManufacturerId)}
-                    className="underline decoration-white/20 underline-offset-2 hover:text-signal-ink"
+                    className="underline decoration-line-strong underline-offset-2 hover:text-signal-ink"
                   >
                     {t("engineLabel", { name: entry.engineManufacturerName })}
                   </Link>
@@ -121,11 +115,11 @@ export function ConstructorSeasonPanel({ view }: ConstructorSeasonPanelProps) {
 
       <DetailSection title={t("drivers")}>
         {lineup.length > 0 ? (
-          <ul className="grid gap-2">
+          <ul className="grid border-t border-line">
             {lineup.map((driver) => (
               <li
                 key={`${driver.driverId}-${driver.entrantName}-${driver.engineManufacturerName}`}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-[linear-gradient(105deg,rgba(28,28,31,0.94),rgba(20,20,22,0.94))] px-4 py-3"
+                className="flex min-h-16 flex-wrap items-center justify-between gap-2 border-b border-line px-2 py-3 transition-colors duration-150 hover:bg-ink-2"
               >
                 <span className="flex min-w-0 items-center gap-3">
                   <DriverAvatar
@@ -136,7 +130,7 @@ export function ConstructorSeasonPanel({ view }: ConstructorSeasonPanelProps) {
                   <CountryFlag alpha2={driver.nationalityAlpha2} name={driver.nationalityName} />
                   <Link
                     href={driverHref(driver.driverId, view.year)}
-                    className="truncate font-semibold text-fg-1 underline decoration-white/20 underline-offset-2 hover:text-signal-ink"
+                    className="truncate font-semibold text-fg-1 underline decoration-line-strong underline-offset-2 hover:text-signal-ink"
                   >
                     {driver.driverName}
                   </Link>
@@ -160,13 +154,13 @@ export function ConstructorSeasonPanel({ view }: ConstructorSeasonPanelProps) {
 
       <DetailSection title={teamText("chassis")}>
         {chassis.length > 0 ? (
-          <ul className="grid gap-2 sm:grid-cols-2">
+          <ul className="grid border-t border-line sm:grid-cols-2 sm:gap-x-8">
             {chassis.map((entry, index) => (
               <li
                 key={`${entry.chassisFullName}-${index}`}
-                className="rounded-xl border border-line bg-ink-3 px-4 py-3 text-sm"
+                className="border-b border-line px-2 py-3 text-sm"
               >
-                <p className="font-semibold text-fg-1">{entry.chassisFullName}</p>
+                <p lang="en" className="text-fg-1">{entry.chassisFullName}</p>
                 <p className="mt-1 text-fg-3">
                   {entry.entrantName} · {entry.engineManufacturerName}
                 </p>
@@ -180,13 +174,13 @@ export function ConstructorSeasonPanel({ view }: ConstructorSeasonPanelProps) {
 
       <DetailSection title={teamText("engines")}>
         {engines.length > 0 ? (
-          <ul className="grid gap-2">
+          <ul className="grid border-t border-line">
             {engines.map((entry, index) => (
               <li
                 key={`${entry.engineFullName}-${index}`}
-                className="rounded-xl border border-line bg-ink-3 px-4 py-3 text-sm"
+                className="border-b border-line px-2 py-3 text-sm"
               >
-                <p className="font-semibold text-fg-1">{entry.engineFullName}</p>
+                <p lang="en" className="text-fg-1">{entry.engineFullName}</p>
                 <p className="mt-1 text-fg-3">
                   {entry.engineManufacturerName} · {entry.entrantName}
                 </p>
@@ -207,11 +201,11 @@ export function ConstructorSeasonPanel({ view }: ConstructorSeasonPanelProps) {
 
       <DetailSection title={t("tyres")}>
         {tyres.length > 0 ? (
-          <ul className="grid gap-2 sm:grid-cols-2">
+          <ul className="grid border-t border-line sm:grid-cols-2 sm:gap-x-8">
             {tyres.map((entry, index) => (
               <li
                 key={`${entry.tyreManufacturerName}-${index}`}
-                className="rounded-xl border border-line bg-ink-3 px-4 py-3 text-sm text-fg-1"
+                className="border-b border-line px-2 py-3 text-sm text-fg-1"
               >
                 {entry.tyreManufacturerName}
                 <span className="text-fg-3"> · {entry.entrantName}</span>

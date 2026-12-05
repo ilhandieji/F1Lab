@@ -1,8 +1,9 @@
 import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
+import { SectionHeading } from "@/components/archive/section-heading";
 import { CountryFlag } from "@/components/chrome/country-flag";
 import { focusRing } from "@/components/chrome/focus";
 import { DriverAvatar } from "@/components/driver/driver-avatar";
+import { Link } from "@/i18n/navigation";
 import { driverHref } from "@/lib/driver/routes";
 import type { GridDriver } from "@/lib/grid/types";
 import { TeamLogo } from "./team-logo";
@@ -12,91 +13,117 @@ type DriverGridProps = {
   drivers: GridDriver[];
 };
 
+const PODIUM = 3;
+
+/** Drivers' standings: the top three as a podium, the rest as rows with a points bar against the leader. */
 export function DriverGrid({ year, drivers }: DriverGridProps) {
   const t = useTranslations("Grid");
   const common = useTranslations("Common");
+  const leaderPoints = Math.max(1, ...drivers.map((d) => d.points));
+  const hasPoints = drivers.some((d) => d.points > 0);
+  const podium = hasPoints ? drivers.slice(0, PODIUM) : [];
+  const rest = hasPoints ? drivers.slice(PODIUM) : drivers;
 
   return (
-    <section
-      id="grid-drivers-panel"
-      className="mt-6 rounded-2xl border border-line bg-ink-2 p-3 shadow-lg shadow-black/10 md:p-5"
-      role="tabpanel"
-      aria-labelledby="grid-drivers-tab"
-    >
-      <div className="mb-4 flex flex-col gap-2 border-b border-line pb-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <span className="text-[11px] text-signal-ink font-semibold">{t("wdc")}</span>
-          <h2 className="t-title text-xl text-fg-1 md:text-2xl">
-            {t("driversStandings")}
-          </h2>
-        </div>
-        <p className="max-w-xl text-sm text-fg-2">
-          {t("pointsOrder")}
-        </p>
-      </div>
+    <section id="grid-drivers-panel" role="tabpanel" aria-labelledby="grid-drivers-tab">
+      <SectionHeading
+        index={1}
+        kicker={t("wdc")}
+        title={t("driversStandings")}
+        aside={<p className="max-w-sm text-sm text-fg-2">{t("pointsOrder")}</p>}
+      />
 
-      {drivers.length > 0 ? (
+      {drivers.length === 0 ? (
+        <p className="text-sm leading-6 text-fg-2">{t("noStandings", { year })}</p>
+      ) : (
         <>
-          <div
-            className="grid grid-cols-[2.25rem_minmax(0,1fr)_auto] gap-x-1 px-1 py-2 text-xs font-medium text-fg-2 md:grid-cols-[2.75rem_minmax(0,1fr)_auto] md:gap-x-2 md:px-3"
-            aria-hidden="true"
-          >
-            <span>{common("pos")}</span>
-            <span>{common("driver")}</span>
-            <span className="text-end">{common("pts")}</span>
-          </div>
-          <ol className="grid gap-2" aria-label={t("driverGrid", { year })}>
-            {drivers.map((driver) => (
+          {podium.length > 0 ? (
+            <ol className="mb-12 grid max-w-4xl grid-cols-3 gap-3 md:gap-8" aria-label={t("podiumLabel", { year })}>
+              {podium.map((driver, index) => (
+                <li
+                  key={driver.id}
+                  data-reveal
+                  style={{ ["--reveal-delay" as string]: `${index * 90}ms` }}
+                  className={index === 0 ? "" : "md:pt-10"}
+                >
+                  <Link href={driverHref(driver.id, year)} className={`group block ${focusRing}`}>
+                    <div className="relative">
+                      <DriverAvatar
+                        photoUrl={driver.portraitUrl}
+                        fullName={`${driver.firstName} ${driver.lastName}`}
+                        variant="card"
+                        zoomable={false}
+                        className="transition-transform duration-500 group-hover:scale-[1.015]"
+                      />
+                      <span
+                        dir="ltr"
+                        className="t-display absolute -bottom-3 start-2 text-6xl leading-none text-fg-1 drop-shadow-[0_2px_12px_rgb(0_0_0/0.6)] md:text-8xl"
+                      >
+                        {driver.position}
+                      </span>
+                    </div>
+                    <div className="mt-5 flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <p lang="en" className="t-title truncate text-xl text-fg-1 md:text-3xl">{driver.lastName}</p>
+                        <p lang="en" className="mt-1 flex items-center gap-2 truncate text-xs text-fg-2 md:text-sm">
+                          <TeamLogo team={driver.team} size="tiny" zoomable={false} />
+                          <span className="truncate">{driver.team.name}</span>
+                        </p>
+                      </div>
+                      <p className="shrink-0 text-end">
+                        <span dir="ltr" className="t-display figure block text-2xl text-fg-1 md:text-4xl">{driver.points}</span>
+                        <span className="t-kicker">{common("pts")}</span>
+                      </p>
+                    </div>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          ) : null}
+
+          <ol className="grid border-t border-line" start={podium.length + 1} aria-label={t("driverGrid", { year })}>
+            {rest.map((driver) => (
               <li
                 key={driver.id}
-                className="grid min-h-[4.25rem] grid-cols-[2.25rem_minmax(0,1fr)_auto] items-stretch rounded-xl border border-line bg-[linear-gradient(105deg,rgba(28,28,31,0.94),rgba(20,20,22,0.94)_75%)] py-1 transition-colors hover:border-signal/40 md:min-h-12 md:grid-cols-[2.75rem_minmax(0,1fr)_auto] md:items-center md:py-0"
+                className="grid min-h-16 grid-cols-[2.5rem_minmax(0,1fr)_auto] items-center gap-x-3 border-b border-line px-1 transition-colors duration-150 hover:bg-ink-2 md:grid-cols-[3rem_minmax(0,1fr)_minmax(8rem,16rem)_auto] md:px-2"
               >
-                <strong dir="ltr" className="flex items-center justify-center text-sm tabular-nums text-fg-1 font-semibold">
-                  {driver.position}
-                </strong>
-                <div className="flex min-w-0 items-center gap-2.5 px-2 py-2">
+                <span dir="ltr" className="t-slate text-center text-fg-2">{driver.position}</span>
+                <div className="flex min-w-0 items-center gap-3 py-2">
                   <DriverAvatar
                     photoUrl={driver.portraitUrl}
                     fullName={`${driver.firstName} ${driver.lastName}`}
                     variant="row"
                   />
-                  <TeamLogo team={driver.team} size="compact" />
                   <Link href={driverHref(driver.id, year)} className={`min-w-0 flex-1 ${focusRing}`}>
-                    <h3 lang="en" className="text-base leading-tight text-fg-1 line-clamp-2 md:truncate md:line-clamp-none font-semibold">
-                      {driver.lastName}
-                    </h3>
-                    <p className="mt-0.5 text-xs leading-snug text-fg-2 line-clamp-2 md:truncate md:line-clamp-none">
-                      {driver.firstName} · {driver.team.name}
-                    </p>
+                    <span lang="en" className="block truncate text-base text-fg-1">
+                      {driver.firstName} <span className="font-medium">{driver.lastName}</span>
+                    </span>
+                    <span lang="en" className="mt-0.5 flex items-center gap-2 truncate text-xs text-fg-3">
+                      <TeamLogo team={driver.team} size="tiny" zoomable={false} />
+                      <span className="truncate">{driver.team.name}</span>
+                      <CountryFlag alpha2={driver.nationalityAlpha2} name={driver.nationalityName} />
+                    </span>
                   </Link>
                 </div>
-                <Link
-                  href={driverHref(driver.id, year)}
-                  className={`flex flex-col items-end justify-center gap-1 pe-3 text-end ${focusRing}`}
-                >
-                  <CountryFlag alpha2={driver.nationalityAlpha2} name={driver.nationalityName} />
-                  <span className="flex items-baseline gap-1">
-                    <strong dir="ltr" className="text-lg tabular-nums text-fg-1 font-semibold">
-                      {driver.points}
-                    </strong>
-                    <span className="text-[11px] text-fg-2">{common("pts")}</span>
-                  </span>
-                </Link>
+                <div aria-hidden="true" className="hidden h-1 overflow-hidden rounded-full bg-ink-3 md:block">
+                  <span
+                    className="block h-full rounded-full bg-fg-3"
+                    style={{ width: `${Math.max(2, (driver.points / leaderPoints) * 100)}%` }}
+                  />
+                </div>
+                <p className="flex items-baseline gap-1 pe-1 text-end">
+                  <span dir="ltr" className="figure text-lg text-fg-1">{driver.points}</span>
+                  <span className="text-[11px] text-fg-3">{common("pts")}</span>
+                </p>
               </li>
             ))}
           </ol>
+          <p className="t-kicker mt-4 flex justify-between gap-2">
+            <span dir="ltr">{t("driverCount", { count: drivers.length })}</span>
+            <span>{year}</span>
+          </p>
         </>
-      ) : (
-        <p className="rounded-xl border border-line bg-ink-2 p-4 text-sm leading-6 text-fg-2">
-          {t("noStandings", { year })}
-        </p>
       )}
-
-      <footer className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-fg-2">
-        <span>{t("driversStandings")}</span>
-        <span dir="ltr">{t("driverCount", { count: drivers.length })}</span>
-        <span>{year}</span>
-      </footer>
     </section>
   );
 }

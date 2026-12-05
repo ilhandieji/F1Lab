@@ -10,17 +10,12 @@ type PanelProps = {
   actions?: ReactNode;
 };
 
+/** An unboxed section: hairline, slate kicker, display title, then the content on the page itself. */
 export function Panel({ kicker, title, children, id, role, labelledBy, actions }: PanelProps) {
   return (
-    <section
-      id={id}
-      role={role}
-      aria-labelledby={labelledBy}
-      data-reveal
-      className="rounded-2xl border border-line bg-ink-2 p-4 md:p-6"
-    >
-      <div className="mb-5 flex flex-wrap items-end justify-between gap-3 border-b border-line pb-4">
-        <div>
+    <section id={id} role={role} aria-labelledby={labelledBy} data-reveal className="border-t border-line pt-5">
+      <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+        <div className="min-w-0">
           {kicker ? (
             <span className="t-slate flex items-center gap-2 text-fg-3">
               <span className="tally" aria-hidden="true" />

@@ -9,8 +9,8 @@ import { DriverNameList } from "./driver-name-link";
 import { TeamLogo } from "./team-logo";
 
 const changeColor: Record<ActivityChangeKind, string> = {
-  transfer: "text-amber-200",
-  return: "text-emerald-200",
+  transfer: "text-caution",
+  return: "text-gain",
   substitution: "text-signal-ink",
   "lineup-change": "text-fg-2",
 };
@@ -54,7 +54,7 @@ export function ActivityTimeline({ events, year }: { events: ActivityEvent[]; ye
           <div className="grid gap-2 lg:grid-cols-2">
             {event.changes.map((change) => (
               <article
-                className="min-w-0 rounded-xl border border-line bg-[#111417]/80 p-3"
+                className="min-w-0 rounded-xl border border-line bg-ink-2/80 p-3"
                 key={`${event.round}-${change.team.id}`}
               >
                 <div className="flex min-w-0 items-center gap-2">
@@ -106,7 +106,7 @@ export function ActivityTimeline({ events, year }: { events: ActivityEvent[]; ye
                         <p key={stint.driverId}>
                           <Link
                             href={driverHref(stint.driverId, year)}
-                            className={`font-semibold text-fg-1 underline decoration-white/20 underline-offset-2 hover:text-signal-ink ${focusRing}`}
+                            className={`font-semibold text-fg-1 underline decoration-line-strong underline-offset-2 hover:text-signal-ink ${focusRing}`}
                           >
                             {driverName}:
                           </Link>{" "}

@@ -172,7 +172,7 @@ export function RaceLapCharts({ data }: { data: RaceLapData }) {
                 onClick={() => toggle(s.driver.id)}
                 title={s.driver.name}
                 className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-bold transition ${focusRing} ${
-                  active ? "border-white/40 text-fg-1" : "border-line text-fg-3 hover:text-fg-1"
+                  active ? "border-line-strong text-fg-1" : "border-line text-fg-3 hover:text-fg-1"
                 }`}
               >
                 <span aria-hidden="true" className="h-2 w-2 rounded-full" style={{ background: color ?? MUTED_LINE }} />

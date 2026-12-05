@@ -3,12 +3,17 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocale } from "next-intl";
 
-type CountUpProps = { value: number; durationMs?: number; className?: string };
+type CountUpProps = { value: number; durationMs?: number; className?: string; decimals?: number };
 
 /** Counts from 0 to `value` once it scrolls into view. Server HTML already shows the final value. */
-export function CountUp({ value, durationMs = 1600, className }: CountUpProps) {
+export function CountUp({ value, durationMs = 1600, className, decimals }: CountUpProps) {
   const locale = useLocale();
-  const format = (n: number) => new Intl.NumberFormat(locale === "fa" ? "fa-IR" : "en-US").format(Math.round(n));
+  const places = decimals ?? (Number.isInteger(value) ? 0 : 1);
+  const format = (n: number) =>
+    new Intl.NumberFormat(locale === "fa" ? "fa-IR" : "en-US", {
+      minimumFractionDigits: 0,
+      maximumFractionDigits: places,
+    }).format(places === 0 ? Math.round(n) : n);
   const ref = useRef<HTMLSpanElement>(null);
   const [shown, setShown] = useState(value);
 

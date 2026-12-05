@@ -1,9 +1,9 @@
 import Script from "next/script";
 
 /**
- * Marks the document as motion-capable before first paint, so [data-reveal] content can start
- * hidden. Without JavaScript nothing is hidden (the CSS only applies under html[data-motion]).
- * The observer itself starts after hydration in <MotionRoot>, so React never sees changed attributes.
+ * Marks the document as motion-capable before first paint. Scroll reveals ([data-reveal]) are CSS
+ * scroll-driven animations that only apply under html[data-motion], so without JavaScript, or in a
+ * browser without animation-timeline, everything is simply visible.
  */
 const BOOT = `document.documentElement.dataset.motion = "on";`;
 

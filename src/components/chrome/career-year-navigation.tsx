@@ -82,7 +82,7 @@ export function CareerYearNavigation({
       <div className="relative" ref={wrapperRef}>
         <button
           type="button"
-          className={`inline-flex h-11 w-11 items-center justify-center rounded-md border border-line bg-ink-3 text-fg-1 transition-colors hover:border-red-500/50 hover:bg-signal/10 hover:text-fg-1 ${focusRing}`}
+          className={`inline-flex h-11 w-11 items-center justify-center rounded-md border border-line bg-ink-3 text-fg-1 transition-colors hover:border-signal/50 hover:bg-signal/10 hover:text-fg-1 ${focusRing}`}
           aria-label={t("jumpSeason")}
           aria-expanded={open}
           aria-haspopup="dialog"

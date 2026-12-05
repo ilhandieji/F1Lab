@@ -98,16 +98,16 @@ export async function LandingHero() {
           <span className="tally" aria-hidden="true" />
           {t("figuresTitle")}
         </h2>
-        <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-12 md:grid-cols-3 xl:grid-cols-6">
+        <dl className="mt-10 grid grid-cols-2 gap-x-5 gap-y-12 sm:gap-x-8 md:grid-cols-3 xl:grid-cols-6">
           {FIGURES.map((key, index) => (
             <div
               key={key}
               data-reveal
               style={{ ["--reveal-delay" as string]: `${index * 70}ms` }}
-              className="border-t border-line pt-5"
+              className="min-w-0 border-t border-line pt-5"
             >
               <dt className="t-kicker">{t(`figure.${key}`)}</dt>
-              <dd className="t-display mt-3 text-5xl text-fg-1 md:text-6xl">
+              <dd className="t-display mt-3 text-[clamp(1.75rem,9vw,3rem)] leading-none text-fg-1 md:text-6xl">
                 <CountUp value={figures[key]} />
               </dd>
             </div>

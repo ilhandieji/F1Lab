@@ -25,7 +25,7 @@ export function ResultsTable({ result, label }: { result: Pick<QueryResult, "col
         </thead>
         <tbody>
           {rows.map((row, index) => (
-            <tr key={index} className="border-b border-line hover:bg-white/5">
+            <tr key={index} className="border-b border-line hover:bg-ink-3">
               {result.columns.map((column) => (
                 <td key={column} className="whitespace-nowrap px-3 py-1.5 tabular-nums text-fg-1">
                   {display(row[column])}

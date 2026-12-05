@@ -3,7 +3,6 @@ import { CountryFlag } from "@/components/chrome/country-flag";
 import { CinemaStill } from "@/components/cinema/still";
 import { TeamLogo } from "@/components/grid/team-logo";
 import { TitleReveal } from "@/components/motion/title-reveal";
-import { decadeStill } from "@/lib/cinema/stills";
 import { archiveMaxWidthClass } from "@/lib/layout";
 import { getTeamLogo } from "@/lib/team-logos";
 import type { ConstructorProfile } from "@/lib/constructor/types";
@@ -28,16 +27,15 @@ export function ConstructorHero({ profile, season, backdrop }: ConstructorHeroPr
     lightLogo: logo?.light ?? false,
   };
 
-  const stills = useTranslations("Stills");
-  const era = decadeStill(season);
-  const still = backdrop ? { ...backdrop, id: `team-${profile.id}` } : era;
+
   const span = t("active", { from: profile.debutYear, to: profile.careerYears.at(-1) ?? profile.debutYear });
 
   return (
     <CinemaStill
-      key={still.id}
-      still={still}
-      alt={backdrop ? backdrop.alt : stills(era.id)}
+      key={backdrop ? `team-${profile.id}` : `card-${profile.id}`}
+      still={backdrop ?? null}
+      alt={backdrop ? backdrop.alt : ""}
+      monogram={profile.name.slice(0, 2)}
       slate={`${profile.name} · ${season}`}
       textSide="start"
       dim

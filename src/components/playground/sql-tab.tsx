@@ -142,7 +142,7 @@ export function SqlTab({ manifest }: { manifest: PlaygroundManifest }) {
           <section className="grid gap-2">
             <div className="flex flex-wrap items-center gap-3 text-xs text-fg-2">
               <span>{t("rowsInfo", { rows: result.rowCount, ms: result.ms })}</span>
-              {result.truncated ? <span className="text-amber-200">{t("truncated", { max: result.rows.length })}</span> : null}
+              {result.truncated ? <span className="text-caution">{t("truncated", { max: result.rows.length })}</span> : null}
               <div className="ms-auto flex gap-1" role="group" aria-label={t("viewAs")}>
                 {(["table", "chart"] as const).map((v) => (
                   <button
@@ -150,7 +150,7 @@ export function SqlTab({ manifest }: { manifest: PlaygroundManifest }) {
                     type="button"
                     aria-pressed={view === v}
                     onClick={() => setView(v)}
-                    className={`rounded-md px-2 py-1 font-medium ${view === v ? "bg-white/15 text-fg-1" : "text-fg-2 hover:text-fg-1"} ${focusRing}`}
+                    className={`rounded-md px-2 py-1 font-medium ${view === v ? "bg-ink-4 text-fg-1" : "text-fg-2 hover:text-fg-1"} ${focusRing}`}
                   >
                     {t(v === "table" ? "viewTable" : "viewChart")}
                   </button>

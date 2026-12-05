@@ -1,6 +1,7 @@
 import { Suspense, type ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { SeasonGridShell } from "@/components/grid/season-grid-shell";
+import { getSeasonBackdrop } from "@/lib/cinema/backdrops";
 import { FEATURED_SEASON, parseSeasonYear } from "@/lib/grid/seasons";
 
 type SeasonLayoutProps = {
@@ -25,5 +26,10 @@ async function SeasonLayoutContent({ children, params }: SeasonLayoutProps) {
   const year = parseSeasonYear(slug);
   if (!year) notFound();
 
-  return <SeasonGridShell initialYear={year}>{children}</SeasonGridShell>;
+  const backdrop = await getSeasonBackdrop(year);
+  return (
+    <SeasonGridShell initialYear={year} backdrop={backdrop}>
+      {children}
+    </SeasonGridShell>
+  );
 }

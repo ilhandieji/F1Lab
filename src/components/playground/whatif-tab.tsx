@@ -120,7 +120,7 @@ export function WhatIfTab({ years }: { years: number[] }) {
       {results.error ? <p role="alert" className="text-sm text-signal-ink">{results.error}</p> : null}
 
       {newChampion ? (
-        <p className={`rounded-xl border px-4 py-3 text-sm font-medium ${changed ? "border-amber-300/50 bg-amber-300/10 text-amber-100" : "border-line bg-black/20 text-fg-1"}`}>
+        <p className={`rounded-xl border px-4 py-3 text-sm font-medium ${changed ? "border-caution/40 bg-caution/10 text-caution" : "border-line bg-ink-0/50 text-fg-1"}`}>
           {changed
             ? t("championChanged", {
                 actual: String(actualChampion?.name ?? ""),
@@ -159,7 +159,7 @@ export function WhatIfTab({ years }: { years: number[] }) {
                     <td className="py-1.5 text-end tabular-nums text-fg-3">{entry.dropped || ""}</td>
                     <td className="py-1.5 text-end tabular-nums text-fg-2">{realPos ?? "—"}</td>
                     <td className="py-1.5 text-end tabular-nums text-fg-2">{real ? Number(real.points) : "—"}</td>
-                    <td className={`py-1.5 text-end tabular-nums ${delta && delta > 0 ? "text-emerald-300" : delta && delta < 0 ? "text-signal-ink" : "text-fg-3"}`}>
+                    <td className={`py-1.5 text-end tabular-nums ${delta && delta > 0 ? "text-gain" : delta && delta < 0 ? "text-signal-ink" : "text-fg-3"}`}>
                       {delta ? (delta > 0 ? `+${delta}` : delta) : "·"}
                     </td>
                   </tr>
