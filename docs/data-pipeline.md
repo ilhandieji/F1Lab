@@ -29,12 +29,13 @@ pnpm revalidate f1db       # clears cached pages on the running site
 The import runs in one transaction (`psql --single-transaction`). If anything fails, the old data stays.
 `driver_portrait` keeps all its rows: its foreign key to `driver` is dropped for the import and added back.
 If a new release removed a driver id that still has portraits, the import stops with the list of ids and changes nothing.
+The archive is checked against the SHA-256 digest GitHub publishes for the asset, or against `--sha256=<hex>` when given; the import refuses to run without one. Run it with a database role that is not a superuser.
 The installed release tag is stored in `f1lab.sync_state` (`source = 'f1db'`, `scope = 'release'`).
 
 ## Cache invalidation
 
-Cached data functions tag their results (`src/lib/cache/tags.ts`): `f1db`, `portraits`, `media`, `laps`, `weather`, `wiki`,
-plus entity tags such as `driver:max-verstappen`, `constructor:ferrari`, `season:2026`, `race:1150`, `circuit:monza`.
+Cached query functions in `src/server/queries/` tag their results (`src/lib/cache/tags.ts`): `f1db`, `portraits`, `media`, `laps`, `weather`, `wiki`,
+plus entity tags such as `driver:max-verstappen`, `constructor:ferrari`, `season:2026`, `race:1150`, `circuit:monza`, `engine:honda`, `tyre:pirelli`.
 
 `POST /api/revalidate` invalidates them. It needs `REVALIDATE_SECRET` (32+ characters) on the server and is disabled without it.
 `scripts/revalidate.mjs` calls it with the same secret and `SITE_URL`.

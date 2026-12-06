@@ -1,4 +1,4 @@
-import manifest from "./stills.generated.json";
+import manifest from "./stills.generated.json" with { type: "json" };
 
 export type StillId = keyof typeof manifest;
 

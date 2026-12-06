@@ -17,7 +17,32 @@ git push origin server
 
 Run this commands to deploy the App to VPS.
 
-On the VPS, `f1lab.service` must start Next with `pnpm start --port 3000`. Do not pass `--hostname 127.0.0.1` (or `-H 127.0.0.1`): Next.js 16 then treats next-intl `as-needed` rewrites as external HTTPS and `https://f1lab.ir/` returns 500. UFW already blocks port 3000 from the public internet.
+On the VPS, `ops/systemd/f1lab.service` starts Next with `pnpm start --hostname 127.0.0.1 --port 3000`, so only nginx can reach it. An older note here said that binding to `127.0.0.1` made `https://f1lab.ir/` return 500 through the next-intl `as-needed` rewrites. If that comes back, drop `--hostname 127.0.0.1` and rely on UFW to keep port 3000 closed. Deployment and VPS hardening notes are in [ops/README.md](ops/README.md).
+
+## Architecture
+
+```text
+src/
+  app/          routes (pages, layouts, API handlers). Read data only through src/server/queries.
+  components/   UI. Domain folders (driver, constructor, grid, race, circuit, playground, ...)
+                plus shared ones: career/ (driver + constructor profile frame), layout/, ui/,
+                entity/ (team logos, flags, links), media/, search/, motion/, seo/, wiki/.
+  lib/          code that runs on both server and browser: view-model types, URL builders,
+                formatting, search ranking, playground engine. Never imports src/server.
+  server/       server-only data layer
+    db/           Prisma client (one per process)
+    config/       zod-validated environment
+    repositories/ one class per area (DriverRepository, SeasonRepository, ...). The only code
+                  that talks to Prisma. Shared lookups live on the Repository base class.
+    services/     classes that turn repository records into view models. Repositories are
+                  passed in through the constructor, so tests can use fakes.
+    container.ts  composition root: builds every repository and service once.
+    queries/      the public data API: `"use cache"` functions with cache tags that call services.
+```
+
+ESLint enforces the boundaries: only `src/server/repositories` may import the database client, pages and components may only use `src/server/queries`, and `src/lib` may not import `src/server`.
+
+Tests run with `pnpm test` (Node's test runner on the TypeScript sources; `scripts/test/register-hooks.mjs` resolves the `@/` alias). Every `*.test.ts` under `src/` and `*.test.mjs` under `scripts/` is picked up automatically.
 
 ## Driver portraits
 

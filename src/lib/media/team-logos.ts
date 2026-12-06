@@ -1,4 +1,4 @@
-import licensedTeamLogos from "./licensed-team-logos.json";
+import licensedTeamLogos from "./licensed-team-logos.json" with { type: "json" };
 type LogoFormat = "svg" | "webp";
 
 type TeamLogoStyle = {
