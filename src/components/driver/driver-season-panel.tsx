@@ -57,8 +57,9 @@ export function DriverSeasonPanel({ view }: DriverSeasonPanelProps) {
       <h3 className="t-kicker mb-3">{t("teams")}</h3>
       {teams.length > 0 ? (
         <ul className="grid border-t border-line">
-          {teams.map((stint) => (
-            <li key={stint.team.id} className={listRowClass}>
+          {teams.map((stint, index) => (
+            // A driver can be entered for the same team by two entrants (Fangio, Maserati 1958).
+            <li key={`${stint.team.id}-${index}`} className={listRowClass}>
               <TeamLogo team={stint.team} />
               <div className="min-w-0 flex-1">
                 <p className="flex items-center gap-2 text-fg-1">

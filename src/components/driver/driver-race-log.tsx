@@ -25,8 +25,9 @@ type ResultRow = {
 function resultRows(races: DriverRaceResult[], sprints: DriverSprintResult[]): ResultRow[] {
   const sprintByRound = new Map(sprints.map((sprint) => [sprint.round, sprint]));
   const raceRounds = new Set(races.map((race) => race.round));
-  const rows: ResultRow[] = races.map((race) => ({
-    key: `race-${race.round}`,
+  // 1950s shared drives give one round several results, so the index keeps keys unique.
+  const rows: ResultRow[] = races.map((race, index) => ({
+    key: `race-${race.round}-${index}`,
     round: race.round,
     grandPrixName: race.grandPrixName,
     countryAlpha2: race.countryAlpha2,
