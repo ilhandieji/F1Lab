@@ -1,0 +1,15 @@
+---
+description: Next.js 16 App Router, caching, and route conventions for F1Lab
+globs: src/app/**/*.ts,src/app/**/*.tsx,src/components/**/*.ts,src/components/**/*.tsx,next.config.ts
+alwaysApply: false
+---
+
+# Next.js
+
+Routes live in `src/app`. Pages and layouts are Server Components unless they need state, effects, or browser APIs. Existing client boundaries are the season shell, navbar, and year navigation.
+
+- `params` and `searchParams` are promises. Await them, as `src/app/grid/[slug]/page.tsx` does with `PageProps<"/grid/[slug]">`. The season layout types `params` as `Promise<{ slug: string }>`.
+- Season URLs are `/grid/{year}` with `?tab=drivers|activity|constructors`. Invalid years call `notFound()`. There is no `error.tsx` or `not-found.tsx`; `src/app/grid/[slug]/loading.tsx` is the only loading UI.
+- Keep metadata in `generateMetadata` or the root `metadata` export.
+- `next.config.ts` sets `cacheComponents: true` and `partialPrefetching: true`. `getSeasonGrid` uses `"use cache"` and `cacheLife("hours")`. Keep new cached work inside that model. Do not add `runtime = "edge"` or removed flags such as `experimental.ppr`.
+- Before using an uncertain Next.js API, read the matching page in `node_modules/next/dist/docs/`. The installed package is Next.js 16.4.0. Do not copy obsolete examples or invent APIs.

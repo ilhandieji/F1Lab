@@ -1,0 +1,17 @@
+---
+description: Tailwind 4, shadcn, and F1Lab visual conventions
+globs: src/app/**/*.tsx,src/app/**/*.css,src/components/**/*.tsx,src/components/**/*.css,components.json
+alwaysApply: false
+---
+
+# Frontend
+
+Style with Tailwind CSS 4 utilities and the tokens in `src/app/globals.css`. shadcn is configured in `components.json` (`style: base-mira`, `rsc: true`, `rtl: true`, CSS variables, Lucide). Merge classes with `cn` from `@/lib/utils`. Reuse `src/components/ui/button.tsx` and the grid components before adding new ones.
+
+- The shell is dark: `bg-[#07080c]`, white type, and restrained `red-400` / `red-500` accents. Uppercase tracked labels are the existing voice. Fonts are Inter, Geist, and Geist Mono from the root layout.
+- Use the CSS variables already defined (`--primary`, `--muted`, radius). Do not add a new design system or extra CSS files.
+- The current UI is English and `lang="en"` without `dir`. When adding Persian copy, set `dir="rtl"` on that region, use logical properties (`ms`/`me`, `text-start`), and keep mixed Latin names readable. `components.json` already has `"rtl": true`.
+- Layouts must work on desktop and mobile. Existing grids collapse columns below `md`.
+- Use semantic elements, heading order, and visible focus. Provide a useful loading, empty, or error state when data can be missing. Constructor standings already render `emptyMessage`.
+- Team badges come from `public/assets/team*/` through `getTeamLogo`. The landing background is `public/ferrariBackground.webp`. Do not hotlink or invent missing assets.
+- Keep client state limited to navigation that already needs it. Season tab state belongs in the `tab` search param.
