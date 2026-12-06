@@ -60,3 +60,6 @@ qodana.yaml
 # generated: playground data and DuckDB-WASM bundles
 /public/playground-data/
 /public/duckdb/
+
+# local archives (logo source zips etc.)
+/zip/
