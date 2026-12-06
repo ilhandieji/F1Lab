@@ -3,7 +3,7 @@ import { pointsToNumber } from "@/lib/format/decimal";
 import type { CalendarRace, ProgressionSeries, SeasonCalendar } from "@/lib/grid/types";
 import { grandPrixDisplayName } from "@/lib/race/grand-prix-display";
 import type { RaceDriverRef } from "@/lib/race/types";
-import { getTeamLogo } from "@/lib/team-logos";
+import { getTeamLogo } from "@/lib/media/team-logos";
 import type { SeasonCalendarRecords, SeasonRepository } from "@/server/repositories/season.repository";
 
 /** Charts show at most this many drivers; categorical colour slots run out after eight. */

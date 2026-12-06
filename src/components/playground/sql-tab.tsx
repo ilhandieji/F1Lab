@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
-import { focusRing } from "@/components/chrome/focus";
+import { focusRing } from "@/components/ui/focus";
 import { runQuery, toCsv, type PlaygroundManifest, type QueryResult } from "@/lib/playground/duckdb";
 import { SAMPLE_QUERIES } from "@/lib/playground/sample-queries";
 import { CodeEditor } from "./code-editor";

@@ -2,9 +2,9 @@
 
 import { useTranslations } from "next-intl";
 import { GRID_TABS, type GridTabId } from "@/lib/grid/types";
-import { ArchiveBreadcrumb } from "@/components/chrome/archive-breadcrumb";
-import { ArchiveHeader } from "@/components/chrome/archive-header";
-import { UnderlineTabs } from "@/components/chrome/underline-tabs";
+import { ArchiveBreadcrumb } from "@/components/layout/archive-breadcrumb";
+import { ArchiveHeader } from "@/components/layout/archive-header";
+import { UnderlineTabs } from "@/components/ui/underline-tabs";
 import { YearNavigation } from "./year-navigation";
 
 type SeasonNavbarProps = {

@@ -2,8 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
-import { CHART_GRID_LINE, CHART_TEXT, EChart, SERIES_COLORS, baseTooltip } from "@/components/charts/echart";
-import { focusRing } from "@/components/chrome/focus";
+import { CHART_GRID_LINE, CHART_TEXT, EChart, SERIES_COLORS, baseTooltip } from "@/components/ui/echart";
+import { focusRing } from "@/components/ui/focus";
 import type { NeutralisationPeriod } from "@/lib/race/neutralisation";
 import type { LapSeries, RaceLapData } from "@/lib/race/types";
 

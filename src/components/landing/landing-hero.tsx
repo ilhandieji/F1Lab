@@ -1,8 +1,8 @@
 import { getTranslations } from "next-intl/server";
 import { connection } from "next/server";
-import { ArchiveHeader } from "@/components/chrome/archive-header";
-import { focusRing } from "@/components/chrome/focus";
-import { CinemaStill } from "@/components/cinema/still";
+import { ArchiveHeader } from "@/components/layout/archive-header";
+import { focusRing } from "@/components/ui/focus";
+import { CinemaStill } from "@/components/media/still";
 import { CountUp } from "@/components/motion/count-up";
 import { TitleReveal } from "@/components/motion/title-reveal";
 import { Link } from "@/i18n/navigation";
@@ -13,7 +13,7 @@ import { FEATURED_DRIVER_ID } from "@/lib/driver/constants";
 import { driverHref } from "@/lib/driver/routes";
 import { FEATURED_SEASON } from "@/lib/grid/seasons";
 import { getLandingData } from "@/server/queries/archive";
-import { archiveMaxWidthClass } from "@/lib/layout";
+import { archiveMaxWidthClass } from "@/components/ui/layout-classes";
 import { DecadeReel } from "./decade-reel";
 
 const paths = [

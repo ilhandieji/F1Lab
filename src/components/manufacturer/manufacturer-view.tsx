@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
-import { DataTable, type DataColumn } from "@/components/archive/data-table";
-import { Mono, TeamCell } from "@/components/archive/entity-cells";
-import { Panel } from "@/components/archive/panel";
+import { DataTable, type DataColumn } from "@/components/ui/data-table";
+import { Mono, TeamCell } from "@/components/entity/entity-cells";
+import { Panel } from "@/components/ui/panel";
 import { Link } from "@/i18n/navigation";
 import { seasonHref } from "@/lib/grid/seasons";
 import type { ManufacturerProfile, ManufacturerSeason } from "@/lib/manufacturer/types";

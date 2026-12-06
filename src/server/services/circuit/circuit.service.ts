@@ -5,7 +5,7 @@ import type { TeamInfo } from "@/lib/grid/types";
 import { grandPrixDisplayName } from "@/lib/race/grand-prix-display";
 import type { RaceDriverRef } from "@/lib/race/types";
 import { MIN_SEARCH_QUERY_LENGTH, SEARCH_RESULT_LIMIT } from "@/lib/search/name-query";
-import { getTeamLogo } from "@/lib/team-logos";
+import { getTeamLogo } from "@/lib/media/team-logos";
 import type { CircuitDetailRecord, CircuitRepository } from "@/server/repositories/circuit.repository";
 
 /** A track outline needs at least this many points to draw. */

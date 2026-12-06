@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { useLayoutEffect, useRef, type MouseEvent } from "react";
-import { focusRing } from "@/components/chrome/focus";
+import { focusRing } from "@/components/ui/focus";
 
 export type ConstructorSeasonMark = {
   year: number;

@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
-import { CountryFlag } from "@/components/chrome/country-flag";
-import { focusRing } from "@/components/chrome/focus";
+import { CountryFlag } from "@/components/entity/country-flag";
+import { focusRing } from "@/components/ui/focus";
 import { Link } from "@/i18n/navigation";
 import { CIRCUITS_HREF, circuitHref } from "@/lib/circuit/routes";
 import type { CircuitSummary } from "@/lib/circuit/types";

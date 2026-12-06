@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
-import { ArchivePageShell } from "@/components/archive/archive-page-shell";
-import { Panel } from "@/components/archive/panel";
-import { SimpleNavbar } from "@/components/archive/simple-navbar";
+import { ArchivePageShell } from "@/components/layout/archive-page-shell";
+import { Panel } from "@/components/ui/panel";
+import { SimpleNavbar } from "@/components/layout/simple-navbar";
 import { Link } from "@/i18n/navigation";
-import { PageHero } from "@/components/cinema/page-hero";
+import { PageHero } from "@/components/media/page-hero";
 import { routing } from "@/i18n/routing";
 import { getStill } from "@/lib/cinema/stills";
 import { POINTS_PRESETS, type PresetId } from "@/lib/playground/points-engine";

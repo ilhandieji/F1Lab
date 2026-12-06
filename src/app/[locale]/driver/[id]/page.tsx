@@ -1,15 +1,14 @@
 import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { DriverSeasonContent } from "@/components/driver/driver-season-content";
-import { PageTopAnchor } from "@/components/chrome/page-top-anchor";
+import { DriverRaceLog } from "@/components/driver/driver-race-log";
+import { DriverSeasonPanel } from "@/components/driver/driver-season-panel";
+import { PageTopAnchor } from "@/components/layout/page-top-anchor";
 import { JsonLd } from "@/components/seo/json-ld";
 import { WikiSummary } from "@/components/wiki/wiki-summary";
 import { routing } from "@/i18n/routing";
-import { getDriverProfile } from "@/server/queries/driver";
-import { getDriverSeasonView } from "@/server/queries/driver";
-import { parseDriverSeasonParam, resolveDriverSeason } from "@/lib/driver/routes";
-import { isDriverTabId } from "@/lib/driver/types";
+import { getDriverProfile, getDriverSeasonView } from "@/server/queries/driver";
+import { parseCareerTab, parseSeasonParam, resolveCareerSeason } from "@/lib/routes/career";
 
 type DriverPageProps = {
   params: Promise<{ locale: string; id: string }>;
@@ -38,13 +37,8 @@ async function DriverPageContent({ params, searchParams }: DriverPageProps) {
   if (!profile) notFound();
 
   const resolvedSearchParams = await searchParams;
-  const season = resolveDriverSeason(
-    profile,
-    parseDriverSeasonParam(resolvedSearchParams.season),
-  );
-  const tabValue = resolvedSearchParams.tab;
-  const tabRaw = Array.isArray(tabValue) ? tabValue[0] : tabValue;
-  const activeTab = typeof tabRaw === "string" && isDriverTabId(tabRaw) ? tabRaw : "season";
+  const season = resolveCareerSeason(profile, parseSeasonParam(resolvedSearchParams.season));
+  const activeTab = parseCareerTab(resolvedSearchParams.tab);
 
   const view = await getDriverSeasonView(id, season);
 
@@ -64,7 +58,7 @@ async function DriverPageContent({ params, searchParams }: DriverPageProps) {
           jobTitle: "Racing driver",
         }}
       />
-      <DriverSeasonContent view={view} activeTab={activeTab} />
+      {activeTab === "races" ? <DriverRaceLog view={view} /> : <DriverSeasonPanel view={view} />}
       {activeTab === "season" ? <WikiSummary kind="driver" id={id} /> : null}
     </>
   );

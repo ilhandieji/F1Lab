@@ -1,6 +1,6 @@
 import "server-only";
 import type { TeamInfo } from "@/lib/grid/types";
-import { getTeamLogo } from "@/lib/team-logos";
+import { getTeamLogo } from "@/lib/media/team-logos";
 import type { SeasonRecords } from "@/server/repositories/season.repository";
 
 type ConstructorRef = {

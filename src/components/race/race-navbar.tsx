@@ -2,10 +2,10 @@
 
 import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
-import { ArchiveBreadcrumb } from "@/components/chrome/archive-breadcrumb";
-import { ArchiveHeader } from "@/components/chrome/archive-header";
-import { focusRing } from "@/components/chrome/focus";
-import { UnderlineTabs } from "@/components/chrome/underline-tabs";
+import { ArchiveBreadcrumb } from "@/components/layout/archive-breadcrumb";
+import { ArchiveHeader } from "@/components/layout/archive-header";
+import { focusRing } from "@/components/ui/focus";
+import { UnderlineTabs } from "@/components/ui/underline-tabs";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { seasonHref } from "@/lib/grid/seasons";
 import { raceHref } from "@/lib/race/routes";

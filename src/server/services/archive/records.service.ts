@@ -9,7 +9,7 @@ import {
   type AllTimeRecords,
   type ConstructorRecordKey,
 } from "@/lib/records/types";
-import { getTeamLogo } from "@/lib/team-logos";
+import { getTeamLogo } from "@/lib/media/team-logos";
 import type { RecordsRepository } from "@/server/repositories/records.repository";
 
 /** Entries per leaderboard. */

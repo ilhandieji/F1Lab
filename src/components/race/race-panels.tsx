@@ -1,8 +1,8 @@
 import { useTranslations } from "next-intl";
-import { ResultMarks } from "@/components/chrome/result-marks";
-import { DataTable, type DataColumn } from "@/components/archive/data-table";
-import { DriverCell, Mono, TeamCell } from "@/components/archive/entity-cells";
-import { Panel } from "@/components/archive/panel";
+import { ResultMarks } from "@/components/entity/result-marks";
+import { DataTable, type DataColumn } from "@/components/ui/data-table";
+import { DriverCell, Mono, TeamCell } from "@/components/entity/entity-cells";
+import { Panel } from "@/components/ui/panel";
 import type { RaceLapData } from "@/lib/race/types";
 import { RaceLapCharts } from "./race-lap-charts";
 import { RaceStrategy } from "./race-strategy";

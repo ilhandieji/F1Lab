@@ -114,16 +114,6 @@ export type DriverSeasonView = {
   sprints: DriverSprintResult[];
 };
 
-export const DRIVER_TABS = [
-  { id: "season" },
-  { id: "races" },
-] as const;
-
-export type DriverTabId = (typeof DRIVER_TABS)[number]["id"];
-
-export function isDriverTabId(value: string | null | undefined): value is DriverTabId {
-  return DRIVER_TABS.some((tab) => tab.id === value);
-}
 
 export type DriverSearchHit = {
   id: string;

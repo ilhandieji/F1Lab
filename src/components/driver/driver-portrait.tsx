@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { ImageZoom } from "@/components/chrome/image-zoom";
-import { useRetryingImage } from "@/components/chrome/use-retrying-image";
+import { ImageZoom } from "@/components/ui/image-zoom";
+import { useRetryingImage } from "@/components/ui/use-retrying-image";
 import { portraitRecordUrl, selectDriverPortrait } from "@/lib/driver/driver-photos";
 import { commonsThumbUrl, isCommonsUrl } from "@/lib/media/media-url";
 import type { DriverProfile } from "@/lib/driver/types";

@@ -1,8 +1,8 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { CountryFlag } from "@/components/chrome/country-flag";
-import { listRowClass } from "@/components/archive/list-row";
-import { SectionHeading } from "@/components/archive/section-heading";
+import { CountryFlag } from "@/components/entity/country-flag";
+import { listRowClass } from "@/components/ui/list-row";
+import { SectionHeading } from "@/components/ui/section-heading";
 import { DriverAvatar } from "@/components/driver/driver-avatar";
 import { driverHref } from "@/lib/driver/routes";
 import type { DriverFamilyLink } from "@/lib/driver/types";

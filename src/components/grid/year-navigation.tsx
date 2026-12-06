@@ -4,7 +4,7 @@ import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { Link, useRouter } from "@/i18n/navigation";
-import { focusRing } from "@/components/chrome/focus";
+import { focusRing } from "@/components/ui/focus";
 import { allSeasonsDescending, FIRST_SEASON, LAST_SEASON } from "@/lib/grid/seasons";
 
 type YearNavigationProps = {

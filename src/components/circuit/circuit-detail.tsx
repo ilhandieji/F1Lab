@@ -1,8 +1,8 @@
 import { useTranslations } from "next-intl";
-import { DataTable, type DataColumn } from "@/components/archive/data-table";
-import { DriverCell, Mono, TeamCell } from "@/components/archive/entity-cells";
-import { Panel } from "@/components/archive/panel";
-import { GrandPrixName } from "@/components/chrome/grand-prix-name";
+import { DataTable, type DataColumn } from "@/components/ui/data-table";
+import { DriverCell, Mono, TeamCell } from "@/components/entity/entity-cells";
+import { Panel } from "@/components/ui/panel";
+import { GrandPrixName } from "@/components/entity/grand-prix-name";
 import type { CircuitLayout, CircuitLeader, CircuitProfile, CircuitRaceRow } from "@/lib/circuit/types";
 import type { TeamInfo } from "@/lib/grid/types";
 import { raceHref } from "@/lib/race/routes";

@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
-import { DriverCell, TeamCell } from "@/components/archive/entity-cells";
-import { Panel } from "@/components/archive/panel";
+import { DriverCell, TeamCell } from "@/components/entity/entity-cells";
+import { Panel } from "@/components/ui/panel";
 import { Link } from "@/i18n/navigation";
 import { raceHref } from "@/lib/race/routes";
 import { CONSTRUCTOR_RECORD_KEYS, DRIVER_RECORD_KEYS, type AllTimeRecords, type LeaderEntry, type WinnerRecord } from "@/lib/records/types";

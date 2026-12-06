@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
-import { SectionHeading } from "@/components/archive/section-heading";
-import { StatStrip, type StatItem } from "@/components/archive/stat-strip";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { StatStrip, type StatItem } from "@/components/ui/stat-strip";
 import type { ConstructorCareerTotals } from "@/lib/constructor/types";
 
 const STAT_ITEMS = [

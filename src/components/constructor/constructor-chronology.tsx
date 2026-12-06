@@ -1,11 +1,11 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { CountryFlag } from "@/components/chrome/country-flag";
-import { listRowClass } from "@/components/archive/list-row";
-import { SectionHeading } from "@/components/archive/section-heading";
-import { TeamLogo } from "@/components/grid/team-logo";
+import { CountryFlag } from "@/components/entity/country-flag";
+import { listRowClass } from "@/components/ui/list-row";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { TeamLogo } from "@/components/entity/team-logo";
 import { constructorHref } from "@/lib/constructor/routes";
-import { getTeamLogo } from "@/lib/team-logos";
+import { getTeamLogo } from "@/lib/media/team-logos";
 import type { ConstructorChronologyLink } from "@/lib/constructor/types";
 
 type ConstructorChronologyProps = {

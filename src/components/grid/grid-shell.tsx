@@ -13,7 +13,7 @@ import { useSearchParams } from "next/navigation";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { adjacentSeasons, seasonHref } from "@/lib/grid/seasons";
 import { isGridTabId, type GridTabId } from "@/lib/grid/types";
-import { CinemaStill } from "@/components/cinema/still";
+import { CinemaStill } from "@/components/media/still";
 import { TitleReveal } from "@/components/motion/title-reveal";
 import type { TeamBackdrop } from "@/lib/media/types";
 import { decadeStill } from "@/lib/cinema/stills";

@@ -1,7 +1,7 @@
 import { Link } from "@/i18n/navigation";
-import { CountryFlag } from "@/components/chrome/country-flag";
+import { CountryFlag } from "@/components/entity/country-flag";
 import { DriverAvatar } from "@/components/driver/driver-avatar";
-import { focusRing } from "@/components/chrome/focus";
+import { focusRing } from "@/components/ui/focus";
 import { driverHref } from "@/lib/driver/routes";
 import type { ActivityDriverRef } from "@/lib/grid/types";
 

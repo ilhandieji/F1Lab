@@ -14,7 +14,7 @@ import type {
   SessionKind,
   TimedRow,
 } from "@/lib/race/types";
-import { getTeamLogo } from "@/lib/team-logos";
+import { getTeamLogo } from "@/lib/media/team-logos";
 import type { RaceRepository, RaceWeekendRecords } from "@/server/repositories/race.repository";
 
 type DataRow = RaceWeekendRecords["rows"][number];

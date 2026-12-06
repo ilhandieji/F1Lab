@@ -1,5 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { SectionHeading } from "@/components/archive/section-heading";
+import { SectionHeading } from "@/components/ui/section-heading";
 import type { WikiEntityKind } from "@/lib/wiki/types";
 import { getEntityWiki } from "@/server/queries/media";
 import { wikipediaUrl } from "@/lib/wiki/wikipedia-url";

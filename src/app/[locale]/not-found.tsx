@@ -1,4 +1,4 @@
-import { ArchiveHeader } from "@/components/chrome/archive-header";
+import { ArchiveHeader } from "@/components/layout/archive-header";
 import { Link } from "@/i18n/navigation";
 import { getTranslations } from "next-intl/server";
 

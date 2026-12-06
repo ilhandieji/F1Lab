@@ -1,12 +1,15 @@
 "use client";
 
 import { Suspense, type ReactNode } from "react";
-import { useSearchParams } from "next/navigation";
-import { parseDriverSeasonParam, resolveDriverSeason } from "@/lib/driver/routes";
+import { CareerNavbar } from "@/components/career/career-navbar";
+import { CareerProfileShell } from "@/components/career/career-profile-shell";
+import { useCareerSearchState } from "@/components/career/use-year-navigation";
+import { DriverProfileFocusBar } from "@/components/career/profile-focus-bar";
 import type { DriverProfile } from "@/lib/driver/types";
-import { isDriverTabId, type DriverTabId } from "@/lib/driver/types";
 import type { TeamBackdrop } from "@/lib/media/types";
-import { DriverProfileShell } from "./driver-profile-shell";
+import { DriverCareerStats } from "./driver-career-stats";
+import { DriverFamily } from "./driver-family";
+import { DriverHero } from "./driver-hero";
 
 type DriverProfileLayoutProps = {
   profile: DriverProfile;
@@ -14,26 +17,44 @@ type DriverProfileLayoutProps = {
   children: ReactNode;
 };
 
-function DriverProfileLayoutConnected({ profile, backdrops, children }: DriverProfileLayoutProps) {
-  const searchParams = useSearchParams();
-  const season = resolveDriverSeason(
-    profile,
-    parseDriverSeasonParam(searchParams.get("season") ?? undefined),
-  );
-  const tabParam = searchParams.get("tab");
-  const activeTab: DriverTabId = isDriverTabId(tabParam) ? tabParam : "season";
-
+function DriverProfileFrame({ profile, backdrops, children }: DriverProfileLayoutProps) {
+  const { season, activeTab } = useCareerSearchState(profile);
   return (
-    <DriverProfileShell profile={profile} season={season} activeTab={activeTab} backdrops={backdrops}>
+    <CareerProfileShell
+      entity="driver"
+      id={profile.id}
+      careerYears={profile.careerYears}
+      season={season}
+      activeTab={activeTab}
+      navbar={
+        <CareerNavbar
+          entity="driver"
+          id={profile.id}
+          careerYears={profile.careerYears}
+          season={season}
+          shortName={profile.abbreviation}
+          fullName={profile.fullName}
+        />
+      }
+      hero={<DriverHero profile={profile} season={season} backdrop={backdrops?.[season] ?? null} />}
+      overview={
+        <>
+          <DriverCareerStats totals={profile.careerTotals} />
+          <DriverFamily family={profile.family} season={season} />
+        </>
+      }
+      focusBar={<DriverProfileFocusBar profile={profile} season={season} />}
+    >
       {children}
-    </DriverProfileShell>
+    </CareerProfileShell>
   );
 }
 
-export function DriverProfileLayout({ profile, backdrops, children }: DriverProfileLayoutProps) {
+/** Client frame of a driver page: reads season and tab from the URL. */
+export function DriverProfileLayout(props: DriverProfileLayoutProps) {
   return (
     <Suspense fallback={<div className="min-h-screen bg-ink-1" aria-busy="true" />}>
-      <DriverProfileLayoutConnected profile={profile} backdrops={backdrops}>{children}</DriverProfileLayoutConnected>
+      <DriverProfileFrame {...props} />
     </Suspense>
   );
 }

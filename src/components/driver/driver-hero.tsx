@@ -1,11 +1,11 @@
 import { useTranslations } from "next-intl";
 import type { DriverProfile } from "@/lib/driver/types";
-import { NationalityFlags } from "@/components/chrome/country-flag";
+import { NationalityFlags } from "@/components/entity/country-flag";
 import { distinctFullName } from "@/lib/search/name-query";
-import { CinemaStill } from "@/components/cinema/still";
+import { CinemaStill } from "@/components/media/still";
 import { TitleReveal } from "@/components/motion/title-reveal";
 import type { TeamBackdrop } from "@/lib/media/types";
-import { archiveMaxWidthClass } from "@/lib/layout";
+import { archiveMaxWidthClass } from "@/components/ui/layout-classes";
 import { DriverPortrait } from "./driver-portrait";
 
 function formatLifeDates(

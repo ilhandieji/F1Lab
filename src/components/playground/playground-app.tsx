@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
-import { UnderlineTabs } from "@/components/chrome/underline-tabs";
+import { UnderlineTabs } from "@/components/ui/underline-tabs";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { getPlaygroundSession, type PlaygroundManifest } from "@/lib/playground/duckdb";
 import { CompareTab } from "./compare-tab";

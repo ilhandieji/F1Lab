@@ -1,12 +1,12 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { ChevronRight } from "lucide-react";
-import { focusRing } from "@/components/chrome/focus";
-import { GrandPrixName } from "@/components/chrome/grand-prix-name";
+import { focusRing } from "@/components/ui/focus";
+import { GrandPrixName } from "@/components/entity/grand-prix-name";
 import { driverHref } from "@/lib/driver/routes";
 import type { ActivityChangeKind, ActivityEvent } from "@/lib/grid/types";
 import { DriverNameList } from "./driver-name-link";
-import { TeamLogo } from "./team-logo";
+import { TeamLogo } from "@/components/entity/team-logo";
 
 const changeColor: Record<ActivityChangeKind, string> = {
   transfer: "text-caution",

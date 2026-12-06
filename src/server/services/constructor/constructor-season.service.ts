@@ -3,7 +3,7 @@ import type { ConstructorSeasonView } from "@/lib/constructor/types";
 import { pointsToNumber } from "@/lib/format/decimal";
 import { circuitCountry, grandPrixDisplayName } from "@/lib/race/grand-prix-display";
 import { isRetirement, racePointsToNumber } from "@/lib/race/result";
-import { getTeamLogo } from "@/lib/team-logos";
+import { getTeamLogo } from "@/lib/media/team-logos";
 import type { ConstructorRepository, ConstructorSeasonRecord } from "@/server/repositories/constructor.repository";
 import type { PortraitMap, PortraitRepository } from "@/server/repositories/portrait.repository";
 

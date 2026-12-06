@@ -1,8 +1,8 @@
 import { useTranslations } from "next-intl";
-import { SectionHeading } from "@/components/archive/section-heading";
+import { SectionHeading } from "@/components/ui/section-heading";
 import { Link } from "@/i18n/navigation";
-import { CountryFlag } from "@/components/chrome/country-flag";
-import { focusRing } from "@/components/chrome/focus";
+import { CountryFlag } from "@/components/entity/country-flag";
+import { focusRing } from "@/components/ui/focus";
 import { constructorHref } from "@/lib/constructor/routes";
 import { formatGroupedNumber } from "@/lib/format/number";
 import type {
@@ -10,7 +10,7 @@ import type {
   ConstructorStandingsEmptyCode,
   ConstructorStandingsNoteCode,
 } from "@/lib/grid/types";
-import { TeamLogo } from "./team-logo";
+import { TeamLogo } from "@/components/entity/team-logo";
 
 type ConstructorStandingsProps = {
   year: number;

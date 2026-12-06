@@ -156,16 +156,6 @@ export type ConstructorSeasonView = {
   races: ConstructorRaceResult[];
 };
 
-export const CONSTRUCTOR_TABS = [
-  { id: "season" },
-  { id: "races" },
-] as const;
-
-export type ConstructorTabId = (typeof CONSTRUCTOR_TABS)[number]["id"];
-
-export function isConstructorTabId(value: string | null | undefined): value is ConstructorTabId {
-  return CONSTRUCTOR_TABS.some((tab) => tab.id === value);
-}
 
 export type ConstructorSearchHit = {
   id: string;

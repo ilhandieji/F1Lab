@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
-import { CHART_GRID_LINE, CHART_TEXT, EChart, SERIES_COLORS, baseTooltip } from "@/components/charts/echart";
+import { CHART_GRID_LINE, CHART_TEXT, EChart, SERIES_COLORS, baseTooltip } from "@/components/ui/echart";
 import { buildTrace, deltaSeries, pickLap, type CarSample, type TracePoint } from "@/lib/playground/telemetry";
 import { buttonClass } from "./sql-tab";
 import { useDuckQuery } from "./use-duck-query";

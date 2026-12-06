@@ -1,10 +1,10 @@
 import { useTranslations } from "next-intl";
-import { CountryFlag } from "@/components/chrome/country-flag";
-import { listRowClass } from "@/components/archive/list-row";
-import { SectionHeading } from "@/components/archive/section-heading";
-import { StatStrip } from "@/components/archive/stat-strip";
-import { TeamLogo } from "@/components/grid/team-logo";
-import { TeamNameLink } from "@/components/grid/team-name-link";
+import { CountryFlag } from "@/components/entity/country-flag";
+import { listRowClass } from "@/components/ui/list-row";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { StatStrip } from "@/components/ui/stat-strip";
+import { TeamLogo } from "@/components/entity/team-logo";
+import { TeamNameLink } from "@/components/entity/team-name-link";
 import type { DriverSeasonView } from "@/lib/driver/types";
 
 type DriverSeasonPanelProps = {

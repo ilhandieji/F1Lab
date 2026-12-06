@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { ImageZoom } from "@/components/chrome/image-zoom";
-import { useRetryingImage } from "@/components/chrome/use-retrying-image";
+import { ImageZoom } from "@/components/ui/image-zoom";
+import { useRetryingImage } from "@/components/ui/use-retrying-image";
 import { useState } from "react";
 import { commonsThumbUrl, isCommonsUrl } from "@/lib/media/media-url";
 import {

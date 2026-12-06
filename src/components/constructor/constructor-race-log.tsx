@@ -1,10 +1,10 @@
 import { useTranslations } from "next-intl";
-import { SectionHeading } from "@/components/archive/section-heading";
+import { SectionHeading } from "@/components/ui/section-heading";
 import { Link } from "@/i18n/navigation";
-import { CountryFlag } from "@/components/chrome/country-flag";
-import { GrandPrixName } from "@/components/chrome/grand-prix-name";
+import { CountryFlag } from "@/components/entity/country-flag";
+import { GrandPrixName } from "@/components/entity/grand-prix-name";
 import { raceHref } from "@/lib/race/routes";
-import { ResultMarks } from "@/components/chrome/result-marks";
+import { ResultMarks } from "@/components/entity/result-marks";
 import { DriverAvatar } from "@/components/driver/driver-avatar";
 import { driverHref } from "@/lib/driver/routes";
 import type { ConstructorSeasonView } from "@/lib/constructor/types";

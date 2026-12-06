@@ -1,10 +1,10 @@
 import { useTranslations } from "next-intl";
-import { CountryFlag } from "@/components/chrome/country-flag";
-import { CinemaStill } from "@/components/cinema/still";
-import { TeamLogo } from "@/components/grid/team-logo";
+import { CountryFlag } from "@/components/entity/country-flag";
+import { CinemaStill } from "@/components/media/still";
+import { TeamLogo } from "@/components/entity/team-logo";
 import { TitleReveal } from "@/components/motion/title-reveal";
-import { archiveMaxWidthClass } from "@/lib/layout";
-import { getTeamLogo } from "@/lib/team-logos";
+import { archiveMaxWidthClass } from "@/components/ui/layout-classes";
+import { getTeamLogo } from "@/lib/media/team-logos";
 import type { ConstructorProfile } from "@/lib/constructor/types";
 
 /** The team's own openly licensed photo, used instead of the decade still when there is one. */

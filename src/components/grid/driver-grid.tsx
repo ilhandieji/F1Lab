@@ -1,12 +1,12 @@
 import { useTranslations } from "next-intl";
-import { SectionHeading } from "@/components/archive/section-heading";
-import { CountryFlag } from "@/components/chrome/country-flag";
-import { focusRing } from "@/components/chrome/focus";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { CountryFlag } from "@/components/entity/country-flag";
+import { focusRing } from "@/components/ui/focus";
 import { DriverAvatar } from "@/components/driver/driver-avatar";
 import { Link } from "@/i18n/navigation";
 import { driverHref } from "@/lib/driver/routes";
 import type { GridDriver } from "@/lib/grid/types";
-import { TeamLogo } from "./team-logo";
+import { TeamLogo } from "@/components/entity/team-logo";
 
 type DriverGridProps = {
   year: number;

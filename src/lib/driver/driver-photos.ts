@@ -1,3 +1,5 @@
+import { mediaObjectUrl } from "../media/public-url.ts";
+
 /**
  * Public driver portraits are stored by F1DB `driver.id`.
  * `objectKey` is the object-storage key, for example `drivers/max-verstappen/2026/portrait.webp`.
@@ -60,10 +62,7 @@ export function portraitRecordUrl(record: DriverPortraitRecord | null): string |
 }
 
 export function driverPortraitUrl(objectKey: string | null | undefined): string | null {
-  const base = process.env.NEXT_PUBLIC_DRIVER_IMAGE_BASE_URL?.trim().replace(/\/+$/, "");
-  const key = objectKey?.trim().replace(/^\/+/, "");
-  if (!base || !key) return null;
-  return `${base}/${key}`;
+  return mediaObjectUrl(objectKey);
 }
 
 export function resolveDriverPortraitUrl(

@@ -1,9 +1,9 @@
 import { useTranslations } from "next-intl";
-import { SectionHeading } from "@/components/archive/section-heading";
-import { GrandPrixName } from "@/components/chrome/grand-prix-name";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { GrandPrixName } from "@/components/entity/grand-prix-name";
 import { raceHref } from "@/lib/race/routes";
-import { ResultMarks } from "@/components/chrome/result-marks";
-import { TeamLogo } from "@/components/grid/team-logo";
+import { ResultMarks } from "@/components/entity/result-marks";
+import { TeamLogo } from "@/components/entity/team-logo";
 import type { DriverRaceResult, DriverSeasonView, DriverSprintResult } from "@/lib/driver/types";
 import type { TeamInfo } from "@/lib/grid/types";
 

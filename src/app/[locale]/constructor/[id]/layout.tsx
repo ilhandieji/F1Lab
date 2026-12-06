@@ -1,10 +1,10 @@
 import { Suspense, type ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { ConstructorProfileLayout } from "@/components/constructor/constructor-profile-layout";
-import { ConstructorProfileSkeleton } from "@/components/constructor/constructor-profile-skeleton";
+import { CareerProfileSkeleton } from "@/components/career/career-skeletons";
 import { getConstructorProfile } from "@/server/queries/constructor";
 import { getTeamBackdrop } from "@/server/queries/media";
-import { getTeamLogo } from "@/lib/team-logos";
+import { seasonLogoMarks } from "@/lib/media/team-logos";
 
 type ConstructorLayoutProps = {
   children: ReactNode;
@@ -13,7 +13,7 @@ type ConstructorLayoutProps = {
 
 export default function ConstructorLayout({ children, params }: ConstructorLayoutProps) {
   return (
-    <Suspense fallback={<ConstructorProfileSkeleton />}>
+    <Suspense fallback={<CareerProfileSkeleton label="loadingTeam" rows={4} />}>
       <ConstructorLayoutContent params={params}>{children}</ConstructorLayoutContent>
     </Suspense>
   );
@@ -25,14 +25,7 @@ async function ConstructorLayoutContent({ children, params }: ConstructorLayoutP
   if (!profile) notFound();
   const backdrop = photo ? { src: photo.src, credit: photo.credit, pageUrl: photo.pageUrl, alt: profile.fullName } : null;
 
-  const seasonMarks = profile.careerYears.map((year) => {
-    const logo = getTeamLogo(profile.id, year);
-    return {
-      year,
-      logoPath: logo?.src ?? null,
-      lightLogo: logo?.light ?? false,
-    };
-  });
+  const seasonMarks = seasonLogoMarks(profile.id, profile.careerYears);
 
   return (
     <ConstructorProfileLayout profile={profile} seasonMarks={seasonMarks} backdrop={backdrop}>

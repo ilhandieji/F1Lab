@@ -1,7 +1,7 @@
 import "server-only";
 import { pointsToNumber } from "@/lib/format/decimal";
 import type { ManufacturerKind, ManufacturerProfile } from "@/lib/manufacturer/types";
-import { getTeamLogo } from "@/lib/team-logos";
+import { getTeamLogo } from "@/lib/media/team-logos";
 import type { ManufacturerRepository } from "@/server/repositories/manufacturer.repository";
 
 /** Engine and tyre manufacturer pages. */

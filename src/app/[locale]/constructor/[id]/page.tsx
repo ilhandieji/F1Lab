@@ -1,17 +1,13 @@
 import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { ConstructorSeasonContent } from "@/components/constructor/constructor-season-content";
-import { PageTopAnchor } from "@/components/chrome/page-top-anchor";
+import { ConstructorRaceLog } from "@/components/constructor/constructor-race-log";
+import { ConstructorSeasonPanel } from "@/components/constructor/constructor-season-panel";
+import { PageTopAnchor } from "@/components/layout/page-top-anchor";
 import { WikiSummary } from "@/components/wiki/wiki-summary";
 import { routing } from "@/i18n/routing";
-import { getConstructorProfile } from "@/server/queries/constructor";
-import { getConstructorSeasonView } from "@/server/queries/constructor";
-import {
-  parseConstructorSeasonParam,
-  resolveConstructorSeason,
-} from "@/lib/constructor/routes";
-import { isConstructorTabId } from "@/lib/constructor/types";
+import { getConstructorProfile, getConstructorSeasonView } from "@/server/queries/constructor";
+import { parseCareerTab, parseSeasonParam, resolveCareerSeason } from "@/lib/routes/career";
 
 type ConstructorPageProps = {
   params: Promise<{ locale: string; id: string }>;
@@ -40,20 +36,15 @@ async function ConstructorPageContent({ params, searchParams }: ConstructorPageP
   if (!profile) notFound();
 
   const resolvedSearchParams = await searchParams;
-  const season = resolveConstructorSeason(
-    profile,
-    parseConstructorSeasonParam(resolvedSearchParams.season),
-  );
-  const tabValue = resolvedSearchParams.tab;
-  const tabRaw = Array.isArray(tabValue) ? tabValue[0] : tabValue;
-  const activeTab = typeof tabRaw === "string" && isConstructorTabId(tabRaw) ? tabRaw : "season";
+  const season = resolveCareerSeason(profile, parseSeasonParam(resolvedSearchParams.season));
+  const activeTab = parseCareerTab(resolvedSearchParams.tab);
 
   const view = await getConstructorSeasonView(id, season, profile.name);
 
   return (
     <>
       <PageTopAnchor />
-      <ConstructorSeasonContent view={view} activeTab={activeTab} />
+      {activeTab === "races" ? <ConstructorRaceLog view={view} /> : <ConstructorSeasonPanel view={view} />}
       {activeTab === "season" ? <WikiSummary kind="constructor" id={id} /> : null}
     </>
   );

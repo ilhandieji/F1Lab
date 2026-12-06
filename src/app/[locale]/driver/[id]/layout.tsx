@@ -1,7 +1,7 @@
 import { Suspense, type ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { DriverProfileLayout } from "@/components/driver/driver-profile-layout";
-import { DriverProfileSkeleton } from "@/components/driver/driver-profile-skeleton";
+import { CareerProfileSkeleton } from "@/components/career/career-skeletons";
 import { getDriverSeasonBackdrops } from "@/server/queries/media";
 import { getDriverProfile } from "@/server/queries/driver";
 
@@ -12,7 +12,7 @@ type DriverLayoutProps = {
 
 export default function DriverLayout({ children, params }: DriverLayoutProps) {
   return (
-    <Suspense fallback={<DriverProfileSkeleton />}>
+    <Suspense fallback={<CareerProfileSkeleton label="loadingDriver" rows={2} />}>
       <DriverLayoutContent params={params}>{children}</DriverLayoutContent>
     </Suspense>
   );

@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { focusRing } from "@/components/chrome/focus";
+import { focusRing } from "@/components/ui/focus";
 import { Link } from "@/i18n/navigation";
 import { decadeStill } from "@/lib/cinema/stills";
 import { driverHref } from "@/lib/driver/routes";

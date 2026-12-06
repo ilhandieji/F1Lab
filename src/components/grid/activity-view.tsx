@@ -1,12 +1,12 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { CountryFlag } from "@/components/chrome/country-flag";
-import { focusRing } from "@/components/chrome/focus";
+import { CountryFlag } from "@/components/entity/country-flag";
+import { focusRing } from "@/components/ui/focus";
 import { DriverAvatar } from "@/components/driver/driver-avatar";
 import { driverHref } from "@/lib/driver/routes";
 import type { SeasonActivity, TeamInfo } from "@/lib/grid/types";
 import { ActivityTimeline } from "./activity-timeline";
-import { TeamLogo } from "./team-logo";
+import { TeamLogo } from "@/components/entity/team-logo";
 
 function SectionHeading({
   kicker,
