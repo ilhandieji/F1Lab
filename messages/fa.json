@@ -106,15 +106,11 @@
   "Search": {
     "label": "جستجوی راننده و تیم",
     "placeholderNav": "راننده یا تیم را جستجو کن…",
-    "placeholderHero": "یک راننده یا تیم پیدا کن…",
     "searching": "در حال جستجو…",
     "drivers": "راننده‌ها",
     "teams": "تیم‌ها",
     "noDrivers": "راننده‌ای نیست",
     "noTeams": "تیمی نیست",
-    "driverSearchLabel": "جستجوی راننده",
-    "driverSearchPlaceholder": "راننده را با نام جستجو کن…",
-    "noDriversFound": "راننده‌ای پیدا نشد.",
     "titles": "{count}× {code}",
     "circuits": "پیست‌ها"
   },

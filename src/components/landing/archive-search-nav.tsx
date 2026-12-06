@@ -15,7 +15,7 @@ function SearchNavSkeleton() {
 export function ArchiveSearchNav() {
   return (
     <Suspense fallback={<SearchNavSkeleton />}>
-      <ArchiveSearchField variant="nav" inputId="archive-search-nav" />
+      <ArchiveSearchField inputId="archive-search-nav" />
     </Suspense>
   );
 }

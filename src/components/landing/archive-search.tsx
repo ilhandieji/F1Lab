@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { constructorHref } from "@/lib/constructor/routes";
@@ -19,24 +19,12 @@ type ArchiveHit =
   | { kind: "constructor"; hit: ConstructorSearchHit }
   | { kind: "circuit"; hit: CircuitSearchHit };
 
-function SearchFieldSkeleton() {
-  return (
-    <div
-      className="mt-8 h-[3.25rem] max-w-xl rounded-2xl border border-line-strong bg-ink-3"
-      aria-hidden="true"
-    />
-  );
-}
-
 type ArchiveSearchFieldProps = {
-  variant?: "hero" | "nav";
   inputId?: string;
 };
 
-export function ArchiveSearchField({
-  variant = "hero",
-  inputId = "archive-search",
-}: ArchiveSearchFieldProps) {
+/** Site-wide search combobox shown in the archive header. */
+export function ArchiveSearchField({ inputId = "archive-search" }: ArchiveSearchFieldProps) {
   const t = useTranslations("Search");
   const router = useRouter();
   const [query, setQuery] = useState("");
@@ -256,12 +244,10 @@ export function ArchiveSearchField({
     );
   };
 
-  const isNav = variant === "nav";
-
   return (
     <div
       ref={wrapperRef}
-      className={`relative w-full ${isNav ? "z-50 max-w-none" : "mt-8 max-w-xl"}`}
+      className="relative z-50 w-full max-w-none"
     >
       <label htmlFor={inputId} className="sr-only">
         {t("label")}
@@ -270,13 +256,9 @@ export function ArchiveSearchField({
         id={inputId}
         type="search"
         value={query}
-        placeholder={isNav ? t("placeholderNav") : t("placeholderHero")}
+        placeholder={t("placeholderNav")}
         autoComplete="off"
-        className={`w-full border border-line bg-ink-2 text-fg-1 placeholder:text-fg-3 outline-none ring-signal/30 transition-colors duration-150 hover:border-line-strong focus:border-signal/60 focus:ring-2 ${
-          isNav
-            ? "h-9 rounded-[10px] px-3 text-sm"
-            : "h-12 rounded-xl px-4 text-base"
-        }`}
+        className="w-full border border-line bg-ink-2 text-fg-1 placeholder:text-fg-3 outline-none ring-signal/30 transition-colors duration-150 hover:border-line-strong focus:border-signal/60 focus:ring-2 h-9 rounded-[10px] px-3 text-sm"
         onChange={(event) => onChange(event.target.value)}
         onInput={(event) => onChange(event.currentTarget.value)}
         onFocus={() => {
@@ -296,9 +278,7 @@ export function ArchiveSearchField({
         <div
           id="archive-search-listbox"
           role="listbox"
-          className={`absolute z-50 mt-2 w-[min(40rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-line bg-ink-2 shadow-xl ${
-            isNav ? "end-0" : "start-0"
-          }`}
+          className="absolute end-0 z-50 mt-2 w-[min(40rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-line bg-ink-2 shadow-xl"
         >
           {loading ? (
             <p className="px-3 py-2 text-sm text-fg-3">{t("searching")}</p>
@@ -343,13 +323,5 @@ export function ArchiveSearchField({
         </div>
       ) : null}
     </div>
-  );
-}
-
-export function ArchiveSearch() {
-  return (
-    <Suspense fallback={<SearchFieldSkeleton />}>
-      <ArchiveSearchField variant="hero" />
-    </Suspense>
   );
 }

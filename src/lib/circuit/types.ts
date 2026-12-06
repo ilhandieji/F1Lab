@@ -1,8 +1,6 @@
 import type { TeamInfo } from "@/lib/grid/types";
 import type { RaceDriverRef } from "@/lib/race/types";
 
-export type CircuitType = "RACE" | "ROAD" | "STREET";
-
 export type CircuitSummary = {
   id: string;
   name: string;

@@ -106,15 +106,11 @@
   "Search": {
     "label": "Search drivers and teams",
     "placeholderNav": "Search drivers or teams…",
-    "placeholderHero": "Find a driver or team…",
     "searching": "Searching…",
     "drivers": "Drivers",
     "teams": "Teams",
     "noDrivers": "No drivers",
     "noTeams": "No teams",
-    "driverSearchLabel": "Search drivers",
-    "driverSearchPlaceholder": "Search drivers by name…",
-    "noDriversFound": "No drivers found.",
     "titles": "{count}× {code}",
     "circuits": "Circuits"
   },

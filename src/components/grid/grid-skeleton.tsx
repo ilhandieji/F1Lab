@@ -185,8 +185,3 @@ export function GridContentSkeleton() {
     </Suspense>
   );
 }
-
-/** @deprecated Use GridContentSkeleton — kept for existing imports */
-export function GridSkeleton() {
-  return <GridContentSkeleton />;
-}

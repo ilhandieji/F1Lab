@@ -91,6 +91,7 @@ export const teamLogoPaths = defineTeamLogoPaths({
   williams: { folderName: "teamWiliams", light: true },
   "kick-sauber": {},
   rb: { light: true },
+  // AlphaTauri and Racing Bulls (RB) share the same logo file.
   alphatauri: { folderName: "teamRb", light: true },
   "alfa-romeo": {},
   "racing-point": {},

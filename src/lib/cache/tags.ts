@@ -14,8 +14,6 @@ export const CACHE_TAGS = {
   wiki: "wiki",
 } as const;
 
-export type CacheTag = (typeof CACHE_TAGS)[keyof typeof CACHE_TAGS];
-
 export const entityTag = {
   driver: (id: string) => `driver:${id}`,
   constructor: (id: string) => `constructor:${id}`,

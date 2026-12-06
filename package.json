@@ -10,6 +10,8 @@
     "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test src/i18n/locale-href.test.ts src/lib/driver/driver-photos.test.ts src/lib/search/name-query.test.ts src/lib/records/age.test.ts src/lib/cache/tags.test.ts src/lib/race/types.test.ts scripts/lib/lib.test.mjs scripts/f1db-update.test.mjs src/lib/race/neutralisation.test.ts scripts/ingest/openf1-lib.test.mjs scripts/ingest/weather-lib.test.mjs scripts/ingest/wiki-lib.test.mjs scripts/media/commons-lib.test.mjs src/lib/playground/points-engine.test.ts src/lib/playground/telemetry.test.ts src/lib/media/media-url.test.ts",
     "portraits:sync": "node scripts/sync-driver-portraits.mjs",
     "portraits:sync:dry-run": "node scripts/sync-driver-portraits.mjs --dry-run",
+    "portraits:defaults": "node scripts/sync-default-headshots.mjs",
+    "flags:sync": "node scripts/sync-country-flags.mjs",
     "typecheck": "next typegen && tsc --noEmit",
     "f1db:update": "node scripts/f1db-update.mjs",
     "f1db:update:dry-run": "node scripts/f1db-update.mjs --dry-run",
@@ -29,7 +31,6 @@
     "test:e2e": "node scripts/e2e/ui-check.mjs"
   },
   "dependencies": {
-    "@base-ui/react": "^1.9.0",
     "@codemirror/lang-sql": "^6.10.0",
     "@codemirror/state": "^6.7.6",
     "@codemirror/theme-one-dark": "^6.1.3",
@@ -37,7 +38,6 @@
     "@duckdb/duckdb-wasm": "1.33.1-dev57.0",
     "@prisma/adapter-pg": "^7.10.0",
     "@prisma/client": "^7.10.0",
-    "class-variance-authority": "^0.7.1",
     "cn": "^0.4.0",
     "codemirror": "^6.0.2",
     "dotenv": "^18.0.7",
@@ -49,7 +49,6 @@
     "pg": "^8.23.1",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "shadcn": "^4.21.5",
     "tw-animate-css": "^1.4.0",
     "zod": "^4.6.7"
   },
@@ -58,7 +57,6 @@
     "@duckdb/node-api": "2.0.1-r.1",
     "@tailwindcss/turbopack": "^4.3.3",
     "@types/node": "^24.19.2",
-    "@types/pg": "^8.23.1",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@typescript/native": "npm:typescript@^7.0.2",
