@@ -200,7 +200,6 @@ An honest list of what is not done:
 - **Telemetry** depends on the public OpenF1 API (2023 onward) and its rate limits.
 - **Ingested data is optional.** Without it, races show no lap charts, strategy or weather.
 - The playground uses a **development build of DuckDB-WASM**.
-- On narrow phones the year picker in driver and team headers overlaps the F1Lab logo.
 
 <a id="data-sources"></a>
 

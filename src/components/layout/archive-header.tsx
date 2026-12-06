@@ -22,12 +22,14 @@ export function ArchiveHeader({
       <div className={archiveHeaderInnerClass}>
         {/* Mobile: brand row, search, optional tabs */}
         <div className="flex flex-col gap-1.5 md:hidden">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex min-w-0 items-center gap-2">
+          {/* Wraps when the controls do not fit beside the brand (the career year picker on a phone),
+              moving them to their own line instead of covering the logo. */}
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
+            <div className="flex min-w-0 grow items-center gap-2">
               <BrandLink />
               {breadcrumb}
             </div>
-            <div className="flex shrink-0 items-center gap-2">
+            <div className="ms-auto flex shrink-0 items-center gap-2">
               {yearControl}
               <Suspense fallback={null}>
                 <LocaleSwitcher />
