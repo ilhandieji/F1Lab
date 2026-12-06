@@ -37,3 +37,11 @@ command="/usr/local/bin/deploy-f1lab-ssh-wrapper",restrict ssh-ed25519 … githu
 ```
 
 Secrets: `VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY`.
+
+## Security notes
+
+- **Ops scripts are not self-updating.** `deploy-f1lab` only warns when the installed scripts differ from `origin/server`. Review the diff, then run `sudo ./ops/install-to-vps.sh` by hand.
+- **systemd sandbox.** `f1lab.service` runs with `ProtectSystem=strict` and may only write `.next/cache`. After installing a new unit, check `systemctl status f1lab`, `journalctl -u f1lab` and `systemd-analyze security f1lab`. If something needs another writable path, add a `ReadWritePaths=` line rather than removing the sandbox.
+- **Dedicated user (recommended).** The service still runs as `ubuntu`, which has sudo. Moving it to an unprivileged `f1lab` user without sudo, and limiting the deploy user's sudoers entry to `systemctl {start,stop,restart,status} f1lab`, `journalctl -u f1lab` and `fuser -k 3000/tcp`, means a compromise of the Node process is not root on the VPS.
+- **nginx.** The site config adds `limit_req` on `/api/`, TLS 1.2/1.3 only and `server_tokens off`. The `map` and `limit_req_zone` blocks must sit in the `http {}` context. Enabling Cloudflare Authenticated Origin Pulls (commented in the config) keeps the origin reachable only through Cloudflare.
+- **Application headers.** CSP, HSTS, `X-Frame-Options` and the other security headers are set by Next (`next.config.ts`), so nginx does not repeat them.

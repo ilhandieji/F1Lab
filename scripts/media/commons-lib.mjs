@@ -62,3 +62,12 @@ export function qualityScore({ width, height, role, preferredRank }) {
   if (preferredRank) score += 15;
   return score;
 }
+
+const COMMONS_UPLOAD = /^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\//;
+
+/** Image URLs come from the Commons API; only download from the Commons upload host. */
+export function assertCommonsUploadUrl(value) {
+  const url = String(value ?? "");
+  if (!COMMONS_UPLOAD.test(url)) throw new Error(`Refusing to download a non-Commons URL: ${url}`);
+  return url;
+}

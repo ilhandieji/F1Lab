@@ -63,3 +63,6 @@ qodana.yaml
 
 # local archives (logo source zips etc.)
 /zip/
+
+# deploy lock file (ops/deploy/deploy-f1lab.sh)
+/.deploy.lock

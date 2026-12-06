@@ -32,7 +32,8 @@ trap on_exit EXIT
 
 cd "$APP_DIR"
 
-exec 9>/tmp/f1lab-deploy.lock
+# Lock inside the app directory: a world-writable /tmp lock could be pre-created by another user.
+exec 9>"$APP_DIR/.deploy.lock"
 if ! flock -n 9; then
   echo "ERROR: Another deployment is already running."
   exit 1
@@ -43,18 +44,15 @@ if ! git check-ignore -q .env; then
   exit 1
 fi
 
-echo "=== Syncing deploy scripts from origin/$OPS_BRANCH ==="
+echo "=== Checking deploy scripts against origin/$OPS_BRANCH ==="
 git fetch origin "$OPS_BRANCH" "$APP_BRANCH"
-if git show "origin/$OPS_BRANCH:ops/deploy/deploy-f1lab.sh" >/dev/null 2>&1; then
-  sync_dir="$(mktemp -d)"
-  git show "origin/$OPS_BRANCH:ops/deploy/deploy-f1lab.sh" > "$sync_dir/deploy-f1lab.sh"
-  git show "origin/$OPS_BRANCH:ops/deploy/deploy-f1lab-ssh-wrapper.sh" > "$sync_dir/deploy-f1lab-ssh-wrapper.sh"
-  sudo install -m 755 "$sync_dir/deploy-f1lab.sh" /usr/local/bin/deploy-f1lab
-  sudo install -m 755 "$sync_dir/deploy-f1lab-ssh-wrapper.sh" /usr/local/bin/deploy-f1lab-ssh-wrapper
-  rm -rf "$sync_dir"
-else
-  echo "WARN: Could not read ops scripts from origin/$OPS_BRANCH; using installed copies."
-fi
+# The installed scripts run with sudo rights, so they are never replaced automatically from a branch.
+# When they differ, print the diff; an operator reviews it and runs ops/install-to-vps.sh by hand.
+for script in deploy-f1lab deploy-f1lab-ssh-wrapper; do
+  if ! git show "origin/$OPS_BRANCH:ops/deploy/$script.sh" | diff -q - "/usr/local/bin/$script" >/dev/null 2>&1; then
+    echo "WARN: /usr/local/bin/$script differs from origin/$OPS_BRANCH:ops/deploy/$script.sh (not updated automatically)."
+  fi
+done
 
 echo "=== Stopping F1Lab ==="
 sudo systemctl stop "$SERVICE"

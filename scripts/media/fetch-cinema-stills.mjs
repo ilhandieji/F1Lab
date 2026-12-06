@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import { parseArgs } from "../lib/args.mjs";
 import { createHttpClient } from "../lib/http.mjs";
-import { creditText, isAcceptedLicense, stripHtml } from "./commons-lib.mjs";
+import { assertCommonsUploadUrl, creditText, isAcceptedLicense, stripHtml } from "./commons-lib.mjs";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const outDir = path.join(repoRoot, "public/cinema");
@@ -62,9 +62,9 @@ async function main() {
     const author = stripHtml(info.extmetadata?.Artist?.value) || null;
     const targets = WIDTHS.map((w) => path.join(outDir, `${id}-${w}.webp`));
     if (args.force || !(await Promise.all(targets.map(exists))).every(Boolean)) {
-      const original = await http.buffer(info.thumburl ?? info.url);
+      const original = await http.buffer(assertCommonsUploadUrl(info.thumburl ?? info.url));
       for (const [i, width] of WIDTHS.entries()) {
-        await sharp(original).rotate().resize({ width, withoutEnlargement: true }).webp({ quality: 74 }).toFile(targets[i]);
+        await sharp(original, { limitInputPixels: 40_000_000 }).rotate().resize({ width, withoutEnlargement: true }).webp({ quality: 74 }).toFile(targets[i]);
       }
     }
     const meta = await sharp(targets.at(-1)).metadata();

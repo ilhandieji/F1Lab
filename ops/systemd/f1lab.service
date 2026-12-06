@@ -7,10 +7,37 @@ Type=simple
 User=ubuntu
 WorkingDirectory=/home/ubuntu/apps/F1Lab
 Environment=NODE_ENV=production
+Environment=npm_config_update_notifier=false
 EnvironmentFile=/home/ubuntu/apps/F1Lab/.env
+# Bound to loopback: nginx is the only public entry point.
 ExecStart=/usr/bin/pnpm start --hostname 127.0.0.1 --port 3000
 Restart=always
 RestartSec=5
+
+# Sandboxing. The process may only write Next's cache; everything else is read-only.
+# Check with: systemd-analyze security f1lab
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/home/ubuntu/apps/F1Lab/.next/cache
+ReadWritePaths=-/home/ubuntu/.cache
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+CapabilityBoundingSet=
+AmbientCapabilities=
+UMask=0077
 
 [Install]
 WantedBy=multi-user.target

@@ -12,6 +12,12 @@ import { parseArgs, requireEnv } from "./lib/args.mjs";
 
 const args = parseArgs();
 const site = (typeof args.site === "string" ? args.site : requireEnv("SITE_URL")).replace(/\/+$/, "");
+const siteUrl = new URL(site);
+const isLocalhost = ["localhost", "127.0.0.1", "[::1]"].includes(siteUrl.hostname);
+// The bearer secret must never travel in clear text.
+if (siteUrl.protocol !== "https:" && !isLocalhost) {
+  throw new Error(`Refusing to send REVALIDATE_SECRET to ${siteUrl.origin}: use https`);
+}
 const tags = args._;
 if (tags.length === 0) throw new Error("Pass at least one cache tag, e.g. f1db");
 

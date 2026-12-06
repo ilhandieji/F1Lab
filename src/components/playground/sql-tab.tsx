@@ -26,13 +26,16 @@ function decodeSql(value: string) {
 
 export const buttonClass = `rounded-lg border border-line-strong px-3 py-1.5 text-xs font-medium text-fg-1 transition-colors hover:border-signal/60 hover:text-fg-1 disabled:opacity-40 ${focusRing}`;
 
+/** SQL from a shared `#sql=` link, or null when the page was opened without one. */
+function sharedSqlFromHash(): string | null {
+  if (typeof window === "undefined" || !window.location.hash.startsWith(HASH_PREFIX)) return null;
+  return decodeSql(window.location.hash.slice(HASH_PREFIX.length));
+}
+
 export function SqlTab({ manifest }: { manifest: PlaygroundManifest }) {
   const t = useTranslations("Playground");
-  const [query, setQuery] = useState(() =>
-    typeof window !== "undefined" && window.location.hash.startsWith(HASH_PREFIX)
-      ? (decodeSql(window.location.hash.slice(HASH_PREFIX.length)) ?? SAMPLE_QUERIES[0]!.sql)
-      : SAMPLE_QUERIES[0]!.sql,
-  );
+  const [sharedSql] = useState(sharedSqlFromHash);
+  const [query, setQuery] = useState(() => sharedSql ?? SAMPLE_QUERIES[0]!.sql);
   const [result, setResult] = useState<QueryResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [running, setRunning] = useState(false);
@@ -61,7 +64,9 @@ export function SqlTab({ manifest }: { manifest: PlaygroundManifest }) {
   );
 
   useEffect(() => {
-    // Run the shared or first example query once on mount; results arrive asynchronously.
+    // Run the built-in example once on mount. A query from a shared link is only loaded into the
+    // editor: it can read remote URLs or run for a long time, so the visitor has to press Run.
+    if (sharedSql !== null) return;
     const timer = setTimeout(() => void run(), 0);
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps

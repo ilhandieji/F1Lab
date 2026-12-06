@@ -241,11 +241,16 @@ async function mapPool(items, limit, worker) {
   await Promise.all(runners);
 }
 
+/** Quotes a value for the generated SQL file; ids are validated too, but never trust that alone. */
+function sqlLiteral(value) {
+  return `'${String(value).replace(/'/g, "''")}'`;
+}
+
 function insertSql(driverIds) {
   const lines = driverIds.map((driverId) => {
     const key = objectKeyFor(driverId);
     return `INSERT INTO driver_portrait (driver_id, season_key, object_key)
-VALUES ('${driverId}', 'default', '${key}')
+VALUES (${sqlLiteral(driverId)}, 'default', ${sqlLiteral(key)})
 ON CONFLICT (driver_id, season_key) DO NOTHING;`;
   });
   return `BEGIN;\n${lines.join("\n")}\nCOMMIT;\n`;

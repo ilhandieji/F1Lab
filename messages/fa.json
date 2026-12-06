@@ -101,7 +101,10 @@
     "careerStats": "آمار دوران حرفه‌ای",
     "position": "P{position}",
     "lightboxHint": "برای بستن Esc را بزنید یا هر جای صفحه کلیک کنید",
-    "imageUnavailable": "تصویر در دسترس نیست"
+    "imageUnavailable": "تصویر در دسترس نیست",
+    "errorHeading": "خطایی رخ داد",
+    "errorBody": "این صفحه بارگیری نشد. لطفاً کمی بعد دوباره امتحان کنید.",
+    "retry": "تلاش دوباره"
   },
   "Search": {
     "label": "جستجوی راننده و تیم",

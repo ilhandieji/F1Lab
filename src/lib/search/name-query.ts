@@ -11,8 +11,15 @@ export type RankableName = {
   championshipWins: number;
 };
 
+/** Extra words beyond this are ignored, which keeps the generated ILIKE filters small. */
+export const MAX_SEARCH_TOKENS = 6;
+
 export function searchTokens(query: string): string[] {
-  return query.trim().split(/\s+/).filter((token) => token.length > 0);
+  return query
+    .trim()
+    .split(/\s+/)
+    .filter((token) => token.length > 0)
+    .slice(0, MAX_SEARCH_TOKENS);
 }
 
 function normalized(value: string | null | undefined): string {

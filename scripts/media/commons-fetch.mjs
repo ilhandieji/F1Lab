@@ -23,7 +23,7 @@ import { parseArgs } from "../lib/args.mjs";
 import { createPool, createSyncState } from "../lib/db.mjs";
 import { createHttpClient } from "../lib/http.mjs";
 import { chunk } from "../ingest/wiki-lib.mjs";
-import { claimFiles, creditText, isAcceptedLicense, qualityScore, stripHtml } from "./commons-lib.mjs";
+import { assertCommonsUploadUrl, claimFiles, creditText, isAcceptedLicense, qualityScore, stripHtml } from "./commons-lib.mjs";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const args = parseArgs();
@@ -82,7 +82,7 @@ async function commonsInfo(fileTitles) {
 }
 
 async function mirrorToStorage(storage, sharp, asset) {
-  const original = await http.buffer(asset.remote_url);
+  const original = await http.buffer(assertCommonsUploadUrl(asset.remote_url));
   const hash = createHash("sha1").update(original).digest("hex").slice(0, 16);
   const base = `media/${asset.entity_kind}/${asset.entity_id}/${asset.season_key}/${hash}`;
   for (const width of VARIANT_WIDTHS) {

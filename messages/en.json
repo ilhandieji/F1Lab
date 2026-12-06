@@ -101,7 +101,10 @@
     "careerStats": "Career statistics",
     "position": "P{position}",
     "lightboxHint": "Press Esc or click anywhere to close",
-    "imageUnavailable": "Image unavailable"
+    "imageUnavailable": "Image unavailable",
+    "errorHeading": "Something went wrong",
+    "errorBody": "This page could not be loaded. Please try again in a moment.",
+    "retry": "Try again"
   },
   "Search": {
     "label": "Search drivers and teams",

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { claimFiles, creditText, isAcceptedLicense, qualityScore, stripHtml } from "./commons-lib.mjs";
+import { assertCommonsUploadUrl, claimFiles, creditText, isAcceptedLicense, qualityScore, stripHtml } from "./commons-lib.mjs";
 
 describe("isAcceptedLicense", () => {
   it("accepts free licences", () => {
@@ -54,5 +54,14 @@ describe("qualityScore", () => {
     const wide = qualityScore({ width: 1000, height: 800, role: "portrait", preferredRank: false });
     assert.ok(tall > wide);
     assert.equal(qualityScore({ width: 0, height: 0, role: "portrait" }), 0);
+  });
+});
+
+describe("assertCommonsUploadUrl", () => {
+  it("accepts Commons upload URLs and rejects other hosts", () => {
+    const ok = "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/X.jpg/960px-X.jpg";
+    assert.equal(assertCommonsUploadUrl(ok), ok);
+    assert.throws(() => assertCommonsUploadUrl("https://evil.example/wikipedia/commons/x.jpg"));
+    assert.throws(() => assertCommonsUploadUrl("http://upload.wikimedia.org/wikipedia/commons/x.jpg"));
   });
 });
