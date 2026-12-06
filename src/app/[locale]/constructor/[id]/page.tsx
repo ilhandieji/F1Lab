@@ -5,8 +5,8 @@ import { ConstructorSeasonContent } from "@/components/constructor/constructor-s
 import { PageTopAnchor } from "@/components/chrome/page-top-anchor";
 import { WikiSummary } from "@/components/wiki/wiki-summary";
 import { routing } from "@/i18n/routing";
-import { getConstructorProfile } from "@/lib/constructor/constructor-profile";
-import { getConstructorSeasonView } from "@/lib/constructor/constructor-season";
+import { getConstructorProfile } from "@/server/queries/constructor";
+import { getConstructorSeasonView } from "@/server/queries/constructor";
 import {
   parseConstructorSeasonParam,
   resolveConstructorSeason,

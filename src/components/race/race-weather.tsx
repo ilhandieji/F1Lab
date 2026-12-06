@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import type { RaceWeather } from "@/lib/race/race-laps";
+import type { RaceWeather } from "@/lib/race/types";
 
 export function RaceWeatherCard({ weather }: { weather: RaceWeather }) {
   const t = useTranslations("Race");

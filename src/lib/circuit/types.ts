@@ -58,3 +58,5 @@ export type CircuitSearchHit = {
   countryName: string | null;
   totalRacesHeld: number;
 };
+
+export type CircuitGeometry = { coordinates: Array<[number, number]>; lengthM: number | null };

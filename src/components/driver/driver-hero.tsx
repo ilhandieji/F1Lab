@@ -4,7 +4,7 @@ import { NationalityFlags } from "@/components/chrome/country-flag";
 import { distinctFullName } from "@/lib/search/name-query";
 import { CinemaStill } from "@/components/cinema/still";
 import { TitleReveal } from "@/components/motion/title-reveal";
-import type { TeamBackdrop } from "@/lib/cinema/backdrops";
+import type { TeamBackdrop } from "@/lib/media/types";
 import { archiveMaxWidthClass } from "@/lib/layout";
 import { DriverPortrait } from "./driver-portrait";
 

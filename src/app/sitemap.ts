@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { connection } from "next/server";
-import { env } from "@/lib/env";
-import { getSitemapPaths } from "@/lib/seo/sitemap-entries";
+import { env } from "@/server/config/env";
+import { getSitemapPaths } from "@/server/queries/archive";
 
 const FALLBACK_ORIGIN = "http://localhost:3000";
 

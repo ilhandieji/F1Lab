@@ -1,3 +1,4 @@
+import type { NeutralisationPeriod } from "./neutralisation";
 import type { TeamInfo } from "@/lib/grid/types";
 
 export const RACE_TABS = [
@@ -193,3 +194,33 @@ export function availableRaceTabs(
   };
   return RACE_TABS.map((tab) => tab.id).filter((id) => has[id]);
 }
+
+export type LapSeries = {
+  driver: RaceDriverRef;
+  finishOrder: number;
+  /** Index i is lap i + 1. */
+  positions: Array<number | null>;
+  lapTimesMs: Array<number | null>;
+  pitOutLaps: number[];
+};
+
+export type StintBar = { compound: string | null; fromLap: number; toLap: number; tyreAge: number | null };
+
+export type RaceLapData = {
+  session: string;
+  totalLaps: number;
+  series: LapSeries[];
+  neutralisations: NeutralisationPeriod[];
+  stints: Array<{ driver: RaceDriverRef; finishOrder: number; bars: StintBar[] }>;
+};
+
+export type RaceWeather = {
+  source: "openf1" | "open-meteo";
+  airTempC: number | null;
+  trackTempC: number | null;
+  humidityPct: number | null;
+  windKmh: number | null;
+  precipitationMm: number | null;
+  rainfall: boolean | null;
+  weatherCode: number | null;
+};

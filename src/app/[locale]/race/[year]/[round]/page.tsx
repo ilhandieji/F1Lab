@@ -8,13 +8,13 @@ import { ArchiveHeaderSkeleton } from "@/components/chrome/archive-header-skelet
 import { PageHero } from "@/components/cinema/page-hero";
 import { RaceHero, RaceHeroSubtitle } from "@/components/race/race-hero";
 import { decadeStill } from "@/lib/cinema/stills";
-import { getPrimaryImage } from "@/lib/media/media";
+import { getPrimaryImage } from "@/server/queries/media";
 import { RaceNavbar } from "@/components/race/race-navbar";
 import { RaceTabContent } from "@/components/race/race-panels";
 import { routing } from "@/i18n/routing";
 import { parseRaceParams } from "@/lib/race/routes";
-import { getRaceLapAvailability, getRaceLapData, getRaceWeather } from "@/lib/race/race-laps";
-import { getRaceWeekend } from "@/lib/race/race-weekend";
+import { getRaceLapAvailability, getRaceLapData, getRaceWeather } from "@/server/queries/race";
+import { getRaceWeekend } from "@/server/queries/race";
 import { RaceWeatherCard } from "@/components/race/race-weather";
 import { JsonLd } from "@/components/seo/json-ld";
 import { availableRaceTabs, isRaceTabId } from "@/lib/race/types";

@@ -2,8 +2,8 @@ import { Suspense, type ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { DriverProfileLayout } from "@/components/driver/driver-profile-layout";
 import { DriverProfileSkeleton } from "@/components/driver/driver-profile-skeleton";
-import { getDriverSeasonBackdrops } from "@/lib/cinema/backdrops";
-import { getDriverProfile } from "@/lib/driver/driver-profile";
+import { getDriverSeasonBackdrops } from "@/server/queries/media";
+import { getDriverProfile } from "@/server/queries/driver";
 
 type DriverLayoutProps = {
   children: ReactNode;

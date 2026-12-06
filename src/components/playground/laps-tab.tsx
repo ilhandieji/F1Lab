@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { RaceLapCharts } from "@/components/race/race-lap-charts";
 import { neutralisationPeriods } from "@/lib/race/neutralisation";
-import type { RaceLapData } from "@/lib/race/race-laps";
+import type { RaceLapData } from "@/lib/race/types";
 import type { RaceDriverRef } from "@/lib/race/types";
 import { sqlInt, useDuckQuery } from "./use-duck-query";
 

@@ -1,7 +1,7 @@
 import { Suspense, type ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { SeasonGridShell } from "@/components/grid/season-grid-shell";
-import { getSeasonBackdrop } from "@/lib/cinema/backdrops";
+import { getSeasonBackdrop } from "@/server/queries/media";
 import { FEATURED_SEASON, parseSeasonYear } from "@/lib/grid/seasons";
 
 type SeasonLayoutProps = {

@@ -1,6 +1,8 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { SectionHeading } from "@/components/archive/section-heading";
-import { getEntityWiki, wikipediaUrl, type WikiEntityKind } from "@/lib/wiki/wiki";
+import type { WikiEntityKind } from "@/lib/wiki/types";
+import { getEntityWiki } from "@/server/queries/media";
+import { wikipediaUrl } from "@/lib/wiki/wikipedia-url";
 
 /** Lead paragraph from Wikipedia in the page language when available (CC BY-SA 4.0, attributed). */
 export async function WikiSummary({ kind, id }: { kind: WikiEntityKind; id: string }) {

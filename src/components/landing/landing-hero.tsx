@@ -12,7 +12,7 @@ import { constructorHref } from "@/lib/constructor/routes";
 import { FEATURED_DRIVER_ID } from "@/lib/driver/constants";
 import { driverHref } from "@/lib/driver/routes";
 import { FEATURED_SEASON } from "@/lib/grid/seasons";
-import { getLandingData } from "@/lib/landing/landing-data";
+import { getLandingData } from "@/server/queries/archive";
 import { archiveMaxWidthClass } from "@/lib/layout";
 import { DecadeReel } from "./decade-reel";
 

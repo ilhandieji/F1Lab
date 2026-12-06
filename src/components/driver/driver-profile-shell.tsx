@@ -11,7 +11,7 @@ import {
 import { useTranslations } from "next-intl";
 import { DriverProfileFocusBar } from "@/components/chrome/profile-focus-bar";
 import type { DriverProfile, DriverTabId } from "@/lib/driver/types";
-import type { TeamBackdrop } from "@/lib/cinema/backdrops";
+import type { TeamBackdrop } from "@/lib/media/types";
 import { archiveMainClass } from "@/lib/layout";
 import { DriverCareerStats } from "./driver-career-stats";
 import { DriverFamily } from "./driver-family";

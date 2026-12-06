@@ -5,6 +5,8 @@ const isDev = process.env.NODE_ENV !== "production";
 
 const WIKIMEDIA_ORIGINS = ["https://upload.wikimedia.org", "https://thumb.wikimedia.org"];
 const OPENF1_ORIGIN = "https://api.openf1.org";
+/** DuckDB-WASM downloads its signed parquet extension from here on first use. */
+const DUCKDB_EXTENSIONS_ORIGIN = "https://extensions.duckdb.org";
 
 /** Parses an optional public base URL from the environment; null when unset or not http(s). */
 function publicBaseUrl(name: string): URL | null {
@@ -48,7 +50,7 @@ function contentSecurityPolicy(): string {
     "style-src": ["'self'", "'unsafe-inline'"],
     "img-src": ["'self'", "data:", "blob:", ...WIKIMEDIA_ORIGINS, ...optionalOrigins(imageBaseUrl)],
     "font-src": ["'self'", "data:"],
-    "connect-src": ["'self'", OPENF1_ORIGIN, ...optionalOrigins(dataBaseUrl), ...(isDev ? ["ws:"] : [])],
+    "connect-src": ["'self'", OPENF1_ORIGIN, DUCKDB_EXTENSIONS_ORIGIN, ...optionalOrigins(dataBaseUrl), ...(isDev ? ["ws:"] : [])],
     "object-src": ["'none'"],
     "base-uri": ["'self'"],
     "form-action": ["'self'"],

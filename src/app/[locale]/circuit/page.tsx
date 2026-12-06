@@ -9,7 +9,7 @@ import { CircuitList } from "@/components/circuit/circuit-list";
 import { PageHero } from "@/components/cinema/page-hero";
 import { getStill } from "@/lib/cinema/stills";
 import { routing } from "@/i18n/routing";
-import { getCircuitList } from "@/lib/circuit/circuit-profile";
+import { getCircuitList } from "@/server/queries/circuit";
 
 type CircuitsPageProps = PageProps<"/[locale]/circuit">;
 

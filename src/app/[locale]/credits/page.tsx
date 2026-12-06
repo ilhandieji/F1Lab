@@ -10,7 +10,7 @@ import { ArchiveHeaderSkeleton } from "@/components/chrome/archive-header-skelet
 import { PageHero } from "@/components/cinema/page-hero";
 import { routing } from "@/i18n/routing";
 import { allStills, getStill } from "@/lib/cinema/stills";
-import { getCreditedImages } from "@/lib/media/media";
+import { getCreditedImages } from "@/server/queries/media";
 
 type CreditsPageProps = PageProps<"/[locale]/credits">;
 

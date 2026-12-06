@@ -1,5 +1,5 @@
 import { getTranslations } from "next-intl/server";
-import { getCircuitGeometry } from "@/lib/circuit/circuit-geometry";
+import { getCircuitGeometry } from "@/server/queries/circuit";
 
 const SIZE = 320;
 const PAD = 16;

@@ -2,7 +2,7 @@
 
 import { Suspense, type ReactNode } from "react";
 import { useParams } from "next/navigation";
-import type { TeamBackdrop } from "@/lib/cinema/backdrops";
+import type { TeamBackdrop } from "@/lib/media/types";
 import { GridShell } from "./grid-shell";
 import { parseSeasonYear } from "@/lib/grid/seasons";
 

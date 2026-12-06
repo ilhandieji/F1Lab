@@ -3,7 +3,7 @@ import { ResultMarks } from "@/components/chrome/result-marks";
 import { DataTable, type DataColumn } from "@/components/archive/data-table";
 import { DriverCell, Mono, TeamCell } from "@/components/archive/entity-cells";
 import { Panel } from "@/components/archive/panel";
-import type { RaceLapData } from "@/lib/race/race-laps";
+import type { RaceLapData } from "@/lib/race/types";
 import { RaceLapCharts } from "./race-lap-charts";
 import { RaceStrategy } from "./race-strategy";
 import type {

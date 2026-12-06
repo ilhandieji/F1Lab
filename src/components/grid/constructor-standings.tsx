@@ -4,7 +4,7 @@ import { Link } from "@/i18n/navigation";
 import { CountryFlag } from "@/components/chrome/country-flag";
 import { focusRing } from "@/components/chrome/focus";
 import { constructorHref } from "@/lib/constructor/routes";
-import { formatGroupedNumber } from "@/lib/format-number";
+import { formatGroupedNumber } from "@/lib/format/number";
 import type {
   ConstructorStanding,
   ConstructorStandingsEmptyCode,

@@ -3,7 +3,7 @@
 import { useMemo } from "react";
 import { useTranslations } from "next-intl";
 import { CHART_GRID_LINE, CHART_TEXT, EChart, SERIES_COLORS, baseTooltip } from "@/components/charts/echart";
-import type { CalendarRace, ProgressionSeries } from "@/lib/grid/season-calendar";
+import type { CalendarRace, ProgressionSeries } from "@/lib/grid/types";
 
 type SeasonProgressionProps = {
   year: number;

@@ -1,4 +1,4 @@
-import type { SeasonCalendar } from "@/lib/grid/season-calendar";
+import type { SeasonCalendar } from "@/lib/grid/types";
 import type { GridTabId, SeasonGrid } from "@/lib/grid/types";
 import { ActivityView } from "./activity-view";
 import { ConstructorStandings } from "./constructor-standings";

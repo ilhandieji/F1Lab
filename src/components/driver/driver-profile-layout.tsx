@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { parseDriverSeasonParam, resolveDriverSeason } from "@/lib/driver/routes";
 import type { DriverProfile } from "@/lib/driver/types";
 import { isDriverTabId, type DriverTabId } from "@/lib/driver/types";
-import type { TeamBackdrop } from "@/lib/cinema/backdrops";
+import type { TeamBackdrop } from "@/lib/media/types";
 import { DriverProfileShell } from "./driver-profile-shell";
 
 type DriverProfileLayoutProps = {

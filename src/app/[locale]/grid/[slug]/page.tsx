@@ -7,8 +7,8 @@ import { PageTopAnchor } from "@/components/chrome/page-top-anchor";
 import { GridExplorer } from "@/components/grid/grid-explorer";
 import { GridContentSkeleton } from "@/components/grid/grid-skeleton";
 import { routing } from "@/i18n/routing";
-import { getSeasonCalendar } from "@/lib/grid/season-calendar";
-import { getSeasonGrid } from "@/lib/grid/season-grid";
+import { getSeasonCalendar } from "@/server/queries/season";
+import { getSeasonGrid } from "@/server/queries/season";
 import { parseSeasonYear } from "@/lib/grid/seasons";
 import { isGridTabId } from "@/lib/grid/types";
 

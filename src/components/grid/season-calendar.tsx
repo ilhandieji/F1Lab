@@ -5,7 +5,7 @@ import { Panel } from "@/components/archive/panel";
 import { GrandPrixName } from "@/components/chrome/grand-prix-name";
 import { Link } from "@/i18n/navigation";
 import { circuitHref } from "@/lib/circuit/routes";
-import type { CalendarRace, SeasonCalendar } from "@/lib/grid/season-calendar";
+import type { CalendarRace, SeasonCalendar } from "@/lib/grid/types";
 import { raceHref } from "@/lib/race/routes";
 import { SeasonProgression } from "./season-progression";
 

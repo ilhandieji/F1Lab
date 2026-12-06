@@ -4,7 +4,7 @@ import { Mono, TeamCell } from "@/components/archive/entity-cells";
 import { Panel } from "@/components/archive/panel";
 import { Link } from "@/i18n/navigation";
 import { seasonHref } from "@/lib/grid/seasons";
-import type { ManufacturerProfile, ManufacturerSeason } from "@/lib/manufacturer/manufacturer";
+import type { ManufacturerProfile, ManufacturerSeason } from "@/lib/manufacturer/types";
 
 export function ManufacturerView({ profile }: { profile: ManufacturerProfile }) {
   const t = useTranslations("Manufacturer");

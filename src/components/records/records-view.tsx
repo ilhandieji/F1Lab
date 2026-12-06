@@ -3,13 +3,7 @@ import { DriverCell, TeamCell } from "@/components/archive/entity-cells";
 import { Panel } from "@/components/archive/panel";
 import { Link } from "@/i18n/navigation";
 import { raceHref } from "@/lib/race/routes";
-import {
-  CONSTRUCTOR_RECORD_KEYS,
-  DRIVER_RECORD_KEYS,
-  type AllTimeRecords,
-  type LeaderEntry,
-  type WinnerRecord,
-} from "@/lib/records/records";
+import { CONSTRUCTOR_RECORD_KEYS, DRIVER_RECORD_KEYS, type AllTimeRecords, type LeaderEntry, type WinnerRecord } from "@/lib/records/types";
 
 function LeaderBoard<T>({
   title,

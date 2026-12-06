@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import type { RaceLapData } from "@/lib/race/race-laps";
+import type { RaceLapData } from "@/lib/race/types";
 
 /** Conventional Pirelli compound colours; the compound name is always shown too. */
 const COMPOUND_STYLE: Record<string, { bg: string; fg: string }> = {

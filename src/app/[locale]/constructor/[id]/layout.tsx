@@ -2,8 +2,8 @@ import { Suspense, type ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { ConstructorProfileLayout } from "@/components/constructor/constructor-profile-layout";
 import { ConstructorProfileSkeleton } from "@/components/constructor/constructor-profile-skeleton";
-import { getConstructorProfile } from "@/lib/constructor/constructor-profile";
-import { getTeamBackdrop } from "@/lib/cinema/backdrops";
+import { getConstructorProfile } from "@/server/queries/constructor";
+import { getTeamBackdrop } from "@/server/queries/media";
 import { getTeamLogo } from "@/lib/team-logos";
 
 type ConstructorLayoutProps = {

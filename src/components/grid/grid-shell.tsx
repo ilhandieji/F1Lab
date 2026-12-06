@@ -15,7 +15,7 @@ import { adjacentSeasons, seasonHref } from "@/lib/grid/seasons";
 import { isGridTabId, type GridTabId } from "@/lib/grid/types";
 import { CinemaStill } from "@/components/cinema/still";
 import { TitleReveal } from "@/components/motion/title-reveal";
-import type { TeamBackdrop } from "@/lib/cinema/backdrops";
+import type { TeamBackdrop } from "@/lib/media/types";
 import { decadeStill } from "@/lib/cinema/stills";
 import { SeasonNavbar } from "./season-navbar";
 import { useSeasonNavigation } from "./use-season-navigation";

@@ -10,7 +10,7 @@ import { PageHero } from "@/components/cinema/page-hero";
 import { ManufacturerView } from "@/components/manufacturer/manufacturer-view";
 import { decadeStill } from "@/lib/cinema/stills";
 import { routing } from "@/i18n/routing";
-import { getManufacturerProfile } from "@/lib/manufacturer/manufacturer";
+import { getManufacturerProfile } from "@/server/queries/archive";
 
 type PagePropstyre = PageProps<"/[locale]/tyre/[id]">;
 

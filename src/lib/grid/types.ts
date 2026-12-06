@@ -1,3 +1,5 @@
+import type { RaceDriverRef } from "@/lib/race/types";
+
 export type TeamInfo = {
   id: string;
   name: string;
@@ -129,3 +131,30 @@ export type GridTabId = (typeof GRID_TABS)[number]["id"];
 export function isGridTabId(value: string | null): value is GridTabId {
   return GRID_TABS.some((tab) => tab.id === value);
 }
+
+export type CalendarRace = {
+  round: number;
+  date: string;
+  grandPrixName: string;
+  grandPrixAbbreviation: string;
+  countryAlpha2: string | null;
+  countryName: string | null;
+  circuitId: string;
+  circuitName: string;
+  hasSprint: boolean;
+  winner: RaceDriverRef | null;
+  winnerTeam: TeamInfo | null;
+};
+
+export type ProgressionSeries = {
+  driver: RaceDriverRef;
+  /** Cumulative championship points after each round; null before the driver's first standing. */
+  points: Array<number | null>;
+};
+
+export type SeasonCalendar = {
+  year: number;
+  races: CalendarRace[];
+  progression: ProgressionSeries[];
+};
+

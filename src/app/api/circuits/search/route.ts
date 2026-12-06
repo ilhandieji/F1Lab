@@ -1,9 +1,4 @@
-import { NextResponse } from "next/server";
-import { searchCircuits } from "@/lib/circuit/circuit-search";
-import { clampSearchQuery } from "@/lib/search/name-query";
+import { searchCircuits } from "@/server/queries/circuit";
+import { createSearchRoute } from "../../_lib/search-route";
 
-export async function GET(request: Request) {
-  const { searchParams } = new URL(request.url);
-  const circuits = await searchCircuits(clampSearchQuery(searchParams.get("q")));
-  return NextResponse.json({ circuits }, { headers: { "cache-control": "public, max-age=300" } });
-}
+export const GET = createSearchRoute("circuits", searchCircuits);

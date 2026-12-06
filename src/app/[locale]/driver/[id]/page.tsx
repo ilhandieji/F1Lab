@@ -6,8 +6,8 @@ import { PageTopAnchor } from "@/components/chrome/page-top-anchor";
 import { JsonLd } from "@/components/seo/json-ld";
 import { WikiSummary } from "@/components/wiki/wiki-summary";
 import { routing } from "@/i18n/routing";
-import { getDriverProfile } from "@/lib/driver/driver-profile";
-import { getDriverSeasonView } from "@/lib/driver/driver-season";
+import { getDriverProfile } from "@/server/queries/driver";
+import { getDriverSeasonView } from "@/server/queries/driver";
 import { parseDriverSeasonParam, resolveDriverSeason } from "@/lib/driver/routes";
 import { isDriverTabId } from "@/lib/driver/types";
 

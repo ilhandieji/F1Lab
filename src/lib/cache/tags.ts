@@ -20,9 +20,16 @@ export const entityTag = {
   season: (year: number) => `season:${year}`,
   race: (raceId: number) => `race:${raceId}`,
   circuit: (id: string) => `circuit:${id}`,
+  engine: (id: string) => `engine:${id}`,
+  tyre: (id: string) => `tyre:${id}`,
 } as const;
 
-const ENTITY_TAG = /^(driver|constructor|circuit):[a-z0-9-]{1,100}$|^(season|race):[0-9]{1,5}$/;
+/** Shape of every F1DB entity id (drivers, constructors, circuits, manufacturers). */
+export const ENTITY_ID_PATTERN = /^[a-z0-9-]{1,100}$/;
+
+const ENTITY_TAG = new RegExp(
+  `^(driver|constructor|circuit|engine|tyre):${ENTITY_ID_PATTERN.source.slice(1, -1)}$|^(season|race):[0-9]{1,5}$`,
+);
 const KNOWN_TAGS = new Set<string>(Object.values(CACHE_TAGS));
 
 /** True for tags this app assigns, so the revalidate route rejects anything else. */

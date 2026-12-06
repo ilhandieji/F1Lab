@@ -10,7 +10,7 @@ import { Link } from "@/i18n/navigation";
 import { decadeStill } from "@/lib/cinema/stills";
 import { driverHref } from "@/lib/driver/routes";
 import { seasonHref } from "@/lib/grid/seasons";
-import type { DecadeFacts } from "@/lib/landing/landing-data";
+import type { DecadeFacts } from "@/lib/landing/types";
 
 gsap.registerPlugin(ScrollTrigger);
 

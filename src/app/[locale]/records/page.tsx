@@ -10,7 +10,7 @@ import { PageHero } from "@/components/cinema/page-hero";
 import { RecordsView } from "@/components/records/records-view";
 import { getStill } from "@/lib/cinema/stills";
 import { routing } from "@/i18n/routing";
-import { getAllTimeRecords } from "@/lib/records/records";
+import { getAllTimeRecords } from "@/server/queries/archive";
 
 type RecordsPageProps = PageProps<"/[locale]/records">;
 

@@ -10,10 +10,10 @@ import { CircuitDetail } from "@/components/circuit/circuit-detail";
 import { TrackMap } from "@/components/circuit/track-map";
 import { PageHero } from "@/components/cinema/page-hero";
 import { decadeStill } from "@/lib/cinema/stills";
-import { getPrimaryImage } from "@/lib/media/media";
+import { getPrimaryImage } from "@/server/queries/media";
 import { WikiSummary } from "@/components/wiki/wiki-summary";
 import { routing } from "@/i18n/routing";
-import { getCircuitProfile } from "@/lib/circuit/circuit-profile";
+import { getCircuitProfile } from "@/server/queries/circuit";
 import { CIRCUITS_HREF } from "@/lib/circuit/routes";
 
 type CircuitPageProps = PageProps<"/[locale]/circuit/[id]">;

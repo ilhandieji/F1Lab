@@ -2,7 +2,7 @@ import { timingSafeEqual } from "node:crypto";
 import { revalidateTag } from "next/cache";
 import type { NextRequest } from "next/server";
 import { isKnownCacheTag } from "@/lib/cache/tags";
-import { env } from "@/lib/env";
+import { env } from "@/server/config/env";
 
 const MAX_TAGS = 50;
 
